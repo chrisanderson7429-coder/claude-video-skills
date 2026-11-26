@@ -1,7 +1,9 @@
-import { loadFont as loadMono } from "@remotion/google-fonts/JetBrainsMono";
+import { loadLocalFonts, MONO_FAMILY } from "./fonts";
 
-/** Font chữ đơn cách (link, code, nhãn nhỏ). Font chính Be Vietnam Pro được nạp trong components/motion/kit.tsx. */
-export const MONO = loadMono("normal", { weights: ["500"], subsets: ["latin", "latin-ext", "vietnamese"] }).fontFamily;
+loadLocalFonts();
+
+/** Font chữ đơn cách (link, code, nhãn nhỏ). Font chính Be Vietnam Pro dùng qua FONT trong components/motion/kit.tsx. */
+export const MONO = `"${MONO_FAMILY}", monospace`;
 
 export const FPS = 30;
 export const W = 1080;

@@ -16,11 +16,12 @@ export const HAS_VOICE = false;
 const TAIL = 45;
 export const M5_DURATION = Math.round((M5_WORDS[M5_WORDS.length - 1].e / 1000) * 30) + TAIL;
 
+// Tiếng hiệu ứng tự tạo bằng ffmpeg, nằm trong public/sfx (không cần mạng khi render).
 const SFX = {
-  whoosh: "https://remotion.media/whoosh.wav",
-  click: "https://remotion.media/mouse-click.wav",
-  ding: "https://remotion.media/ding.wav",
-  switch: "https://remotion.media/switch.wav",
+  whoosh: staticFile("sfx/whoosh.mp3"),
+  click: staticFile("sfx/click.mp3"),
+  ding: staticFile("sfx/ding.mp3"),
+  switch: staticFile("sfx/switch.mp3"),
 };
 type Sfx = { at: number; src: string; vol: number };
 /** Cụm từ mở đầu mỗi cảnh ngắn (trùng với Scenes.tsx), để đặt tiếng "vút" đúng lúc chuyển cảnh. */

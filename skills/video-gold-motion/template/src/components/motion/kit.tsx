@@ -3,11 +3,12 @@
 import React, { useId, useMemo } from "react";
 import { AbsoluteFill, Img, interpolate, interpolateColors, random, spring, staticFile, useCurrentFrame, Easing } from "remotion";
 import { evolvePath, getLength, getPointAtLength } from "@remotion/paths";
-import { loadFont } from "@remotion/google-fonts/BeVietnamPro";
 import { MONO, FPS } from "../../theme";
+import { FONT_FAMILY } from "../../fonts";
 import { WORDS, msToF, Word } from "../../lib";
 
-export const FONT = loadFont("normal", { weights: ["400", "500", "600", "700", "800"], subsets: ["latin", "latin-ext", "vietnamese"] }).fontFamily;
+// Font nạp từ public/fonts (xem src/fonts.ts), không cần mạng khi render.
+export const FONT = `"${FONT_FAMILY}", sans-serif`;
 export { MONO };
 
 export const K = {
@@ -261,6 +262,20 @@ const ICONS: Record<string, React.ReactNode> = {
   puzzle: <path d="M5 8h3a2 2 0 114 0h3v3a2 2 0 110 4v3h-3a2 2 0 10-4 0H5v-3a2 2 0 100-4z" {...SS} />,
   target: <><circle cx="12" cy="12" r="8.5" {...SS} /><circle cx="12" cy="12" r="4.5" {...SS} /><circle cx="12" cy="12" r="1" {...SS} /></>,
   box: <><path d="M3 7.5l9-4.5 9 4.5v9l-9 4.5-9-4.5z" {...SS} /><path d="M3 7.5l9 4.5 9-4.5M12 12v9" {...SS} /></>,
+  mic: <><rect x="9" y="3" width="6" height="11" rx="3" {...SS} /><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7" {...SS} /></>,
+  calendar: <><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" {...SS} /><path d="M3.5 10h17M8 3v4M16 3v4" {...SS} /></>,
+  chart: <><path d="M4 20V4M4 20h16" {...SS} /><path d="M7.5 15l4-4.5 3 3 5-6" {...SS} /></>,
+  inbox: <><path d="M3.5 13l2.5-8h12l2.5 8v6H3.5z" {...SS} /><path d="M3.5 13H9l1 2.5h4l1-2.5h5.5" {...SS} /></>,
+  server: <><rect x="4" y="4" width="16" height="7" rx="2" {...SS} /><rect x="4" y="13" width="16" height="7" rx="2" {...SS} /><path d="M8 7.5h.01M8 16.5h.01M12 7.5h4M12 16.5h4" {...SS} /></>,
+  rec: <><circle cx="12" cy="12" r="8.5" {...SS} /><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none" /></>,
+  monitor: <><rect x="3" y="4" width="18" height="12" rx="2" {...SS} /><path d="M9 20h6M12 16v4" {...SS} /></>,
+  mail: <><rect x="3" y="5.5" width="18" height="13" rx="2" {...SS} /><path d="M3.5 7l8.5 6 8.5-6" {...SS} /></>,
+  book: <><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z" {...SS} /><path d="M4 20.5A2.5 2.5 0 006.5 23H20v-5" {...SS} /></>,
+  link: <><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1" {...SS} /><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" {...SS} /></>,
+  edit: <><path d="M4 20h4L19 9l-4-4L4 16z" {...SS} /><path d="M13.5 6.5l4 4" {...SS} /></>,
+  wave: <path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 10v4M21 12h0" {...SS} />,
+  image: <><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" {...SS} /><circle cx="9" cy="10" r="1.8" {...SS} /><path d="M4 18l5-5 4 4 3-3 4 4" {...SS} /></>,
+  offline: <><path d="M7 18.5a4.5 4.5 0 01-.6-9 6 6 0 0111.4 1.7A3.7 3.7 0 0117.5 18.5z" {...SS} /><path d="M3.5 3.5l17 17" {...SS} /></>,
 };
 export const Ico: React.FC<{ name: string; size?: number; color?: string }> = ({ name, size = 40, color = K.text }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" style={{ color, flexShrink: 0, display: "block" }} aria-hidden="true">{ICONS[name]}</svg>
@@ -345,6 +360,8 @@ export const TitleCard: React.FC<{ at: number; n: number; name: string; repo: st
   const num = spr(f, at, 13, 90);
   const ring = lerp(f, at, at + 24, 0, 1);
   const rays = Array.from({ length: 36 });
+  // Tên dài (vd. "OpenHiggsfield") tự thu nhỏ để vừa 900px.
+  const nameSize = Math.min(92, Math.floor(880 / (name.length * 0.7)));
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", left: 540 - 420, top: 700 - 420, width: 840, height: 840, borderRadius: 999, background: `radial-gradient(circle, rgba(212,168,67,${0.35 * ring}) 0%, rgba(212,168,67,0.08) 40%, transparent 68%)`, scale: String(0.6 + 0.4 * ring) }} />
@@ -371,7 +388,7 @@ export const TitleCard: React.FC<{ at: number; n: number; name: string; repo: st
       <div style={{ position: "absolute", left: 90, top: 1085, width: 900, textAlign: "center" }}>
         <div style={{ display: "inline-flex", gap: 2 }}>
           {name.split("").map((ch, k) => (
-            <span key={k} style={{ fontFamily: FONT, fontWeight: 800, fontSize: 92, textTransform: "uppercase", color: K.text, whiteSpace: "pre", ...enter(f, at + 8 + k * 1.1, { y: 60, s: 0.6, blur: 12, damping: 13 }) }}>{ch}</span>
+            <span key={k} style={{ fontFamily: FONT, fontWeight: 800, fontSize: nameSize, textTransform: "uppercase", color: K.text, whiteSpace: "pre", ...enter(f, at + 8 + k * 1.1, { y: 60, s: 0.6, blur: 12, damping: 13 }) }}>{ch}</span>
           ))}
         </div>
       </div>

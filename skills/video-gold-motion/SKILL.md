@@ -48,4 +48,5 @@ Video dọc 1080×1920, 30 fps. Mọi hình ảnh là thành phần React trong 
 - Mọi chuyển động phải dựa trên `useCurrentFrame()`. Không dùng CSS `transition`/`animation`.
 - Toạ độ tuyệt đối theo khung 1080×1920. Vùng an toàn cho nội dung là y≈250–1300, vì phụ đề nằm quanh y=1400.
 - Trên Windows, whisper.cpp không chạy trong đường dẫn có dấu tiếng Việt. `nap-giong.ps1` đã tự dùng `%LOCALAPPDATA%\remotion-whisper`.
-- Tiếng hiệu ứng lấy từ `remotion.media` (cần mạng khi render).
+- Tiếng hiệu ứng (`whoosh`, `click`, `ding`, `switch`) nằm sẵn trong `public/sfx/`, font Be Vietnam Pro + JetBrains Mono nằm trong `public/fonts/` (nạp bởi `src/fonts.ts`). Render không cần mạng.
+- Video `gold-github` ("9 dự án mã nguồn mở") là ví dụ thứ hai, dài 3 phút 37 giây, 61 cảnh.
