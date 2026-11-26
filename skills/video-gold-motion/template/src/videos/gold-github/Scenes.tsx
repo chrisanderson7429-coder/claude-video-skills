@@ -2,10 +2,11 @@
 // Mỗi đoạn kịch bản chia thành nhiều cảnh ngắn (≤ 6 giây), cắt đúng chỗ ngắt câu của giọng đọc.
 // q("cụm từ", lần, lệch) = frame (trong đoạn) khi giọng bắt đầu nói cụm đó.
 import React from "react";
-import { useCurrentFrame } from "remotion";
+import { Img, staticFile, useCurrentFrame } from "remotion";
 import { cues } from "../../scenes/common";
+import { LOGO_PATHS } from "./logos";
 import {
-  K, FONT, MONO, Beats, Big, Chip, Counter, Cursor, Glass, Ico, IcoTile, In, Kicker, KWords, Mono, Tick, TitleCard, Typed, Wire, XMark, enter, lerp, spr,
+  K, FONT, MONO, Beats, DarkShot, GithubMark, Big, Chip, Counter, Cursor, Glass, Ico, IcoTile, In, Kicker, KWords, Mono, Tick, TitleCard, Typed, Wire, XMark, enter, lerp, spr,
 } from "../../components/motion/kit";
 
 type SceneProps = { end: number };
@@ -58,7 +59,7 @@ const RepoCard: React.FC<{ at: number; owner: string; name: string; y?: number; 
   return (
     <Glass at={at} x={70} y={y} w={940} pad={0} r={30} on={at + 10}>
       <div style={{ ...row, gap: 16, padding: "30px 34px", borderBottom: `1.5px solid ${K.line}` }}>
-        <Ico name="git" size={50} color={K.accentHi} />
+        <GithubMark size={50} color={K.text} />
         <div style={{ fontFamily: FONT, fontSize: owner.length + name.length > 28 ? 36 : 44, lineHeight: 1.26 }}>
           <span style={{ color: K.muted, fontWeight: 600 }}>{owner} / </span>
           <span style={{ color: K.text, fontWeight: 800 }}>{name}</span>
@@ -118,6 +119,46 @@ const Waveform: React.FC<{ x: number; y: number; w: number; h: number; n?: numbe
   );
 };
 
+/** Logo thật: đường SVG simple-icons (`name`) hoặc ảnh trong public (`img`), đặt trong ô bo góc. */
+const Brand: React.FC<{ name?: string; img?: string; size?: number; bg?: string; color?: string; pad?: number }> = ({ name, img, size = 120, bg = "#FFFFFF", color = "#111", pad }) => (
+  <div style={{ width: size, height: size, borderRadius: size * 0.26, background: bg, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 20px 50px rgba(0,0,0,0.55)", overflow: "hidden", flexShrink: 0 }}>
+    {name ? (
+      <svg width={size - (pad ?? size * 0.4)} height={size - (pad ?? size * 0.4)} viewBox="0 0 24 24"><path d={LOGO_PATHS[name]} fill={color} /></svg>
+    ) : (
+      <Img src={staticFile(img!)} style={{ width: size - (pad ?? 0), height: size - (pad ?? 0), objectFit: "contain" }} />
+    )}
+  </div>
+);
+const M = (f: string) => `gold-github/media/${f}`;
+
+/** Khung trình duyệt chứa nhiều ảnh thật, chuyển mờ dần từ ảnh này sang ảnh kia tại các mốc `at`. */
+const ShotSwap: React.FC<{ at: number; x: number; y: number; w: number; h: number; url: string; list: { at: number; src: string; ar: number; fx?: number; fy?: number; z?: number; url?: string }[] }> = ({ at, x, y, w, h, url, list }) => {
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  const BAR = 54, vw = w - 4, vh = h - BAR - 4;
+  const cur = [...list].reverse().find((s) => f >= s.at) ?? list[0];
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: w, height: h, borderRadius: 26, overflow: "hidden", background: "#121010", border: "2px solid rgba(255,255,255,0.14)", boxShadow: "0 40px 90px rgba(0,0,0,0.6), 0 0 60px rgba(212,168,67,0.18)", ...enter(f, at, { y: 60, s: 0.88, blur: 18 }) }}>
+      <div style={{ height: BAR, display: "flex", alignItems: "center", gap: 10, padding: "0 20px", background: "#1A1715", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+        {["#FF5F57", "#FEBC2E", "#28C840"].map((c) => <div key={c} style={{ width: 13, height: 13, borderRadius: 7, background: c, opacity: 0.85 }} />)}
+        <div style={{ marginLeft: 12, flex: 1, height: 32, borderRadius: 10, background: "#26221F", display: "flex", alignItems: "center", padding: "0 14px", fontFamily: MONO, fontSize: 20, color: "#B5ADA3", whiteSpace: "nowrap", overflow: "hidden" }}>{cur.url ?? url}</div>
+      </div>
+      <div style={{ position: "relative", width: vw, height: vh, overflow: "hidden" }}>
+        {list.map((s, k) => {
+          const next = list[k + 1];
+          const o = lerp(f, s.at, s.at + 8, k === 0 ? 1 : 0, 1) * (next ? 1 - lerp(f, next.at, next.at + 8, 0, 1) : 1);
+          if (o <= 0) return null;
+          const z = (s.z ?? 1) * (1 + 0.04 * lerp(f, s.at, s.at + 120, 0, 1));
+          const iw = vw * z, ih = iw * s.ar;
+          const left = Math.min(0, Math.max(vw - iw, vw / 2 - (s.fx ?? 0.5) * iw));
+          const top = Math.min(0, Math.max(vh - ih, vh / 2 - (s.fy ?? 0) * ih));
+          return <Img key={s.src} src={staticFile(s.src)} style={{ position: "absolute", left, top, width: iw, height: ih, opacity: o }} />;
+        })}
+      </div>
+    </div>
+  );
+};
+
 /* ═════════════ 0 · Mở đầu ═════════════ */
 export const G0: React.FC<SceneProps> = ({ end }) => {
   const q = cues(0);
@@ -132,11 +173,11 @@ export const G0: React.FC<SceneProps> = ({ end }) => {
           <>
             <div style={{ position: "absolute", left: 0, top: 290, width: 1080, ...col, ...enter(f, 0, { y: 0, s: 0.3, damping: 11 }) }}>
               <div style={{ width: 300, height: 300, borderRadius: 999, ...col, background: "radial-gradient(circle at 35% 30%, rgba(240,206,128,0.4), rgba(212,168,67,0.12) 60%, rgba(255,255,255,0.03))", border: `2px solid ${K.accent}`, boxShadow: `0 0 ${80 + 20 * Math.sin(f / 6)}px ${K.accentGlow}` }}>
-                <Ico name="git" size={170} color={K.accentHi} />
+                <div style={{ rotate: `${(1 - spr(f, 0, 12, 90)) * -40}deg` }}><GithubMark size={200} color="#FFFFFF" /></div>
               </div>
             </div>
-            <In at={4} x={90} y={640} w={900} style={{ textAlign: "center" }}><Kicker size={30}>GitHub</Kicker></In>
-            <KWords at={q("dự án", 0, -2)} y={720} size={110} text={"Dự án\nmã nguồn mở"} hot={["mã", "nguồn", "mở"]} />
+            <In at={4} x={90} y={630} w={900} style={{ textAlign: "center" }}><Big size={56} style={{ textTransform: "none" }}>GitHub</Big></In>
+            <KWords at={q("dự án", 0, -2)} y={740} size={110} text={"Dự án\nmã nguồn mở"} hot={["mã", "nguồn", "mở"]} />
           </>
         ),
       },
@@ -182,7 +223,10 @@ export const G0: React.FC<SceneProps> = ({ end }) => {
           <>
             <Node at={q("nhiều nhu cầu", 0, -3)} x={270} y={520} icon="coin" label="Thuê bao" r={100} />
             <Wire at={q("nhiều nhu cầu", 0, 8)} d="M410 520 C 520 440, 560 600, 670 520" dur={12} dots={2} />
-            <Node at={q("lựa chọn khác", 0, -6)} on={q("lựa chọn khác")} x={810} y={520} icon="git" label="Mã nguồn mở" r={100} />
+            <In at={q("lựa chọn khác", 0, -6)} x={640} y={420} w={340} style={{ ...col }}>
+              <div style={{ width: 200, height: 200, borderRadius: 999, ...col, background: "rgba(212,168,67,0.16)", border: `2px solid ${K.accent}`, boxShadow: `0 0 50px ${K.accentGlow}` }}><GithubMark size={110} color="#FFFFFF" /></div>
+              <div style={{ marginTop: 16, fontFamily: FONT, fontWeight: 700, fontSize: 34, color: K.text }}>Mã nguồn mở</div>
+            </In>
             <KWords at={q("lựa chọn khác", 0, -2)} y={860} size={100} text={"Có lựa chọn\nkhác"} hot={["khác"]} step={3} />
           </>
         ),
@@ -213,16 +257,17 @@ export const G1: React.FC<SceneProps> = ({ end }) => {
   const steps: [string, string, string][] = [["file", "Cài theo README", "theo README,"], ["layers", "Chọn mô hình", "chọn mô hình"], ["chat", "Nhập yêu cầu", "nhập yêu cầu."]];
   return (
     <Beats end={end} list={[
-      { a: q("Đầu tiên"), t: "zoom", el: <TitleCard at={q("Đầu tiên")} n={1} name="OpenHiggsfield" repo="github.com/Anil-matcha/Open-Generative-AI" /> },
+      { a: q("Đầu tiên"), t: "zoom", el: <TitleCard at={q("Đầu tiên")} n={1} name="OpenHiggsfield" repo="github.com/Anil-matcha/Open-Generative-AI" logo={<Brand img={M("ogai_banner.jpg")} size={110} bg="#000" />} /> },
       {
         a: q("Video gọi nó", 0, -3), t: "whipL", el: (
           <>
             <In at={q("Video gọi nó", 0, -3)} x={90} y={330} w={900} style={{ textAlign: "center" }}><Kicker size={30} color={K.muted}>Tên gọi trong video</Kicker></In>
-            <Glass at={q("Video gọi nó", 0, -1)} x={110} y={420} w={860} h={300} tone="accent" r={50} style={{ ...col }}>
-              <div style={{ ...row, gap: 20 }}><Ico name="image" size={80} color="#1A1306" /><Ico name="play" size={80} color="#1A1306" /></div>
-              <Big size={72} color="#1A1306" style={{ marginTop: 20, textTransform: "none" }}>OpenHiggsfield</Big>
-            </Glass>
-            <KWords at={q("OpenHiggsfield", 0, 6)} y={820} size={72} text={"Tạo ảnh · video AI"} hot={["AI"]} step={2} />
+            <In at={q("Video gọi nó", 0, -1)} x={250} y={400} w={580}>
+              <div style={{ width: 580, height: 580, borderRadius: 48, overflow: "hidden", border: `2px solid ${K.accent}`, boxShadow: `0 0 70px ${K.accentGlow}, 0 40px 80px rgba(0,0,0,0.6)` }}>
+                <Img src={staticFile(M("ogai_banner.jpg"))} style={{ width: 580, height: 580, scale: String(1 + 0.04 * lerp(f, q("Video gọi nó"), q("Video gọi nó", 0, 60), 0, 1)) }} />
+              </div>
+            </In>
+            <KWords at={q("OpenHiggsfield", 0, 6)} y={1030} size={72} text={"Tạo ảnh · video AI"} hot={["AI"]} step={2} />
           </>
         ),
       },
@@ -238,9 +283,15 @@ export const G1: React.FC<SceneProps> = ({ end }) => {
       {
         a: q("Bạn cài ứng dụng", 0, -3), t: "rise", el: (
           <>
-            <Wire at={q(steps[1][2], 0, -12)} d="M540 530 L540 650" dur={10} dots={2} />
-            <Wire at={q(steps[2][2], 0, -12)} d="M540 905 L540 1030" dur={10} dots={2} />
-            {steps.map(([ic, t, ph], k) => <Node key={t} at={q(ph, 0, -8)} on={q(ph)} x={540} y={370 + k * 380} icon={ic} label={t} r={86} />)}
+            <DarkShot at={q("Bạn cài ứng dụng", 0, -3)} src={M("ogai_demo.mp4")} video={{ from: 1.5, rate: 1.9 }} url="localhost · Open-Generative-AI" ar={960 / 1600} x={40} y={290} w={1000} h={660} />
+            {steps.map(([ic, t, ph], k) => {
+              const lit = f >= q(ph);
+              return (
+                <div key={t} style={{ position: "absolute", left: 40 + k * 340, top: 1000, width: 320, height: 200, borderRadius: 26, boxSizing: "border-box", ...col, gap: 14, background: lit ? "rgba(212,168,67,0.16)" : "rgba(255,255,255,0.05)", border: `2px solid ${lit ? K.accent : K.line}`, boxShadow: lit ? `0 0 40px ${K.accentGlow}` : "none", fontFamily: FONT, color: K.text, ...enter(f, q(ph, 0, -8), { y: 40, s: 0.6 }) }}>
+                  <Ico name={ic} size={60} color={lit ? K.accentHi : K.muted} /><span style={{ fontSize: 32, fontWeight: 700, lineHeight: 1.26 }}>{t}</span>
+                </div>
+              );
+            })}
           </>
         ),
       },
@@ -278,19 +329,14 @@ export const G2: React.FC<SceneProps> = ({ end }) => {
   const needle = -120 + 240 * spr(f, g + 6, 9, 60) * (0.75 + 0.05 * Math.sin(f / 5));
   return (
     <Beats end={end} list={[
-      { a: q("Thứ hai"), t: "zoom", el: <TitleCard at={q("Thứ hai")} n={2} name="VoiceStudio" repo="github.com/debpalash/VoiceStudio" /> },
+      { a: q("Thứ hai"), t: "zoom", el: <TitleCard at={q("Thứ hai")} n={2} name="VoiceStudio" repo="github.com/debpalash/VoiceStudio" logo={<Brand img={M("logo_voicestudio.png")} size={110} bg="transparent" />} /> },
       {
         a: q("Công cụ chạy", 0, -3), t: "zoom", el: (
           <>
-            <In at={q("Công cụ chạy", 0, -3)} x={240} y={270} w={600}>
-              <div style={{ width: 600, height: 380, borderRadius: 30, border: "3px solid rgba(255,255,255,0.25)", background: "linear-gradient(160deg, #241D18, #141110)", boxShadow: `0 40px 80px rgba(0,0,0,0.6), 0 0 60px rgba(212,168,67,0.2)`, position: "relative", overflow: "hidden" }}>
-                <Waveform x={60} y={110} w={480} h={160} at={q("Công cụ chạy", 0, 4)} />
-              </div>
-              <div style={{ width: 200, height: 22, margin: "0 auto", background: "rgba(255,255,255,0.18)", borderRadius: "0 0 14px 14px" }} />
-            </In>
-            <Chip at={q("máy cá nhân", 0, -2)} x={290} y={720} tone="glass" size={36}>Chạy trên máy cá nhân</Chip>
+            <DarkShot at={q("Công cụ chạy", 0, -3)} src={M("vs_tour.mp4")} video={{ from: 0, rate: 1.6 }} url="VoiceStudio · chạy trên máy bạn" ar={778 / 1120} x={40} y={270} w={1000} h={600} looks={[{ at: 0, fx: 0.5, fy: 0.3, z: 1 }]} />
+            <Chip at={q("máy cá nhân", 0, -2)} x={290} y={888} size={34}>Chạy trên máy cá nhân</Chip>
             {([["mic", "Tạo giọng đọc", "tạo giọng đọc,"], ["user", "Nhân bản giọng", "nhân bản giọng"], ["play", "Lồng tiếng video", "lồng tiếng video."]] as const).map(([ic, t, ph], k) => (
-              <Glass key={t} at={q(ph, 0, -4)} x={60 + k * 330} y={860} w={300} h={300} pad={20} on={q(ph)} style={{ ...col }}>
+              <Glass key={t} at={q(ph, 0, -4)} x={60 + k * 330} y={990} w={300} h={250} pad={18} on={q(ph)} style={{ ...col }}>
                 <IcoTile name={ic} size={110} on={f >= q(ph)} />
                 <div style={{ marginTop: 22, fontSize: 34, fontWeight: 700, lineHeight: 1.26 }}>{t}</div>
               </Glass>
@@ -308,9 +354,10 @@ export const G2: React.FC<SceneProps> = ({ end }) => {
                 return <div key={o} style={{ width: 290, height: 150, borderRadius: 28, ...col, fontFamily: FONT, fontWeight: 700, fontSize: 40, color: on ? "#1A1306" : K.text, background: on ? K.accent : "rgba(255,255,255,0.06)", border: `2px solid ${on ? K.accent : K.line}`, boxShadow: on ? `0 0 40px ${K.accentGlow}` : "none", ...enter(f, q("hệ điều hành", 0, -6 + k * 3), { y: 40, s: 0.6 }) }}>{o}</div>;
               })}
             </div>
-            <Glass at={dl - 8} x={90} y={720} w={900} pad={36} on={dl}>
+            <DarkShot at={q("hệ điều hành", 0, 4)} src={M("vs_models.jpg")} url="VoiceStudio · Model packs" ar={1000 / 1440} x={90} y={660} w={900} h={430} looks={[{ at: 0, fx: 0.5, fy: 0.15, z: 1.25 }]} />
+            <Glass at={dl - 8} x={90} y={1110} w={900} pad={26} on={dl}>
               <div style={{ ...row, gap: 18 }}><Ico name="download" size={50} color={K.accentHi} /><span style={{ fontSize: 40, fontWeight: 700, flex: 1 }}>Tải mô hình phù hợp</span><Mono size={34} color={K.accentHi}><Counter at={dl} dur={40} from={0} to={100} />%</Mono></div>
-              <div style={{ marginTop: 28, height: 18, borderRadius: 9, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
+              <div style={{ marginTop: 18, height: 16, borderRadius: 8, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}>
                 <div style={{ height: "100%", width: `${lerp(f, dl, dl + 40, 0, 100)}%`, background: `linear-gradient(90deg, ${K.accent}, ${K.accentHi})`, boxShadow: `0 0 20px ${K.accentGlow}` }} />
               </div>
             </Glass>
@@ -369,9 +416,18 @@ export const G3: React.FC<SceneProps> = ({ end }) => {
       {
         a: q("nghiên cứu", 0, -3), t: "whipL", el: (
           <>
-            {([["search", "Nghiên cứu từ khóa", "nghiên cứu"], ["chart", "Theo dõi thứ hạng", "theo dõi thứ hạng,"], ["share", "Phân tích backlink", "phân tích backlink"], ["shield", "Kiểm tra website", "kiểm tra website."]] as const).map(([ic, t, ph], k) => (
-              <StepRow key={t} at={q(ph, 0, -5)} on={q(ph)} y={300 + k * 230} h={190} icon={ic} label={t} done={q(ph, 0, 6)} />
-            ))}
+            <ShotSwap at={q("nghiên cứu", 0, -3)} x={40} y={280} w={1000} h={700} url="OpenSEO" list={[
+              { at: 0, src: M("seo_keyword-overview.jpg"), ar: 1000 / 1600, fx: 0.55, fy: 0.05, z: 1.15, url: "OpenSEO · Keyword overview" },
+              { at: q("theo dõi thứ hạng,", 0, -3), src: M("seo_rank-tracker.jpg"), ar: 1000 / 1600, fx: 0.55, fy: 0.05, z: 1.15, url: "OpenSEO · Rank tracker" },
+              { at: q("phân tích backlink", 0, -3), src: M("seo_backlinks-history.jpg"), ar: 834 / 1600, fx: 0.5, fy: 0, z: 1.1, url: "OpenSEO · Backlinks" },
+              { at: q("kiểm tra website.", 0, -3), src: M("seo_seo-audit.jpg"), ar: 1000 / 1600, fx: 0.55, fy: 0.05, z: 1.15, url: "OpenSEO · Site audit" },
+            ]} />
+            <div style={{ position: "absolute", left: 40, top: 1020, width: 1000, display: "flex", flexWrap: "wrap", gap: 16, justifyContent: "center" }}>
+              {([["search", "Từ khóa", "nghiên cứu"], ["chart", "Thứ hạng", "theo dõi thứ hạng,"], ["share", "Backlink", "phân tích backlink"], ["shield", "Kiểm tra website", "kiểm tra website."]] as const).map(([ic, t, ph]) => {
+                const lit = f >= q(ph);
+                return <div key={t} style={{ ...row, gap: 12, padding: "16px 26px", borderRadius: 999, fontFamily: FONT, fontWeight: 700, fontSize: 32, color: lit ? "#1A1306" : K.muted, background: lit ? K.accent : "rgba(255,255,255,0.05)", border: `2px solid ${lit ? K.accent : K.line}`, boxShadow: lit ? `0 0 30px ${K.accentGlow}` : "none", ...enter(f, q(ph, 0, -6), { y: 20, s: 0.6 }) }}><Ico name={ic} size={34} color={lit ? "#1A1306" : K.muted} />{t}</div>;
+              })}
+            </div>
           </>
         ),
       },
@@ -380,7 +436,7 @@ export const G3: React.FC<SceneProps> = ({ end }) => {
           <>
             <RepoCard at={q("Repo đối chiếu", 0, -3)} owner="duckduckdeploy" name="openseo" y={300} files={["README.md", "docker-compose.yml"]} />
             <Glass at={q("tự host", 0, -6)} x={70} y={720} w={940} pad={34} on={q("Docker.")}>
-              <div style={{ ...row, gap: 16 }}><IcoTile name="box" size={84} on={f >= q("Docker.")} /><span style={{ fontSize: 40, fontWeight: 700 }}>Tự host bằng Docker</span></div>
+              <div style={{ ...row, gap: 20 }}><Brand name="docker" size={90} bg="#2496ED" color="#FFFFFF" /><span style={{ fontSize: 40, fontWeight: 700 }}>Tự host bằng Docker</span></div>
               <div style={{ marginTop: 24, padding: "20px 24px", borderRadius: 18, background: "rgba(0,0,0,0.35)", border: `1.5px solid ${K.line}` }}>
                 <Mono size={34} color={K.accentHi}>$ <Typed at={q("tự host", 0, 0)} text="docker compose up -d" cps={1.2} /></Mono>
               </div>
@@ -441,7 +497,7 @@ export const G4: React.FC<SceneProps> = ({ end }) => {
   const dk = q("Hãy bắt đầu", 0, -3);
   return (
     <Beats end={end} list={[
-      { a: q("Thứ tư"), t: "zoom", el: <TitleCard at={q("Thứ tư")} n={4} name="AppFlowy" repo="github.com/AppFlowy-IO/AppFlowy" /> },
+      { a: q("Thứ tư"), t: "zoom", el: <TitleCard at={q("Thứ tư")} n={4} name="AppFlowy" repo="github.com/AppFlowy-IO/AppFlowy" logo={<Brand img={M("logo_appflowy.svg")} size={110} bg="#FFFFFF" pad={26} />} /> },
       {
         a: q("Nếu bạn cần", 0, -3), t: "whipL", el: (
           <>
@@ -462,12 +518,12 @@ export const G4: React.FC<SceneProps> = ({ end }) => {
         a: q("đây là lựa chọn", 0, -3), t: "zoom", el: (
           <>
             <In at={q("đây là lựa chọn", 0, -3)} x={120} y={360} w={320}>
-              <div style={{ width: 320, height: 320, borderRadius: 60, background: "#F5F1EA", ...col, boxShadow: "0 30px 70px rgba(0,0,0,0.6)" }}><span style={{ fontFamily: "Georgia, serif", fontWeight: 700, fontSize: 210, color: "#111" }}>N</span></div>
+              <Brand name="notion" size={320} bg="#FFFFFF" color="#111111" pad={110} />
               <div style={{ marginTop: 20, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 38, color: K.muted }}>Notion</div>
             </In>
             <Wire at={q("thay cho", 0, -6)} d="M470 520 L610 520" dur={8} dots={2} />
             <In at={q("đáng cân nhắc", 0, -4)} x={640} y={360} w={320}>
-              <div style={{ width: 320, height: 320, borderRadius: 60, ...col, background: `linear-gradient(160deg, ${K.accentHi}, ${K.accent} 55%, #B08425)`, boxShadow: `0 0 60px ${K.accentGlow}` }}><Ico name="layers" size={180} color="#1A1306" /></div>
+              <div style={{ borderRadius: 84, boxShadow: `0 0 70px ${K.accentGlow}` }}><Brand img={M("logo_appflowy.svg")} size={320} bg="#FFFFFF" pad={110} /></div>
               <div style={{ marginTop: 20, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 38, color: K.text }}>AppFlowy</div>
             </In>
             <KWords at={q("một phần", 0, -2)} y={880} size={80} text={"Thay một phần\nnhu cầu"} hot={["một", "phần"]} step={2} />
@@ -477,16 +533,8 @@ export const G4: React.FC<SceneProps> = ({ end }) => {
       {
         a: dk, t: "rise", el: (
           <>
-            <In at={dk} x={140} y={330} w={800}>
-              <div style={{ width: 800, height: 500, borderRadius: 30, border: "3px solid rgba(255,255,255,0.25)", background: "linear-gradient(160deg, #241D18, #141110)", boxShadow: `0 40px 80px rgba(0,0,0,0.6)`, overflow: "hidden" }}>
-                <div style={{ height: 56, ...row, gap: 10, padding: "0 22px", background: "#1A1715" }}>{["#FF5F57", "#FEBC2E", "#28C840"].map((c) => <div key={c} style={{ width: 14, height: 14, borderRadius: 7, background: c }} />)}<Mono size={24} style={{ marginLeft: 12 }}>AppFlowy · Desktop</Mono></div>
-                <div style={{ display: "flex", height: 444 }}>
-                  <div style={{ width: 200, background: "rgba(255,255,255,0.04)", padding: 20, boxSizing: "border-box" }}>{[0, 1, 2, 3].map((k) => <div key={k} style={{ height: 18, borderRadius: 9, marginBottom: 22, width: `${90 - k * 12}%`, background: k === 0 ? K.accent : "rgba(255,255,255,0.15)" }} />)}</div>
-                  <div style={{ flex: 1, padding: 30, ...col }}><IcoTile name="download" size={140} on /></div>
-                </div>
-              </div>
-            </In>
-            <KWords at={q("ứng dụng desktop", 0, -4)} y={930} size={80} text={"Bắt đầu với\nbản desktop"} hot={["desktop"]} step={2} />
+            <DarkShot at={dk} src={M("af_welcome.jpg")} url="AppFlowy · Desktop" ar={1140 / 1600} x={40} y={290} w={1000} h={620} looks={[{ at: 0, fx: 0.35, fy: 0, z: 1.05 }]} />
+            <KWords at={q("ứng dụng desktop", 0, -4)} y={960} size={80} text={"Bắt đầu với\nbản desktop"} hot={["desktop"]} step={2} />
           </>
         ),
       },
@@ -595,37 +643,29 @@ export const G6: React.FC<SceneProps> = ({ end }) => {
   const q = cues(6);
   const f = useCurrentFrame();
   const gt = q("Công cụ tập trung", 0, -3);
-  const tasks: [string, number, number][] = [["Thiết kế", 0, 0.35], ["Phát triển", 0.25, 0.7], ["Kiểm thử", 0.55, 0.85], ["Ra mắt", 0.8, 1]];
   const mig = q("Nó không tự chuyển", 0, -3);
   return (
     <Beats end={end} list={[
-      { a: q("Thứ sáu"), t: "zoom", el: <TitleCard at={q("Thứ sáu")} n={6} name="OpenProject" repo="github.com/opf/openproject" /> },
+      { a: q("Thứ sáu"), t: "zoom", el: <TitleCard at={q("Thứ sáu")} n={6} name="OpenProject" repo="github.com/opf/openproject" logo={<Brand name="openproject" size={110} bg="#1A67A3" color="#FFFFFF" />} /> },
       {
         a: gt, t: "whipL", el: (
           <>
-            <KWords at={gt} y={280} size={80} text="Quản lý dự án" hot={["dự", "án"]} step={2} />
-            <Glass at={gt + 4} x={60} y={450} w={960} pad={30} on={q("quản lý dự án,")}>
-              {tasks.map(([t, a0, a1], k) => {
-                const at = gt + 8 + k * 5;
-                const w = lerp(f, at, at + 18, 0, 1);
-                const who = f >= q("phân công", 0, k * 3);
-                return (
-                  <div key={t} style={{ ...row, gap: 16, height: 110 }}>
-                    <span style={{ width: 210, fontSize: 32, fontWeight: 700 }}>{t}</span>
-                    <div style={{ flex: 1, position: "relative", height: 50 }}>
-                      <div style={{ position: "absolute", left: `${a0 * 100}%`, width: `${(a1 - a0) * 100 * w}%`, height: 50, borderRadius: 14, background: k === 1 ? `linear-gradient(90deg, ${K.accent}, ${K.accentHi})` : "rgba(212,168,67,0.35)", boxShadow: k === 1 ? `0 0 20px ${K.accentGlow}` : "none" }} />
-                    </div>
-                    <div style={{ width: 56, height: 56, borderRadius: 28, ...col, background: who ? K.accent : "rgba(255,255,255,0.06)", color: "#1A1306", fontWeight: 800, fontSize: 26, scale: String(who ? 0.6 + 0.4 * spr(f, q("phân công", 0, k * 3), 10, 160) : 1) }}>{who ? "ABCD"[k] : ""}</div>
-                  </div>
-                );
+            <KWords at={gt} y={270} size={80} text="Quản lý dự án" hot={["dự", "án"]} step={2} />
+            <DarkShot at={gt + 2} src={M("op_gantt.mp4")} video={{ from: 27, rate: 3 }} url="OpenProject · Gantt" ar={498 / 1600} x={40} y={420} w={1000} h={640} looks={[{ at: 0, fx: 0.62, fy: 0.45, z: 2.15 }]} />
+            <Chip at={q("quản lý dự án,", 0, 0)} x={330} y={1110} size={38}>Lập kế hoạch · Gantt</Chip>
+          </>
+        ),
+      },
+      {
+        a: q("phân công nhiệm vụ,", 0, -3), t: "zoom", el: (
+          <>
+            <DarkShot at={q("phân công nhiệm vụ,", 0, -3)} src={M("op_boards.mp4")} video={{ from: 2, rate: 1.4 }} url="OpenProject · Boards" ar={946 / 1600} x={40} y={290} w={1000} h={700} looks={[{ at: 0, fx: 0.55, fy: 0.15, z: 1.25 }]} />
+            <div style={{ position: "absolute", left: 40, top: 1040, width: 1000, ...row, justifyContent: "center", gap: 16 }}>
+              {([["user", "Phân công", "phân công nhiệm vụ,"], ["chart", "Tiến độ", "tiến độ"], ["share", "Cộng tác nhóm", "cộng tác nhóm."]] as const).map(([ic, t, ph]) => {
+                const lit = f >= q(ph);
+                return <div key={t} style={{ ...row, gap: 12, padding: "16px 26px", borderRadius: 999, fontFamily: FONT, fontWeight: 700, fontSize: 32, color: lit ? "#1A1306" : K.muted, background: lit ? K.accent : "rgba(255,255,255,0.05)", border: `2px solid ${lit ? K.accent : K.line}`, boxShadow: lit ? `0 0 30px ${K.accentGlow}` : "none", ...enter(f, q(ph, 0, -6), { y: 20, s: 0.6 }) }}><Ico name={ic} size={34} color={lit ? "#1A1306" : K.muted} />{t}</div>;
               })}
-              <div style={{ marginTop: 16, ...row, gap: 14 }}>
-                <Mono size={28}>Tiến độ</Mono>
-                <div style={{ flex: 1, height: 16, borderRadius: 8, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}><div style={{ height: "100%", width: `${lerp(f, q("tiến độ"), q("tiến độ", 0, 30), 0, 62)}%`, background: K.ok }} /></div>
-                <Mono size={28} color={K.ok}><Counter at={q("tiến độ")} dur={30} from={0} to={62} />%</Mono>
-              </div>
-            </Glass>
-            <Chip at={q("cộng tác nhóm.")} x={330} y={1110} size={38}>Cộng tác nhóm</Chip>
+            </div>
           </>
         ),
       },
@@ -657,10 +697,10 @@ export const G6: React.FC<SceneProps> = ({ end }) => {
       {
         a: mig, t: "spin", el: (
           <>
-            <Node at={mig} x={250} y={420} icon="target" label="Asana" r={100} />
+            <In at={mig} x={110} y={320} w={280} style={{ ...col }}><Brand name="asana" size={200} bg="#FFFFFF" color="#F06A6A" /><div style={{ marginTop: 16, fontFamily: FONT, fontWeight: 700, fontSize: 34, color: K.text }}>Asana</div></In>
             <Wire at={q("toàn bộ quy trình", 0, -4)} d="M380 420 L700 420" dur={14} dots={3} color={K.warn} />
             <XMark at={q("sang", 0, 0)} x={490} y={370} size={100} />
-            <Node at={q("toàn bộ quy trình", 0, 4)} x={830} y={420} icon="plan" label="OpenProject" r={100} />
+            <In at={q("toàn bộ quy trình", 0, 4)} x={690} y={320} w={280} style={{ ...col }}><Brand name="openproject" size={200} bg="#1A67A3" color="#FFFFFF" /><div style={{ marginTop: 16, fontFamily: FONT, fontWeight: 700, fontSize: 34, color: K.text }}>OpenProject</div></In>
             <div style={{ position: "absolute", left: 0, top: 720, width: 1080, ...col, ...enter(f, q("thiết lập.", 0, -8), { y: 0, s: 0.4 }) }}>
               <div style={{ rotate: `${f * 3}deg` }}><Ico name="gear" size={200} color={K.accentHi} /></div>
             </div>
@@ -681,7 +721,7 @@ export const G7: React.FC<SceneProps> = ({ end }) => {
   const pick = q("chọn giờ.");
   return (
     <Beats end={end} list={[
-      { a: q("Thứ bảy"), t: "zoom", el: <TitleCard at={q("Thứ bảy")} n={7} name="Cal.com" repo="github.com/calcom/cal.com" /> },
+      { a: q("Thứ bảy"), t: "zoom", el: <TitleCard at={q("Thứ bảy")} n={7} name="Cal.com" repo="github.com/calcom/cal.com" logo={<Brand name="caldotcom" size={110} bg="#FFFFFF" color="#111111" pad={30} />} /> },
       {
         a: cal, t: "whipL", el: (
           <>
@@ -718,7 +758,7 @@ export const G7: React.FC<SceneProps> = ({ end }) => {
           <>
             <In at={q("Lưu ý repo", 0, -3)} x={90} y={290} w={900} style={{ textAlign: "center" }}><Kicker size={30}>Lưu ý</Kicker></In>
             <Glass at={q("calcom/cal.com", 0, -4)} x={140} y={370} w={800} h={170} pad={30} on={q("calcom/cal.com")} style={{ ...row, justifyContent: "center" }}>
-              <Ico name="git" size={56} color={K.accentHi} /><Mono size={44} color={K.text}>calcom/cal.com</Mono>
+              <GithubMark size={56} color={K.text} /><Mono size={44} color={K.text}>calcom/cal.com</Mono>
             </Glass>
             <Wire at={q("hiện chuyển tới", 0, -4)} d="M540 560 L540 690" dur={10} dots={2} />
             <Glass at={q("Cal.diy,", 0, -6)} x={140} y={710} w={800} h={230} tone="accent" r={50} style={{ ...col }}>
@@ -755,7 +795,7 @@ export const G8: React.FC<SceneProps> = ({ end }) => {
   const team = q("giúp đội ngũ", 0, -3);
   return (
     <Beats end={end} list={[
-      { a: q("Thứ tám"), t: "zoom", el: <TitleCard at={q("Thứ tám")} n={8} name="Chatwoot" repo="github.com/chatwoot/chatwoot" /> },
+      { a: q("Thứ tám"), t: "zoom", el: <TitleCard at={q("Thứ tám")} n={8} name="Chatwoot" repo="github.com/chatwoot/chatwoot" logo={<Brand name="chatwoot" size={110} bg="#1F93FF" color="#FFFFFF" />} /> },
       {
         a: gom, t: "zoom", el: (
           <>
@@ -770,21 +810,17 @@ export const G8: React.FC<SceneProps> = ({ end }) => {
       },
       {
         a: team, t: "whipL", el: (
-          <Glass at={team} x={70} y={320} w={940} pad={30} on={team + 6}>
-            <div style={{ ...row, gap: 14 }}><Ico name="inbox" size={46} color={K.accentHi} /><span style={{ fontSize: 38, fontWeight: 700 }}>Hộp thư chung</span></div>
-            {([["chat", "Hỏi về đơn hàng #1024", "An"], ["mail", "Xin hóa đơn VAT", "Bình"], ["phone", "Đổi lịch giao hàng", "Chi"], ["share", "Hỏi giá sỉ", "An"]] as const).map(([ic, t, who], k) => {
-              const as = q("phân công", 0, k * 3);
-              const done = q("theo dõi phản hồi.", 0, k * 3);
-              return (
-                <div key={t} style={{ ...row, gap: 16, marginTop: 20, padding: "20px 22px", borderRadius: 18, background: "rgba(255,255,255,0.04)", border: `1.5px solid ${K.line}`, ...enter(f, team + 4 + k * 3, { y: 20, x: 50, blur: 6 }) }}>
-                  <Ico name={ic} size={40} color={K.muted} />
-                  <span style={{ fontSize: 32, fontWeight: 600, flex: 1 }}>{t}</span>
-                  {f >= as && <div style={{ padding: "8px 18px", borderRadius: 999, background: K.accent, color: "#1A1306", fontWeight: 800, fontSize: 26, ...enter(f, as, { y: 0, s: 0.4, damping: 10 }) }}>{who}</div>}
-                  <Tick at={done} size={44} color={K.ok} />
-                </div>
-              );
-            })}
-          </Glass>
+          <>
+            <DarkShot at={team} src={M("cw_dashboard.jpg")} url="Chatwoot · Hộp thư chung" ar={864 / 1600} x={40} y={290} w={1000} h={700}
+              looks={[{ at: 0, fx: 0.2, fy: 0.2, z: 1.7 }, { at: q("theo dõi phản hồi.", 0, -6), fx: 0.55, fy: 0.3, z: 1.7 }]}
+              marks={[{ at: q("phân công", 0, 0), x: 0.06, y: 0.12, w: 0.2, h: 0.2, until: q("theo dõi phản hồi.", 0, -6) }]} />
+            <div style={{ position: "absolute", left: 40, top: 1040, width: 1000, ...row, justifyContent: "center", gap: 16 }}>
+              {([["user", "Phân công", "phân công"], ["eye", "Theo dõi phản hồi", "theo dõi phản hồi."]] as const).map(([ic, t, ph]) => {
+                const lit = f >= q(ph);
+                return <div key={t} style={{ ...row, gap: 12, padding: "16px 26px", borderRadius: 999, fontFamily: FONT, fontWeight: 700, fontSize: 32, color: lit ? "#1A1306" : K.muted, background: lit ? K.accent : "rgba(255,255,255,0.05)", border: `2px solid ${lit ? K.accent : K.line}`, boxShadow: lit ? `0 0 30px ${K.accentGlow}` : "none", ...enter(f, q(ph, 0, -6), { y: 20, s: 0.6 }) }}><Ico name={ic} size={34} color={lit ? "#1A1306" : K.muted} />{t}</div>;
+              })}
+            </div>
+          </>
         ),
       },
       {
@@ -818,37 +854,31 @@ export const G9: React.FC<SceneProps> = ({ end }) => {
   const ed = q("chỉnh sửa");
   return (
     <Beats end={end} list={[
-      { a: q("Cuối cùng"), t: "zoom", el: <TitleCard at={q("Cuối cùng")} n={9} name="Cap" repo="github.com/CapSoftware/Cap" /> },
+      { a: q("Cuối cùng"), t: "zoom", el: <TitleCard at={q("Cuối cùng")} n={9} name="Cap" repo="github.com/CapSoftware/Cap" logo={<Brand img={M("logo_cap.png")} size={120} bg="transparent" />} /> },
       {
         a: rec, t: "zoom", el: (
           <>
-            <In at={rec} x={90} y={300} w={900}>
-              <div style={{ width: 900, height: 520, borderRadius: 30, border: `3px solid ${f < ed ? K.warn : "rgba(255,255,255,0.25)"}`, background: "linear-gradient(160deg, #241D18, #141110)", boxShadow: `0 40px 80px rgba(0,0,0,0.6)`, position: "relative", overflow: "hidden" }}>
-                <div style={{ position: "absolute", left: 30, top: 26, ...row, gap: 12 }}>
-                  <div style={{ width: 26, height: 26, borderRadius: 13, background: K.warn, opacity: Math.floor(f / 10) % 2 ? 1 : 0.35, boxShadow: `0 0 20px ${K.warn}` }} />
-                  <Mono size={30} color={K.text}>REC 00:0<Counter at={rec} dur={90} from={0} to={9} /></Mono>
-                </div>
-                {[0, 1, 2].map((k) => <div key={k} style={{ position: "absolute", left: 60, top: 120 + k * 90, height: 40, borderRadius: 12, width: `${70 - k * 15}%`, background: k === 0 ? "rgba(212,168,67,0.35)" : "rgba(255,255,255,0.10)" }} />)}
-                <div style={{ position: "absolute", right: 40, bottom: 30, width: 150, height: 150, borderRadius: 999, background: "rgba(212,168,67,0.25)", border: `2px solid ${K.accent}`, ...col }}><Ico name="user" size={90} color={K.accentHi} /></div>
-              </div>
-            </In>
-            <Glass at={ed - 4} x={90} y={870} w={900} h={150} pad={24} on={ed}>
-              <div style={{ position: "relative", height: 100 }}>
-                {[0, 1, 2, 3, 4].map((k) => <div key={k} style={{ position: "absolute", left: k * 168, top: 10, width: 150, height: 80, borderRadius: 12, background: k === 2 ? "rgba(212,168,67,0.35)" : "rgba(255,255,255,0.08)", border: `1.5px solid ${k === 2 ? K.accent : K.line}` }} />)}
-                <div style={{ position: "absolute", left: lerp(f, ed, ed + 60, 0, 840), top: -6, width: 4, height: 112, background: K.accentHi, boxShadow: `0 0 20px ${K.accent}` }} />
-              </div>
-            </Glass>
-            <Chip at={q("chia sẻ video,", 0, 0)} x={330} y={1080} size={38}>Quay · sửa · chia sẻ</Chip>
+            <ShotSwap at={rec} x={40} y={290} w={1000} h={700} url="Cap" list={[
+              { at: 0, src: M("cap_1-record.jpg"), ar: 800 / 1280, fx: 0.5, fy: 0.1, z: 1.05, url: "Cap · Quay màn hình" },
+              { at: ed - 3, src: M("cap_2-modes.jpg"), ar: 800 / 1280, fx: 0.5, fy: 0.1, z: 1.05, url: "Cap · Chọn vùng quay" },
+              { at: q("chia sẻ video,", 0, -3), src: M("cap_5-share.jpg"), ar: 800 / 1280, fx: 0.5, fy: 0.1, z: 1.05, url: "Cap · Chia sẻ link" },
+            ]} />
+            <div style={{ position: "absolute", left: 40, top: 1040, width: 1000, ...row, justifyContent: "center", gap: 16 }}>
+              {([["rec", "Quay", "dành cho quay màn hình"], ["edit", "Chỉnh sửa", "chỉnh sửa"], ["share", "Chia sẻ", "chia sẻ video,"]] as const).map(([ic, t, ph]) => {
+                const lit = f >= q(ph);
+                return <div key={t} style={{ ...row, gap: 12, padding: "16px 26px", borderRadius: 999, fontFamily: FONT, fontWeight: 700, fontSize: 32, color: lit ? "#1A1306" : K.muted, background: lit ? K.accent : "rgba(255,255,255,0.05)", border: `2px solid ${lit ? K.accent : K.line}`, boxShadow: lit ? `0 0 30px ${K.accentGlow}` : "none", ...enter(f, q(ph, 0, -6), { y: 20, s: 0.6 }) }}><Ico name={ic} size={34} color={lit ? "#1A1306" : K.muted} />{t}</div>;
+              })}
+            </div>
           </>
         ),
       },
       {
         a: q("tương tự nhóm", 0, -3), t: "tilt", el: (
           <>
-            <div style={{ position: "absolute", left: 0, top: 380, width: 1080, ...row, justifyContent: "center", gap: 40, ...enter(f, q("tương tự nhóm", 0, -3), { y: 0, s: 0.5 }) }}>
-              <GradNum size={150}>Cap</GradNum>
-              <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 110, color: K.muted }}>≈</div>
-              <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 150, lineHeight: 1.1, color: K.text, ...enter(f, q("Loom.", 0, -4), { y: 0, s: 0.4 }) }}>Loom</div>
+            <div style={{ position: "absolute", left: 0, top: 360, width: 1080, ...row, justifyContent: "center", gap: 50, ...enter(f, q("tương tự nhóm", 0, -3), { y: 0, s: 0.5 }) }}>
+              <div style={{ ...col, gap: 18 }}><Brand img={M("logo_cap.png")} size={240} bg="transparent" /><Big size={56} style={{ textTransform: "none" }}>Cap</Big></div>
+              <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 120, color: K.accent, marginTop: -60 }}>≈</div>
+              <div style={{ ...col, gap: 18, ...enter(f, q("Loom.", 0, -4), { y: 0, s: 0.4 }) }}><Brand name="loom" size={240} bg="#625DF5" color="#FFFFFF" /><Big size={56} style={{ textTransform: "none" }}>Loom</Big></div>
             </div>
             <KWords at={q("nhu cầu", 0, -2)} y={800} size={72} text="Cùng nhóm nhu cầu" hot={["nhu", "cầu"]} step={2} />
           </>
@@ -878,7 +908,7 @@ export const G9: React.FC<SceneProps> = ({ end }) => {
       {
         a: q("mã nguồn mở không", 0, -3), t: "zoom", el: (
           <>
-            <In at={q("mã nguồn mở không", 0, -3)} x={90} y={300} w={900} style={{ ...col }}><IcoTile name="git" size={200} on /></In>
+            <In at={q("mã nguồn mở không", 0, -3)} x={90} y={300} w={900} style={{ ...col }}><div style={{ width: 200, height: 200, borderRadius: 999, ...col, background: "rgba(212,168,67,0.16)", border: `2px solid ${K.accent}`, boxShadow: `0 0 50px ${K.accentGlow}` }}><GithubMark size={120} color="#FFFFFF" /></div></In>
             <KWords at={q("mã nguồn mở không", 0, 2)} y={570} size={96} text={"Mã nguồn mở\n≠ mọi dịch vụ\nđều miễn phí"} hot={["≠"]} step={2} />
           </>
         ),

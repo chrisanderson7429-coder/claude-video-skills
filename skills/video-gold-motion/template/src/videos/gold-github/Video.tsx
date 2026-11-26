@@ -5,6 +5,7 @@ import { sceneStart } from "../../scenes/common";
 import { phraseFrame, paraEnd, setTimeline, Word } from "../../lib";
 import { DarkBg, DarkCaptions, OVERLAP, K } from "../../components/motion/kit";
 import { GOLD_SCENES as SCENES } from "./Scenes";
+import { BgMusic } from "../../components/BgMusic";
 import wordsJson from "./words.json";
 import loudJson from "./loudness.json";
 
@@ -31,7 +32,7 @@ export const CUTS: string[][] = [
   ["nghiên cứu", "Repo đối chiếu", "Phần mềm miễn phí", "Công cụ giúp bạn"],
   ["Nếu bạn cần", "đây là lựa chọn", "Hãy bắt đầu", "nếu cần tự host", "đọc hướng dẫn"],
   ["để nói", "Tuy nhiên", "Vì vậy", "có bản dùng", "Kiểm tra đúng"],
-  ["Công cụ tập trung", "Bản Community", "bản Enterprise", "Nó không tự chuyển"],
+  ["Công cụ tập trung", "phân công nhiệm vụ,", "Bản Community", "bản Enterprise", "Nó không tự chuyển"],
   ["Bạn kết nối lịch", "Hiện có gói", "Lưu ý repo", "đừng coi đó"],
   ["Công cụ gom", "giúp đội ngũ", "Bạn có thể tự triển khai", "nhưng vẫn cần"],
   ["dành cho quay màn hình", "tương tự nhóm", "Bạn tải ứng dụng", "Lưu trữ đám mây", "mã nguồn mở không"],
@@ -75,6 +76,7 @@ export const GoldGithubVideo: React.FC = () => {
         );
       })}
       <DarkCaptions />
+      <BgMusic />
       {HAS_VOICE && <Audio src={staticFile("gold-github/voice.mp3")} />}
       {HAS_VOICE && sfx.map((s, k) => (
         <Sequence key={k} from={Math.max(0, s.at)} durationInFrames={45} name="sfx">
