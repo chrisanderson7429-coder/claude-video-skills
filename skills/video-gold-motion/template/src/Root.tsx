@@ -3,11 +3,13 @@ import { Composition } from "remotion";
 import { FPS, W, H } from "./theme";
 import { Motion5Video, M5_DURATION } from "./videos/example/Video";
 import { GoldGithubVideo, GG_DURATION } from "./videos/gold-github/Video";
+import { ClaudeToolsVideo, CT_DURATION } from "./videos/claude-tools/Video";
 
 // Mỗi video mới: chép thư mục src/videos/example thành src/videos/<ten-video>, rồi thêm một <Composition> ở đây.
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="GoldExample" component={Motion5Video} durationInFrames={M5_DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="ClaudeTools" component={ClaudeToolsVideo} durationInFrames={CT_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="GoldGithub" component={GoldGithubVideo} durationInFrames={GG_DURATION} fps={FPS} width={W} height={H} />
   </>
 );
