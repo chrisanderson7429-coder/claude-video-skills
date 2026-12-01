@@ -89,12 +89,18 @@ const Beat: React.FC<{ a: number; b: number; tin: Tr; tout: Tr; first: boolean; 
   let st: React.CSSProperties = {}, bx = 0, by = 0;
   if (!first && f < a + H) ({ st, bx, by } = trStyle(tin, lerp(f, a - H, a + H, 0, 1), true));
   else if (f >= b - H) ({ st, bx, by } = trStyle(tout, lerp(f, b - H, b + H, 0, 1), false));
-  const push = 1 + 0.045 * interpolate(f, [a, b], [0, 1], clamp);
+  const push = 1 + 0.06 * interpolate(f, [a, b], [0, 1], clamp);
+  // Camera trôi nhẹ liên tục để cảnh không đứng yên như slide.
+  const t = f - a;
+  const drift = `${(Math.sin(t / 37) * 9).toFixed(2)}px ${(Math.cos(t / 47) * 7).toFixed(2)}px`;
+  const tilt = `${(Math.sin(t / 61) * 0.35).toFixed(3)}deg`;
+  const flash = !first && tin === "zoom" ? Math.max(0, 1 - Math.abs(f - a) / 5) * 0.22 : 0;
   const blur = bx > 0.3 || by > 0.3;
   return (
     <AbsoluteFill style={{ ...st, filter: blur ? `url(#${id})` : undefined }}>
       {blur && <svg width={0} height={0} style={{ position: "absolute" }}><filter id={id} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={`${bx.toFixed(1)} ${by.toFixed(1)}`} /></filter></svg>}
-      <AbsoluteFill style={{ scale: String(push), transformOrigin: "540px 800px" }}>{children}</AbsoluteFill>
+      <AbsoluteFill style={{ scale: String(push), translate: drift, rotate: tilt, transformOrigin: "540px 800px" }}>{children}</AbsoluteFill>
+      {flash > 0 && <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 45%, rgba(255,240,200,1), rgba(212,168,67,0.4) 60%, transparent)", opacity: flash, pointerEvents: "none" }} />}
     </AbsoluteFill>
   );
 };
@@ -165,12 +171,17 @@ export const Glass: React.FC<{
   return (
     <div
       style={{
-        position: "absolute", left: x, top: y, width: w, height: h, boxSizing: "border-box", padding: pad, borderRadius: r,
+        position: "absolute", left: x, top: y + Math.sin(f / 26 + x * 0.011 + y * 0.007) * 3, width: w, height: h, boxSizing: "border-box", padding: pad, borderRadius: r,
         background: fill, border: `2px solid ${border}`, lineHeight: 1.3, color: tone === "accent" ? "#1A1306" : K.text, fontFamily: FONT,
         boxShadow: `inset 0 1px 0 rgba(255,255,255,0.10), 0 30px 70px rgba(0,0,0,0.5), 0 0 ${50 * (tone === "glass" ? a : 1)}px rgba(${tone === "warn" ? "255,77,77" : "212,168,67"},${glowA})`,
         ...enter(f, at, { y: dy }), ...style,
       }}
     >
+      {on !== undefined && f >= on && f < on + 22 && (
+        <div style={{ position: "absolute", inset: 0, borderRadius: r, overflow: "hidden", pointerEvents: "none" }}>
+          <div style={{ position: "absolute", top: -40, bottom: -40, width: 120, left: `${lerp(f, on, on + 20, -20, 120)}%`, rotate: "18deg", background: "linear-gradient(90deg, transparent, rgba(255,240,200,0.28), transparent)" }} />
+        </div>
+      )}
       {children}
     </div>
   );

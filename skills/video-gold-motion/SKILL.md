@@ -32,6 +32,13 @@ Video dọc 1080×1920, 30 fps. Mọi hình ảnh là thành phần React trong 
 | `Ico`, `IcoTile` | Icon nét mảnh (`search`, `plan`, `brain`, `palette`, `git`, `lock`, `shield`, `gear`, `bug`, `folder`, `cloud`…). |
 | `DarkShot` | Ảnh chụp trang web trong khung trình duyệt, có pan/zoom và khoanh vùng. |
 
+## Chống "giống slide" (bắt buộc)
+
+- **Hook 3 giây đầu**: mở bằng một chuyển động có kết quả ngay (vd. gạt trước/sau, chữ đập `PunchText` + tia lửa `Burst` + rung `Shake`), không mở bằng thẻ chữ đứng yên.
+- Mỗi ý là **một hành động**, không phải danh sách: chú thích chỉ vào ảnh (`Callout`), so sánh trước/sau (`WipeCompare`, kiểu `bands` cho "sửa từng phần"), vạch quét khi "rà" (`ScanLine`), dấu mộc khi phủ định (`Stamp` + `Shake`), nhiễu khi nói "lỗi/rối" (`Glitch`), logo tự vẽ (`LogoDraw`), băng chuyền 3D khi liệt kê (`Carousel3D`), con trỏ bấm (`Cursor`) khi nói "chọn/duyệt".
+- Cảnh luôn có chuyển động nền: camera trôi (`Beat` tự làm), thẻ `Glass` lơ lửng và có vệt sáng khi sáng viền; đổi góc nhìn (`looks`) đúng mốc lời đọc.
+- Các khối này nằm trong `src/components/motion/fx.tsx` và `blocks.tsx`.
+
 ## Quy trình
 
 1. **Tạo video mới**: chép `src/videos/example` thành `src/videos/<ten>`, thêm `<Composition>` trong `src/Root.tsx`.

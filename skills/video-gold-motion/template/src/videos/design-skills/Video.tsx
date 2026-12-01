@@ -26,7 +26,7 @@ const SFX = {
 type Sfx = { at: number; src: string; vol: number };
 /** Cụm từ mở đầu mỗi cảnh ngắn (trừ cảnh đầu mỗi đoạn), trùng với Scenes.tsx, để đặt tiếng "vút" lúc chuyển cảnh. */
 export const CUTS: string[][] = [
-  ["thay vì chỉ tạo", "Mỗi skill"],
+  ["logo", "thay vì chỉ tạo", "Mỗi skill"],
   ["Nó rà", "ánh sáng thừa,", "Sau đó,"],
   ["chẳng hạn", "Hãy mô tả", "rồi duyệt", "Đừng đổi"],
   ["Skill này đi từ", "dựng bản SVG", "Bạn chọn hướng"],
