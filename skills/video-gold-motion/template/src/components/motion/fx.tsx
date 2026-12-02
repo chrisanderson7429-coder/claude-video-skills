@@ -124,13 +124,13 @@ export const Glitch: React.FC<{ from: number; to: number; children: React.ReactN
   return <AbsoluteFill style={{ translate: `${dx}px 0px`, filter: on ? "drop-shadow(5px 0 0 rgba(255,0,80,0.7)) drop-shadow(-5px 0 0 rgba(0,220,255,0.7))" : undefined }}>{children}</AbsoluteFill>;
 };
 
-/** Chữ lớn đập vào màn hình (phóng to → đúng cỡ, nhòe → nét). */
+/** Chữ lớn đập vào màn hình (phóng to → đúng cỡ, nhòe → nét). Có đệm trên/dưới để dấu tiếng Việt chồng (Ố, Ể, Ữ) không bị cắt khi tô chữ gradient. */
 export const PunchText: React.FC<{ at: number; y: number; text: string; size?: number; color?: string; gold?: boolean }> = ({ at, y, text, size = 140, color = K.text, gold }) => {
   const f = useCurrentFrame();
   if (f < at) return null;
   const s = spr(f, at, 10, 200);
   return (
-    <div style={{ position: "absolute", left: 0, top: y, width: 1080, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 1.2, textTransform: "uppercase", letterSpacing: -size * 0.01, scale: String(3 - 2 * s), opacity: Math.min(1, s * 1.6), filter: `blur(${(1 - Math.min(1, s * 1.3)) * 20}px)`, ...(gold ? { background: "linear-gradient(180deg, #FFF1CC 0%, #E6BE63 40%, #D4A843 65%, #7E5C17 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", textShadow: "none" } : { color, textShadow: `0 10px 40px rgba(0,0,0,0.6)` }) }}>{text}</div>
+    <div style={{ position: "absolute", left: 0, top: y - size * 0.3, paddingTop: size * 0.3, paddingBottom: size * 0.12, width: 1080, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 1.2, textTransform: "uppercase", letterSpacing: -size * 0.01, scale: String(3 - 2 * s), opacity: Math.min(1, s * 1.6), filter: `blur(${(1 - Math.min(1, s * 1.3)) * 20}px)`, ...(gold ? { background: "linear-gradient(180deg, #FFF1CC 0%, #E6BE63 40%, #D4A843 65%, #7E5C17 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", textShadow: "none" } : { color, textShadow: `0 10px 40px rgba(0,0,0,0.6)` }) }}>{text}</div>
   );
 };
 
