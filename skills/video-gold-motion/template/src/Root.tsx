@@ -8,11 +8,13 @@ import { ClaudePluginsVideo, CP_DURATION } from "./videos/claude-plugins/Video";
 import { MarketingVideo, MK_DURATION } from "./videos/marketing/Video";
 import { DesignSkillsVideo, DS_DURATION } from "./videos/design-skills/Video";
 import { ApinexVideo, AX_DURATION } from "./videos/apinex/Video";
+import { YoutuberVideo, YT_DURATION } from "./videos/youtuber/Video";
 
 // Mỗi video mới: chép thư mục src/videos/example thành src/videos/<ten-video>, rồi thêm một <Composition> ở đây.
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="GoldExample" component={Motion5Video} durationInFrames={M5_DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="Youtuber" component={YoutuberVideo} durationInFrames={YT_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Apinex" component={ApinexVideo} durationInFrames={AX_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="DesignSkills" component={DesignSkillsVideo} durationInFrames={DS_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Marketing" component={MarketingVideo} durationInFrames={MK_DURATION} fps={FPS} width={W} height={H} />
