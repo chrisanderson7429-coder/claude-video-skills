@@ -1,6 +1,6 @@
 // Bộ thành phần motion graphics nền tối, màu nhấn cam (phong cách reel "xưởng phim motion").
 // Mọi chuyển động đều tính theo frame (spring / interpolate), không dùng CSS animation.
-import React, { useId, useMemo } from "react";
+import React, { useMemo } from "react";
 import { AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, interpolateColors, random, spring, staticFile, useCurrentFrame, Easing } from "remotion";
 import { evolvePath, getLength, getPointAtLength } from "@remotion/paths";
 import { MONO, FPS } from "../../theme";
@@ -69,36 +69,40 @@ export type BeatDef = { a: number; t: Tr; el: React.ReactNode; name?: string };
 const trStyle = (t: Tr, p: number, entering: boolean): { st: React.CSSProperties; bx: number; by: number } => {
   const k = entering ? 1 - p : p; // 0 = đứng yên, 1 = xa nhất
   const sgn = entering ? 1 : -1;
-  const o = entering ? Math.min(1, p * 1.8) : Math.min(1, (1 - p) * 1.8);
+  // Cảnh cũ mờ dần chậm hơn cảnh mới hiện lên → hai cảnh hòa vào nhau, không bị khoảng tối.
+  const o = entering ? Math.min(1, p * 2.6) : Math.min(1, (1 - p) * 1.7);
   switch (t) {
-    case "whipL": return { st: { translate: `${sgn * 900 * k}px 0px`, opacity: o }, bx: 60 * k, by: 0 };
-    case "whipR": return { st: { translate: `${-sgn * 900 * k}px 0px`, opacity: o }, bx: 60 * k, by: 0 };
-    case "rise": return { st: { translate: `0px ${sgn * 700 * k}px`, opacity: o }, bx: 0, by: 50 * k };
-    case "zoom": return { st: { scale: String(entering ? 1 - 0.55 * k : 1 + 1.2 * k), opacity: o }, bx: 22 * k, by: 22 * k };
-    case "tilt": return { st: { transform: `perspective(1400px) rotateY(${sgn * 70 * k}deg)`, opacity: o }, bx: 14 * k, by: 0 };
-    case "spin": return { st: { rotate: `${sgn * -14 * k}deg`, scale: String(1 - 0.3 * k), opacity: o }, bx: 16 * k, by: 16 * k };
+    case "whipL": return { st: { translate: `${sgn * 520 * k}px 0px`, opacity: o }, bx: 40 * k, by: 0 };
+    case "whipR": return { st: { translate: `${-sgn * 520 * k}px 0px`, opacity: o }, bx: 40 * k, by: 0 };
+    case "rise": return { st: { translate: `0px ${sgn * 420 * k}px`, opacity: o }, bx: 0, by: 36 * k };
+    case "zoom": return { st: { scale: String(entering ? 1 - 0.28 * k : 1 + 0.4 * k), opacity: o }, bx: 16 * k, by: 16 * k };
+    case "tilt": return { st: { transform: `perspective(1400px) rotateY(${sgn * 50 * k}deg)`, opacity: o }, bx: 10 * k, by: 0 };
+    case "spin": return { st: { rotate: `${sgn * -10 * k}deg`, scale: String(1 - 0.2 * k), opacity: o }, bx: 12 * k, by: 12 * k };
   }
 };
 
 /** Một cảnh ngắn từ frame a tới b (trong Sequence của đoạn), có chuyển cảnh vào/ra và camera trôi nhẹ. */
 const Beat: React.FC<{ a: number; b: number; tin: Tr; tout: Tr; first: boolean; children: React.ReactNode }> = ({ a, b, tin, tout, first, children }) => {
   const f = useCurrentFrame();
-  const id = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const H = 7;
-  if (f < a - H || f >= b + H) return null;
+  // Cửa sổ chuyển cảnh lệch về sau mốc a (3 frame trước, 9 frame sau): lúc hai cảnh giao nhau, các phần tử của cảnh mới
+  // (thường vào tại a) đã kịp hiện, nên không có khoảng tối trống giữa hai cảnh.
+  const H0 = 3, H1 = 9;
+  if (f < a - H0 || f >= b + H1) return null;
   let st: React.CSSProperties = {}, bx = 0, by = 0;
-  if (!first && f < a + H) ({ st, bx, by } = trStyle(tin, lerp(f, a - H, a + H, 0, 1), true));
-  else if (f >= b - H) ({ st, bx, by } = trStyle(tout, lerp(f, b - H, b + H, 0, 1), false));
+  // Đường cong vào–ra đều (không dùng EASE kiểu expo-out: nó đẩy chuyển cảnh dồn vào 2–3 frame đầu, gây chớp tối).
+  const tp = (x0: number, x1: number) => interpolate(f, [x0, x1], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  if (!first && f < a + H1) ({ st, bx, by } = trStyle(tin, tp(a - H0, a + H1), true));
+  else if (f >= b - H0) ({ st, bx, by } = trStyle(tout, tp(b - H0, b + H1), false));
   const push = 1 + 0.06 * interpolate(f, [a, b], [0, 1], clamp);
   // Camera trôi nhẹ liên tục để cảnh không đứng yên như slide.
   const t = f - a;
   const drift = `${(Math.sin(t / 37) * 9).toFixed(2)}px ${(Math.cos(t / 47) * 7).toFixed(2)}px`;
   const tilt = `${(Math.sin(t / 61) * 0.35).toFixed(3)}deg`;
   const flash = !first && tin === "zoom" ? Math.max(0, 1 - Math.abs(f - a) / 5) * 0.22 : 0;
-  const blur = bx > 0.3 || by > 0.3;
+  // Nhòe chuyển động bằng CSS blur (filter SVG gây vệt ô vuông lặp lại khi render bằng Chrome).
+  const bl = Math.max(bx, by) * 0.35;
   return (
-    <AbsoluteFill style={{ ...st, filter: blur ? `url(#${id})` : undefined }}>
-      {blur && <svg width={0} height={0} style={{ position: "absolute" }}><filter id={id} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={`${bx.toFixed(1)} ${by.toFixed(1)}`} /></filter></svg>}
+    <AbsoluteFill style={{ ...st, filter: bl > 0.3 ? `blur(${bl.toFixed(1)}px)` : undefined }}>
       <AbsoluteFill style={{ scale: String(push), translate: drift, rotate: tilt, transformOrigin: "540px 800px" }}>{children}</AbsoluteFill>
       {flash > 0 && <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 45%, rgba(255,240,200,1), rgba(212,168,67,0.4) 60%, transparent)", opacity: flash, pointerEvents: "none" }} />}
     </AbsoluteFill>
@@ -577,4 +581,4 @@ export const DarkCaptions: React.FC<{ top?: number }> = ({ top = 1400 }) => {
 };
 
 /** Thời lượng chuyển cảnh chồng lên đoạn sau (frame): Sequence của mỗi đoạn kéo dài thêm chừng này để cảnh ra kịp chạy hết. */
-export const OVERLAP = 8;
+export const OVERLAP = 10;

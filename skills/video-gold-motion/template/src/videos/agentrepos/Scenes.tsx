@@ -101,7 +101,7 @@ export const A0: React.FC<SceneProps> = ({ end }) => {
   const q = cues(0);
   const f = useCurrentFrame();
   const ll = q("làm lại"), bn = q("bộ nhớ"), td = q("trình duyệt?");
-  const dl = q("Đây", 0, -3), r7 = q("7 repo"), gh = q("GitHub"), mr = q("mỗi repo");
+  const dl = q("Đây", 0, -3), r7 = q("7 repo"), mr = q("mỗi repo");
   const dg = q("Đừng", 0, -3), ch = q("hết,"), cd = q("chọn đúng"), th = q("đang thiếu.");
   // 3 khối bị dựng lại liên tục: xoay vòng quanh agent
   const PARTS: [string, string, number][] = [["brain", "Bộ nhớ", bn - 2], ["monitor", "Trình duyệt", td - 4], ["gear", "Công cụ", q("công cụ") - 3]];
@@ -139,10 +139,10 @@ export const A0: React.FC<SceneProps> = ({ end }) => {
         a: dl, t: "whipL", el: (
           <>
             <In at={dl} x={0} y={170} w={1080} s={0.5}><div style={{ display: "flex", justifyContent: "center" }}><BrandTile path={LOGO_PATHS.github} size={170} bg="#F5F1EA" color="#0C0A07" /></div></In>
-            <In at={r7 - 4} x={0} y={370} w={1080} s={2.2} dy={0}><div style={{ textAlign: "center" }}><GradNum size={150}>7 repo</GradNum></div></In>
+            <In at={dl + 3} x={0} y={370} w={1080} s={2.2} dy={0}><div style={{ textAlign: "center" }}><GradNum size={150}>7 repo</GradNum></div></In>
             <Burst at={r7} x={540} y={460} r={380} />
             {REPOS.map((r, k) => {
-              const at = gh + k * 3;
+              const at = dl + 6 + k * 2;
               const col = k < 4 ? k : k - 4;
               const x = k < 4 ? 75 + col * 240 : 195 + col * 240;
               const y = k < 4 ? 650 : 960;
@@ -188,18 +188,17 @@ export const A0: React.FC<SceneProps> = ({ end }) => {
 export const A1: React.FC<SceneProps> = ({ end }) => {
   const q = cues(1);
   const f = useCurrentFrame();
-  const t0 = q("Đầu tiên", 0, 0);
-  const da = q("Dự án", 0, -3), tt = q("trình duyệt thật,"), mo = q("mở trang,"), bn = q("bấm nút"), di = q("điền biểu mẫu.");
+  const da = q("Dự án", 0, -3), mo = q("mở trang,"), bn = q("bấm nút"), di = q("điền biểu mẫu.");
   const ph = q("Phù hợp", 0, -3), gd = q("giao diện web,"), gh = q("giới hạn quyền"), kt = q("kiểm tra trước");
   const clicked = f >= bn + 6;
   return (
     <Beats end={end} list={[
-      { a: t0, t: "zoom", el: <TitleCard at={t0} n={1} name="Browser Use" repo="github.com/browser-use/browser-use" logo={repoTitle(0)} /> },
+      { a: 0, t: "zoom", el: <TitleCard at={2} n={1} name="Browser Use" repo="github.com/browser-use/browser-use" logo={repoTitle(0)} /> },
       {
         a: da, t: "whipL", el: (
           <>
             <In at={da} x={0} y={160} w={1080}><div style={{ ...row, justifyContent: "center", gap: 20 }}><Bot size={90} glow={0.4} /><span style={{ fontFamily: FONT, fontWeight: 800, fontSize: 46, color: K.text }}>Agent tự thao tác</span></div></In>
-            <Browser at={tt - 6} x={70} y={300} w={940} h={900} url={<Typed at={mo - 2} text="booking.example/test" cps={2} caret={f < bn} />}>
+            <Browser at={da + 2} x={70} y={300} w={940} h={900} url={<Typed at={mo - 2} text="booking.example/test" cps={2} caret={f < bn} />}>
               {f >= mo + 4 && (
                 <div style={{ padding: 40, ...enter(f, mo + 4, { y: 20 }) }}>
                   <div style={{ fontWeight: 800, fontSize: 48 }}>Đặt lịch thi</div>
@@ -229,14 +228,14 @@ export const A1: React.FC<SceneProps> = ({ end }) => {
         a: ph, t: "zoom", el: (
           <>
             <Glass at={ph} x={140} y={190} w={800} h={150} on={gd} style={{ ...row, justifyContent: "center", gap: 20 }}><Ico name="monitor" size={60} color={K.accentHi} /><span style={{ fontWeight: 800, fontSize: 46 }}>Việc qua giao diện web</span></Glass>
-            <Glass at={gh - 6} x={90} y={420} w={420} h={430} on={gh} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-evenly" }}>
+            <Glass at={ph + 6} x={90} y={420} w={420} h={430} on={gh} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-evenly" }}>
               <IcoTile name="lock" size={130} on={f >= gh} />
               <span style={{ fontWeight: 800, fontSize: 40 }}>Giới hạn quyền</span>
               <div style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 26, fontWeight: 700 }}>
                 <span style={{ color: K.ok }}>✓ Trang được phép</span><span style={{ color: "#FF9A9A" }}>✗ Ví, mật khẩu</span>
               </div>
             </Glass>
-            <Glass at={kt - 6} x={570} y={420} w={420} h={430} on={kt} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-evenly" }}>
+            <Glass at={ph + 10} x={570} y={420} w={420} h={430} on={kt} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-evenly" }}>
               <IcoTile name="eye" size={130} on={f >= kt} />
               <span style={{ fontWeight: 800, fontSize: 40, textAlign: "center" }}>Kiểm tra trước</span>
               <span style={{ fontSize: 26, fontWeight: 700, color: K.muted }}>thao tác quan trọng</span>
@@ -257,13 +256,12 @@ export const A1: React.FC<SceneProps> = ({ end }) => {
 export const A2: React.FC<SceneProps> = ({ end }) => {
   const q = cues(2);
   const f = useCurrentFrame();
-  const t0 = q("Thứ hai", 0, 0);
   const no = q("Nó", 0, -3), pl = q("phiên làm việc"), ca = q("coding agent"), ti = q("tìm");
   const tv = q("thay vì", 0, -3), gt = q("giải thích lại.");
   const dl = q("Đây là", 0, -3), lu = q("lưu và"), tx = q("truy xuất,"), hl = q("huấn luyện");
   return (
     <Beats end={end} list={[
-      { a: t0, t: "zoom", el: <TitleCard at={t0} n={2} name="agentmemory" repo="github.com/rohitg00/agentmemory" logo={repoTitle(1)} /> },
+      { a: 0, t: "zoom", el: <TitleCard at={2} n={2} name="agentmemory" repo="github.com/rohitg00/agentmemory" logo={repoTitle(1)} /> },
       {
         a: no, t: "whipL", el: (
           <>
@@ -319,12 +317,11 @@ const DOMAINS: [string, string][] = [["bug", "Sinh học"], ["test", "Hóa học
 export const A3: React.FC<SceneProps> = ({ end }) => {
   const q = cues(3);
   const f = useCurrentFrame();
-  const t0 = q("Thứ ba", 0, 0);
   const bn = q("Bộ này", 0, -3), hd = q("hướng dẫn"), nc = q("nghiên cứu"), pt = q("phân tích");
   const hi = q("Hữu ích", 0, -3), kh = q("khoa học"), qt = q("quy trình"), kc = q("kiểm chứng.");
   return (
     <Beats end={end} list={[
-      { a: t0, t: "zoom", el: <TitleCard at={t0} n={3} name="Scientific Agent Skills" repo="github.com/K-Dense-AI/scientific-agent-skills" logo={repoTitle(2)} /> },
+      { a: 0, t: "zoom", el: <TitleCard at={2} n={3} name="Scientific Agent Skills" repo="github.com/K-Dense-AI/scientific-agent-skills" logo={repoTitle(2)} /> },
       {
         a: bn, t: "whipL", el: (
           <>
@@ -364,12 +361,11 @@ const BOXES: [string, string][] = [["monitor", "Frontend"], ["server", "Backend"
 export const A4: React.FC<SceneProps> = ({ end }) => {
   const q = cues(4);
   const f = useCurrentFrame();
-  const t0 = q("Thứ tư", 0, 0);
   const sk = q("skill", 0, -3), ht = q("HTML"), sv = q("SVG,");
   const kt = q("từ kiến trúc", 0, -3), lx = q("luồng xử lý."), hk = q("Hợp khi", 0, 0), bi = q("biến"), dh = q("dễ hiểu.");
   return (
     <Beats end={end} list={[
-      { a: t0, t: "zoom", el: <TitleCard at={t0} n={4} name="Diagram Design" repo="github.com/cathrynlavery/diagram-design" logo={repoTitle(3)} /> },
+      { a: 0, t: "zoom", el: <TitleCard at={2} n={4} name="Diagram Design" repo="github.com/cathrynlavery/diagram-design" logo={repoTitle(3)} /> },
       {
         a: sk, t: "whipL", el: (
           <>
@@ -415,12 +411,11 @@ export const A4: React.FC<SceneProps> = ({ end }) => {
 export const A5: React.FC<SceneProps> = ({ end }) => {
   const q = cues(5);
   const f = useCurrentFrame();
-  const t0 = q("Thứ năm", 0, 0);
   const dt = q("Dù tên", 0, -3), an = q("Anthropic,", 1), cd = q("cộng đồng"), dl = q("độc lập.");
   const bs = q("Nó bổ sung", 0, -3), anm = q("an ninh mạng"), cn = q("chỉ nên"), sh = q("sở hữu"), dp = q("được phép");
   return (
     <Beats end={end} list={[
-      { a: t0, t: "zoom", el: <TitleCard at={t0} n={5} name="Anthropic Cybersecurity Skills" repo="github.com/mukul975/Anthropic-Cybersecurity-Skills" logo={repoTitle(4)} /> },
+      { a: 0, t: "zoom", el: <TitleCard at={2} n={5} name="Anthropic Cybersecurity Skills" repo="github.com/mukul975/Anthropic-Cybersecurity-Skills" logo={repoTitle(4)} /> },
       {
         a: dt, t: "whipL", el: (
           <Shake at={cd} amp={16}>
@@ -460,13 +455,12 @@ export const A5: React.FC<SceneProps> = ({ end }) => {
 export const A6: React.FC<SceneProps> = ({ end }) => {
   const q = cues(6);
   const f = useCurrentFrame();
-  const t0 = q("Thứ sáu", 0, 0);
-  const dl = q("Đây là", 0, -3), ds = q("danh sách"), mt = q("mẫu thiết kế");
+  const dl = q("Đây là", 0, -3), ds = q("danh sách");
   const ITEMS: [string, string, number][] = [["brain", "Bộ nhớ", q("bộ nhớ,")], ["lock", "Quyền truy cập", q("quyền truy cập,")], ["test", "Kiểm chứng", q("kiểm chứng")], ["share", "Điều phối agent", q("điều phối")]];
   const hx = q("Hãy xem", 0, -3), bd = q("bản đồ"), kp = q("không phải"), cx = q("cài xong");
   return (
     <Beats end={end} list={[
-      { a: t0, t: "zoom", el: <TitleCard at={t0} n={6} name="Awesome Harness Engineering" repo="github.com/ai-boost/awesome-harness-engineering" logo={repoTitle(5)} /> },
+      { a: 0, t: "zoom", el: <TitleCard at={2} n={6} name="Awesome Harness Engineering" repo="github.com/ai-boost/awesome-harness-engineering" logo={repoTitle(5)} /> },
       {
         a: dl, t: "whipL", el: (
           <>
@@ -475,7 +469,7 @@ export const A6: React.FC<SceneProps> = ({ end }) => {
               <div><div style={{ fontWeight: 800, fontSize: 44 }}>Tài liệu + mẫu thiết kế</div><div style={{ fontSize: 28, color: K.muted, fontWeight: 600 }}>Danh sách “awesome” · CC0</div></div>
             </Glass>
             {ITEMS.map(([ic, t, at], k) => (
-              <In key={t} at={(k === 0 ? Math.min(at, mt + 6) : at) - 4} x={150} y={420 + k * 190} dx={-70} dy={0}><Chip ic={ic} t={t} on={f >= at} size={44} w={780} /></In>
+              <In key={t} at={dl + 5 + k * 3} x={150} y={420 + k * 190} dx={-70} dy={0}><Chip ic={ic} t={t} on={f >= at} size={44} w={780} /></In>
             ))}
           </>
         ),
@@ -505,19 +499,18 @@ export const A6: React.FC<SceneProps> = ({ end }) => {
 export const A7: React.FC<SceneProps> = ({ end }) => {
   const q = cues(7);
   const f = useCurrentFrame();
-  const t0 = q("Cuối cùng", 0, 0);
   const tc = q("tổ chức", 0, -3);
   const SRC: [string, string, number][] = [["book", "Kiến thức", q("kiến thức,")], ["brain", "Bộ nhớ", q("bộ nhớ")], ["puzzle", "Skills", q("skills")]];
   const ht = q("hệ thống"), ag = q("agent"), tm = q("tìm"), doc = q("đọc");
   return (
     <Beats end={end} list={[
-      { a: t0, t: "zoom", el: <TitleCard at={t0} n={7} name="OpenViking" repo="github.com/volcengine/OpenViking" logo={repoTitle(6)} /> },
+      { a: 0, t: "zoom", el: <TitleCard at={2} n={7} name="OpenViking" repo="github.com/volcengine/OpenViking" logo={repoTitle(6)} /> },
       {
         a: tc, t: "whipL", el: (
           <>
             <In at={tc} x={0} y={170} w={1080} s={0.6}><div style={{ display: "flex", justifyContent: "center" }}><Img src={staticFile(M("ov_logo.png"))} style={{ width: 480 }} /></div></In>
             {SRC.map(([ic, t, at], k) => {
-              return <In key={t} at={at - 4} x={70 + k * 320} y={330} s={0.5}><Chip ic={ic} t={t} on size={36} w={300} /></In>;
+              return <In key={t} at={Math.min(at - 4, tc + 3 + k * 3)} x={70 + k * 320} y={330} s={0.5}><Chip ic={ic} t={t} on size={36} w={300} /></In>;
             })}
             {SRC.map((_, k) => <Wire key={k} at={ht + k * 2} d={`M${220 + k * 320} 440 C ${220 + k * 320} 520, 540 500, 540 580`} dur={8} dots={1} />)}
             {/* hệ thống ngữ cảnh: cây thư mục */}
@@ -560,7 +553,7 @@ export const A8: React.FC<SceneProps> = ({ end }) => {
         a: bv, t: "whipL", el: (
           <>
             {([["brain", "Phí mô hình", mh], ["server", "Máy chủ", mc]] as [string, string, number][]).map(([ic, t, at], k) => (
-              <Glass key={t} at={at - 6} x={90 + k * 470} y={180} w={430} h={300} on={at} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-evenly" }}>
+              <Glass key={t} at={bv + 2 + k * 4} x={90 + k * 470} y={180} w={430} h={300} on={at} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-evenly" }}>
                 <IcoTile name={ic} size={110} on={f >= at} /><span style={{ fontWeight: 800, fontSize: 42 }}>{t}</span>
               </Glass>
             ))}
@@ -580,8 +573,8 @@ export const A8: React.FC<SceneProps> = ({ end }) => {
       {
         a: db, t: "zoom", el: (
           <Shake at={ag} amp={18}>
-            <In at={ov - 6} x={0} y={180} w={1080} s={0.6}><div style={{ display: "flex", justifyContent: "center" }}><Img src={staticFile(M("ov_logo.png"))} style={{ width: 520 }} /></div></In>
-            <Glass at={ov} x={290} y={360} w={500} h={260} on={ov + 4} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-evenly" }}>
+            <In at={db + 2} x={0} y={180} w={1080} s={0.6}><div style={{ display: "flex", justifyContent: "center" }}><Img src={staticFile(M("ov_logo.png"))} style={{ width: 520 }} /></div></In>
+            <Glass at={db + 6} x={290} y={360} w={500} h={260} on={ov} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-evenly" }}>
               <IcoTile name="server" size={110} on /><span style={{ fontWeight: 800, fontSize: 40 }}>Phần máy chủ</span>
             </Glass>
             <Stamp at={ag} x={540} y={790} text="AGPL-3.0" size={110} rot={-6} />
