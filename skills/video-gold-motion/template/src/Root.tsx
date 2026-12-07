@@ -11,12 +11,14 @@ import { ApinexVideo, AX_DURATION } from "./videos/apinex/Video";
 import { YoutuberVideo, YT_DURATION } from "./videos/youtuber/Video";
 import { AgentReposVideo, AR_DURATION } from "./videos/agentrepos/Video";
 import { FreeToolsVideo, FT_DURATION } from "./videos/freetools/Video";
+import { AiAgentsVideo, AA_DURATION } from "./videos/aiagents/Video";
 
 // Mỗi video mới: chép thư mục src/videos/example thành src/videos/<ten-video>, rồi thêm một <Composition> ở đây.
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="GoldExample" component={Motion5Video} durationInFrames={M5_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Youtuber" component={YoutuberVideo} durationInFrames={YT_DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="AiAgents" component={AiAgentsVideo} durationInFrames={AA_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="FreeTools" component={FreeToolsVideo} durationInFrames={FT_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="AgentRepos" component={AgentReposVideo} durationInFrames={AR_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Apinex" component={ApinexVideo} durationInFrames={AX_DURATION} fps={FPS} width={W} height={H} />
