@@ -115,43 +115,77 @@ const IconRow: React.FC<{ at: number; keys: string[]; y: number; size: number; g
 export const G0: React.FC<SceneProps> = ({ end }) => {
   const q = cues(0);
   const f = useCurrentFrame();
-  const mp = q("miễn phí"), vl = q("vài lượt"), het = q("hết?");
+  const mp = q("miễn phí"), tw = q("trên web", 0, -3), vl = q("vài lượt"), het = q("hết?");
   const vt = q("Vậy thì", 0, -3), sc = q("sáu công cụ"), mn = q("mã nguồn"), tv = q("tải về"), ct = q("chạy thẳng");
-  const left = Math.max(0, 3 - Math.floor(lerp(f, vl, het, 0, 3)));
+  // đếm lượt thử 3 → 0, mỗi lần giảm thì rung + chớp đỏ
+  const drops = [0, 1, 2].map((k) => Math.round(vl - 2 + (k * (het - vl + 2)) / 2));
+  const left = 3 - drops.filter((d) => f >= d).length;
+  const flash = f >= het ? Math.max(0, 1 - (f - het) / 10) : 0;
+  const zoomIn = 1 + 0.35 * (1 - spr(f, 0, 14, 70));
+  // 8 logo nổ ra từ tâm rồi hút vào laptop
+  const out = spr(f, sc - 2, 12, 90), into = spr(f, tv, 14, 80);
   return (
     <Beats noIntro end={end} list={[
       {
         a: 0, t: "zoom", el: (
-          <Shake at={het} amp={22} dur={14}>
-            <Glass at={2} x={90} y={170} w={900} h={560} style={{ display: "flex", flexDirection: "column", gap: 26 }}>
-              <div style={{ ...row, gap: 16, fontFamily: MONO, fontSize: 26, color: K.muted }}><Ico name="link" size={34} color={K.muted} />ai-agent-free.web</div>
-              <div style={{ ...row, gap: 20 }}><IcoTile name="brain" size={96} on /><span style={{ fontWeight: 800, fontSize: 52 }}>AI Agent <span style={{ color: K.accentHi }}>“miễn phí”</span></span></div>
-              <div style={{ ...row, gap: 14, fontSize: 36, fontWeight: 700, color: K.muted }}>Lượt thử còn lại:
-                {[0, 1, 2].map((k) => <div key={k} style={{ width: 54, height: 54, borderRadius: 16, background: k < left ? K.accent : "rgba(255,255,255,0.06)", border: `2px solid ${k < left ? K.accent : K.line}`, boxShadow: k < left ? `0 0 24px ${K.accentGlow}` : undefined }} />)}
-              </div>
-              <div style={{ height: 90, borderRadius: 20, border: `2px solid ${f >= het ? K.warn : K.line}`, background: f >= het ? "rgba(255,77,77,0.12)" : "rgba(255,255,255,0.04)", ...row, justifyContent: "center", fontWeight: 800, fontSize: 38, color: f >= het ? "#FFB3B3" : K.muted }}>{f >= het ? "Đã hết lượt · Nâng cấp để tiếp tục" : "Gửi yêu cầu…"}</div>
-            </Glass>
-            <Cursor at={mp} click={vl + 4} from={[860, 1150]} to={[620, 650]} />
-            <Stamp at={het} x={540} y={900} text="HẾT LƯỢT" size={110} rot={-7} />
-            <Burst at={het} x={540} y={900} r={380} color={K.warn} />
+          <Shake at={mp} amp={26} dur={14}>
+            <div style={{ position: "absolute", inset: 0, scale: String(zoomIn) }}>
+              <Burst at={1} x={540} y={420} r={420} n={22} />
+              <In at={0} x={0} y={330} w={1080} s={1.8} dy={0}><div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 120, color: K.text, letterSpacing: -2 }}>AI Agent</div></In>
+              {f < mp - 3 && <div style={{ position: "absolute", left: 0, top: 500, width: 1080, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 170, whiteSpace: "nowrap", color: "transparent", WebkitTextStroke: `3px ${K.accent}`, opacity: 0.35 + 0.25 * Math.sin(f / 3) }}>“MIỄN PHÍ”</div>}
+              {[0, 1, 2, 3, 4, 5].map((k) => {
+                const t = (f * 9 + k * 180) % 1080;
+                return f < mp ? <div key={k} style={{ position: "absolute", left: t - 60, top: 760 + (k % 3) * 70, opacity: 0.5, fontFamily: MONO, fontSize: 30, color: K.muted, whiteSpace: "nowrap" }}>{["Free trial", "3 lượt", "Đăng nhập", "Nâng cấp", "Free", "Pro $20"][k]}</div> : null;
+              })}
+              <Glitch from={mp} to={mp + 30}>
+                <In at={mp - 3} x={0} y={500} w={1080} s={3} dy={0}><div style={{ textAlign: "center", whiteSpace: "nowrap" }}><GradNum size={170}>“MIỄN PHÍ”</GradNum></div></In>
+              </Glitch>
+              <Burst at={mp} x={540} y={620} r={520} n={26} />
+              <In at={mp + 6} x={0} y={790} w={1080}><div style={{ ...row, justifyContent: "center", gap: 16, fontFamily: MONO, fontSize: 40, color: K.muted }}><Ico name="link" size={44} color={K.muted} />trên web…</div></In>
+            </div>
           </Shake>
         ),
       },
       {
-        a: vt, t: "whipL", el: (
+        a: tw, t: "whipL", el: (
           <>
-            <In at={vt} x={0} y={150} w={1080} s={2.2} dy={0}><div style={{ textAlign: "center" }}><GradNum size={150}>{f >= sc ? "6 công cụ" : "Vậy thì…"}</GradNum></div></In>
-            <Burst at={sc} x={540} y={250} r={400} />
-            <IconRow at={sc - 2} keys={ALL} y={380} size={104} gap={18} step={2} />
-            <CPill at={mn} y={530} tone="accent" size={34}><span style={{ ...row, gap: 12 }}><GithubMark size={36} color="#1A1306" />Mã nguồn mở</span></CPill>
-            <In at={tv - 2} x={330} y={690} s={0.5}><Laptop w={420} glow={f >= ct}><Ico name={f >= ct ? "play" : "download"} size={120} color={K.accentHi} /></Laptop></In>
-            {[0, 1, 2].map((k) => {
-              const p = lerp(f, tv + k * 4, tv + 12 + k * 4, 0, 1);
-              if (p <= 0 || p >= 1) return null;
-              return <div key={k} style={{ position: "absolute", left: 500 + (k - 1) * 70, top: 560 + 200 * p, opacity: 1 - p * 0.5 }}><Ico name="download" size={50} color={K.accentHi} /></div>;
-            })}
-            <CPill at={ct} y={1000} tone="ok" size={40}>✓ Chạy thẳng trên máy bạn</CPill>
+            <Shake at={het} amp={30} dur={18}>
+              {[-1, 0, 1].map((k) => (
+                <div key={k} style={{ position: "absolute", left: 270, top: 130 + (k + 1) * 75, scale: String(0.9 + (k + 1) * 0.05), opacity: k === 1 ? 1 : 0.55 + (k + 1) * 0.15, zIndex: k + 2, ...enter(f, tw + (k + 1) * 3, { s: 0.6, y: -120 }) }}>
+                  <Glass at={tw} x={0} y={0} w={540} h={200} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                    <div style={{ ...row, gap: 12, fontFamily: MONO, fontSize: 22, color: K.muted }}><Ico name="link" size={28} color={K.muted} />{["chat-agent.ai", "free-agent.web", "agent-x.app"][k + 1]}</div>
+                    <div style={{ ...row, gap: 14 }}><IcoTile name="brain" size={70} on /><span style={{ fontWeight: 800, fontSize: 38 }}>AI Agent <span style={{ color: K.accentHi }}>Free</span></span></div>
+                  </Glass>
+                </div>
+              ))}
+              <In at={tw + 4} x={0} y={560} w={1080}><div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 48, color: K.muted }}>Lượt thử còn lại</div></In>
+              <div style={{ position: "absolute", left: 0, top: 640, width: 1080, textAlign: "center", fontFamily: MONO, fontWeight: 800, fontSize: 360, lineHeight: 1, color: left === 0 ? "#FF5A5A" : K.accentHi, textShadow: `0 0 60px ${left === 0 ? "rgba(255,77,77,0.6)" : K.accentGlow}`, scale: String(1 + 0.25 * drops.reduce((m, d) => (f >= d && f < d + 6 ? 1 - (f - d) / 6 : m), 0)), opacity: f < tw + 4 ? 0 : 1 }}>{left}</div>
+              <Stamp at={het} x={540} y={1110} text="HẾT LƯỢT" size={120} rot={-7} />
+              <Burst at={het} x={540} y={820} r={480} color={K.warn} n={26} />
+            </Shake>
+            <div style={{ position: "absolute", inset: 0, background: "#FF3030", opacity: flash * 0.35, pointerEvents: "none" }} />
           </>
+        ),
+      },
+      {
+        a: vt, t: "zoom", el: (
+          <Shake at={sc} amp={22} dur={12}>
+            <In at={vt} x={0} y={110} w={1080} s={2.4} dy={0}><div style={{ textAlign: "center" }}><GradNum size={140}>{f >= sc ? "6 công cụ" : "Vậy thì…"}</GradNum></div></In>
+            <div style={{ position: "absolute", left: 0, top: 360, width: 1080, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 520, lineHeight: 1, color: "transparent", WebkitTextStroke: `4px ${K.accent}`, opacity: f >= sc ? 0.5 * (1 - into) : 0, scale: String(0.6 + 0.6 * spr(f, sc, 12, 90)) }}>6</div>
+            <Burst at={sc} x={540} y={640} r={520} n={28} />
+            {ALL.map((k, i) => {
+              const ang = (i / ALL.length) * Math.PI * 2 - Math.PI / 2 + f / 60;
+              const R = 300 * out * (1 - into);
+              const x = 540 + Math.cos(ang) * R, y = 640 + Math.sin(ang) * R * 0.95 + into * 60;
+              const sz = 130 * (1 - 0.6 * into);
+              if (f < sc - 2) return null;
+              return <div key={k} style={{ position: "absolute", left: x - sz / 2, top: y - sz / 2, opacity: into > 0.92 ? 0 : 1 }}><AppIcon k={k} size={sz} /></div>;
+            })}
+            <CPill at={mn} y={275} tone="accent" size={34}><span style={{ ...row, gap: 12 }}><GithubMark size={36} color="#1A1306" />Mã nguồn mở</span></CPill>
+            <In at={tv - 2} x={260} y={520} s={0.3}><Laptop w={560} glow={f >= ct}><Ico name={f >= ct ? "play" : "download"} size={150} color={K.accentHi} /></Laptop></In>
+            <Burst at={ct} x={540} y={700} r={460} />
+            <CPill at={ct} y={1000} tone="ok" size={44}>✓ Chạy thẳng trên máy bạn</CPill>
+          </Shake>
         ),
       },
     ]} />

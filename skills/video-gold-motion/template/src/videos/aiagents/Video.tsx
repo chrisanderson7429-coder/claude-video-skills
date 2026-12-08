@@ -24,7 +24,7 @@ const SFX = {
 type Sfx = { at: number; src: string; vol: number };
 /** Cụm từ mở đầu mỗi cảnh ngắn (trừ cảnh đầu mỗi đoạn), trùng với Scenes.tsx. */
 export const CUTS: string[][] = [
-  ["Vậy thì"],
+  ["trên web", "Vậy thì"],
   ["Một trợ", "Cộng đồng", "Cài xong"],
   ["Điểm", "Dùng càng"],
   ["Hợp với", "Chỉ cần", "có trưởng"],
