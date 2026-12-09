@@ -375,7 +375,7 @@ export const GithubMark: React.FC<{ size?: number; color?: string }> = ({ size =
   <svg width={size} height={size} viewBox="0 0 24 24" style={{ display: "block", flexShrink: 0 }} aria-hidden="true"><path d={GITHUB_PATH} fill={color} /></svg>
 );
 
-export const TitleCard: React.FC<{ at: number; n: number; name: string; repo: string; logo?: React.ReactNode }> = ({ at, n, name, repo, logo }) => {
+export const TitleCard: React.FC<{ at: number; n: number; name: string; repo: string; logo?: React.ReactNode; plain?: boolean }> = ({ at, n, name, repo, logo, plain }) => {
   const f = useCurrentFrame();
   const t = f - at;
   const num = spr(f, at, 13, 90);
@@ -416,7 +416,7 @@ export const TitleCard: React.FC<{ at: number; n: number; name: string; repo: st
       </div>
       <div style={{ position: "absolute", left: 0, top: 1235, width: 1080, display: "flex", justifyContent: "center", ...enter(f, at + 18, { y: 30, blur: 8 }) }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "16px 28px", borderRadius: 999, background: "rgba(255,255,255,0.06)", border: `1.5px solid ${K.line}` }}>
-          <GithubMark size={34} color={K.text} />
+          {!plain && <GithubMark size={34} color={K.text} />}
           <Mono size={30} color="#D8D1C7"><Typed at={at + 20} text={repo} cps={2.4} caret={false} /></Mono>
         </div>
       </div>
