@@ -311,62 +311,92 @@ export const S3: React.FC<SceneProps> = ({ end }) => {
 };
 
 /* ═════════════ 4 · Lemo-Opuscar ═════════════ */
+/** Tường poster chạy liên tục suốt đoạn 4 (nằm ngoài Beats) để các cảnh con nối mạch, không bị "nhảy" nền. */
+const PosterWall: React.FC<{ at: number; dim: number; end: number }> = ({ at, dim, end }) => {
+  const f = useCurrentFrame();
+  if (f < at - 2) return null;
+  const bright = lerp(f, dim - 4, dim + 8, 0.95, 0.2);
+  const out = 1 - lerp(f, end - 3, end + 6, 0, 1);
+  return (
+    <div style={{ position: "absolute", inset: 0, opacity: out, filter: `blur(${lerp(f, dim - 4, dim + 8, 0, 3).toFixed(1)}px)` }}>
+      {[0, 1, 2, 3, 4].map((r) => {
+        const dir = r % 2 ? -1 : 1;
+        const inP = spr(f, at - 2 + r * 2, 14, 90);
+        const x0 = r % 2 ? -200 : -600;
+        const left = x0 + dir * (f - at) * 1.5 - dir * (1 - inP) * 1100;
+        return (
+          <div key={r} style={{ position: "absolute", left, top: 110 + r * 230, ...row, gap: 18, opacity: Math.min(1, inP * 1.4) * bright }}>
+            {Array.from({ length: 8 }).map((_, i) => <Poster key={i} n={POSTERS[(r * 5 + i * 3) % POSTERS.length]} w={360} />)}
+          </div>
+        );
+      })}
+      <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 50% 45%, rgba(10,8,5,${lerp(f, dim - 4, dim + 8, 0.82, 0.55)}) 0%, rgba(10,8,5,0.3) 60%, transparent 100%)` }} />
+    </div>
+  );
+};
+
 export const S4: React.FC<SceneProps> = ({ end }) => {
   const q = cues(4);
   const f = useCurrentFrame();
   const v99 = q("với 99", 0, -3), n99 = q("99"), pc = q("phong cách");
   const bc = q("Bạn có", 0, -3), cl = q("Claude");
   const tv = q("tạo video", 0, -3), cd = q("chủ đề"), bcd = q("bằng code.");
-  const pan = (f - v99) * 3;
+  const SHOW = ["cover", "crayon-book", "flat-space-explainer", "cel-anime-80s"];
+  const swap = [tv - 6, cd - 4, cd + 10, cd + 24];
   return (
-    <Beats end={end} list={[
-      { a: 0, t: "zoom", el: <TitleCard at={2} n={4} name="Lemo-Opuscar" repo="github.com/lemomo-ai/lemo-opuscar" logo={<SkIcon k={3} size={110} />} /> },
-      {
-        a: v99, t: "zoom", el: (
-          <>
-            {[0, 1, 2, 3, 4].map((r) => (
-              <div key={r} style={{ position: "absolute", left: -200 + ((r % 2 ? -1 : 1) * pan) % 300 - (r % 2 ? 300 : 0), top: 110 + r * 230, ...row, gap: 18, opacity: f < v99 + r * 2 ? 0 : 0.95 }}>
-                {Array.from({ length: 8 }).map((_, i) => <Poster key={i} n={POSTERS[(r * 5 + i) % POSTERS.length]} w={360} />)}
+    <>
+      <PosterWall at={v99} dim={bc} end={end} />
+      <Beats end={end} list={[
+        { a: 0, t: "zoom", el: <TitleCard at={2} n={4} name="Lemo-Opuscar" repo="github.com/lemomo-ai/lemo-opuscar" logo={<SkIcon k={3} size={110} />} /> },
+        {
+          a: v99, t: "zoom", el: (
+            <>
+              <In at={v99 + 1} x={0} y={470} w={1080} s={2.6} dy={0}><div style={{ textAlign: "center" }}><GradNum size={300}><Counter at={v99 + 1} dur={n99 - v99 + 6} from={1} to={99} /></GradNum></div></In>
+              <In at={pc - 2} x={0} y={820} w={1080}><div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 70, color: K.text, textShadow: "0 6px 30px rgba(0,0,0,0.8)" }}>phong cách phim</div></In>
+              <Burst at={n99 + 6} x={540} y={640} r={520} n={26} />
+            </>
+          ),
+        },
+        {
+          a: bc, t: "rise", el: (
+            <>
+              <In at={bc + 1} x={0} y={180} w={1080}><div style={{ ...row, justifyContent: "center", gap: 18 }}><ClaudeTile size={100} glow={f >= cl} /><span style={{ fontFamily: FONT, fontWeight: 800, fontSize: 58, color: K.text }}>Claude ơi…</span></div></In>
+              <Glass at={bc + 3} x={90} y={380} w={900} h={260} on={cl} style={{ fontSize: 42, fontWeight: 700, lineHeight: 1.4 }}>
+                <Typed at={bc + 5} text="Làm phim hoạt hình 30 giây về hệ Mặt Trời, phong cách tranh sáp màu" cps={2.2} />
+              </Glass>
+              <CPill at={cl + 6} y={700} tone="glass" size={34}>Chủ đề gì cũng được</CPill>
+              <div style={{ position: "absolute", left: 0, top: 820, width: 1080, ...row, justifyContent: "center", gap: 16 }}>
+                {["ink-wash", "game-show", "chalkboard"].map((n, i) => <div key={n} style={{ opacity: f < cl + 10 + i * 3 ? 0 : 1, rotate: `${(i - 1) * 5}deg`, ...(f >= cl + 10 + i * 3 ? enter(f, cl + 10 + i * 3, { s: 0.4, y: 30 }) : {}) }}><Poster n={n} w={300} /></div>)}
               </div>
-            ))}
-            <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 50%, rgba(10,8,5,0.82) 0%, rgba(10,8,5,0.3) 60%, transparent 100%)" }} />
-            <In at={n99 - 4} x={0} y={470} w={1080} s={2.6} dy={0}><div style={{ textAlign: "center" }}><GradNum size={300}><Counter at={n99 - 4} dur={14} from={0} to={99} /></GradNum></div></In>
-            <In at={pc} x={0} y={820} w={1080}><div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 70, color: K.text, textShadow: "0 6px 30px rgba(0,0,0,0.8)" }}>phong cách phim</div></In>
-            <Burst at={n99 + 6} x={540} y={640} r={520} n={26} />
-          </>
-        ),
-      },
-      {
-        a: bc, t: "whipL", el: (
-          <>
-            <In at={bc} x={0} y={180} w={1080}><div style={{ ...row, justifyContent: "center", gap: 18 }}><ClaudeTile size={100} glow={f >= cl} /><span style={{ fontFamily: FONT, fontWeight: 800, fontSize: 58, color: K.text }}>Claude ơi…</span></div></In>
-            <Glass at={bc + 4} x={90} y={380} w={900} h={260} on={cl} style={{ fontSize: 42, fontWeight: 700, lineHeight: 1.4 }}>
-              <Typed at={bc + 6} text="Làm phim hoạt hình 30 giây về hệ Mặt Trời, phong cách tranh sáp màu" cps={2.2} />
-            </Glass>
-            <CPill at={cl + 6} y={700} tone="glass" size={34}>Chủ đề gì cũng được</CPill>
-            <div style={{ position: "absolute", left: 0, top: 820, width: 1080, ...row, justifyContent: "center", gap: 16 }}>
-              {["ink-wash", "game-show", "chalkboard"].map((n, i) => <div key={n} style={{ opacity: f < cl + 10 + i * 3 ? 0 : 1, rotate: `${(i - 1) * 5}deg`, ...(f >= cl + 10 + i * 3 ? enter(f, cl + 10 + i * 3, { s: 0.4, y: 30 }) : {}) }}><Poster n={n} w={300} /></div>)}
-            </div>
-          </>
-        ),
-      },
-      {
-        a: tv, t: "zoom", el: (
-          <>
-            <div style={{ position: "absolute", left: 90, top: 160, width: 900, height: 450, borderRadius: 28, overflow: "hidden", border: `3px solid ${K.accent}`, boxShadow: `0 0 60px ${K.accentGlow}`, ...enter(f, tv, { s: 0.8, y: 40 }) }}>
-              <Img src={staticFile(M(f >= cd ? "lo_crayon-book.jpg" : "lo_cover.jpg"))} style={{ width: "100%", height: "100%", objectFit: "cover", scale: String(1 + (f - tv) / 400) }} />
-            </div>
-            <In at={tv + 6} x={0} y={630} w={1080}><div style={{ textAlign: "center", fontFamily: MONO, fontSize: 22, color: K.muted }}>Ảnh: Lemo-Opuscar by Lemomo · CC BY 4.0</div></In>
-            <div style={{ position: "absolute", left: 0, top: 700, width: 1080, ...row, justifyContent: "center", gap: 16 }}>
-              {["flat-space-explainer", "comic-history", "brick-toy"].map((n, i) => <div key={n} style={{ opacity: f < cd + i * 3 ? 0 : 1, ...(f >= cd + i * 3 ? enter(f, cd + i * 3, { s: 0.4, y: 30 }) : {}) }}><Poster n={n} w={300} /></div>)}
-            </div>
-            <Glass at={bcd - 8} x={190} y={940} w={700} h={150} on={bcd} style={{ ...row, justifyContent: "center", gap: 18 }}>
-              <Ico name="split" size={58} color={K.accentHi} /><span style={{ fontWeight: 800, fontSize: 46 }}>100% bằng code</span>
-            </Glass>
-          </>
-        ),
-      },
-    ]} />
+            </>
+          ),
+        },
+        {
+          a: tv, t: "zoom", el: (
+            <>
+              <div style={{ position: "absolute", left: 90, top: 160, width: 900, height: 450, borderRadius: 28, overflow: "hidden", border: `3px solid ${K.accent}`, boxShadow: `0 0 60px ${K.accentGlow}`, background: "#0A0805" }}>
+                {SHOW.map((n, i) => {
+                  const o = i === 0 ? 1 : lerp(f, swap[i], swap[i] + 8, 0, 1);
+                  if (o <= 0) return null;
+                  return <Img key={n} src={staticFile(M(`lo_${n}.jpg`))} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: o, scale: String(1.04 + Math.max(0, f - swap[i]) / 500) }} />;
+                })}
+              </div>
+              <div style={{ position: "absolute", left: 0, top: 630, width: 1080, textAlign: "center", fontFamily: MONO, fontSize: 22, color: K.muted }}>Ảnh: Lemo-Opuscar by Lemomo · CC BY 4.0</div>
+              <div style={{ position: "absolute", left: 0, top: 700, width: 1080, ...row, justifyContent: "center", gap: 16 }}>
+                {["crayon-book", "flat-space-explainer", "cel-anime-80s"].map((n, i) => (
+                  <div key={n} style={{ opacity: f < swap[i + 1] - 4 ? 0 : 1, ...(f >= swap[i + 1] - 4 ? enter(f, swap[i + 1] - 4, { s: 0.4, y: 30 }) : {}) }}>
+                    <Poster n={n} w={300} glow={f >= swap[i + 1] && (i === 2 || f < swap[i + 2])} />
+                  </div>
+                ))}
+              </div>
+              <Glass at={bcd - 8} x={190} y={940} w={700} h={150} on={bcd} style={{ ...row, justifyContent: "center", gap: 18 }}>
+                <Ico name="split" size={58} color={K.accentHi} /><span style={{ fontWeight: 800, fontSize: 46 }}>100% bằng code</span>
+              </Glass>
+            </>
+          ),
+        },
+      ]} />
+    </>
   );
 };
 
