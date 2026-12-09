@@ -203,7 +203,7 @@ export const S1: React.FC<SceneProps> = ({ end }) => {
   const rj = q("Rough.js", 0, -3), vt2 = q("vẽ tay,");
   const pb = q("P5.Brush", 0, -3), mn = q("màu nước,");
   const mj = q("còn Matter.js", 0, -3), vl = q("vật lý");
-  const bc = q("Bạn chỉ", 0, -3), bn = q("bảo nó"), dg = q("đổi gì.");
+  const bc = q("Bạn chỉ", 0, -3), lg = q("link GitHub"), bn = q("bảo nó"), dg = q("đổi gì.");
   const LIBS: [string | null, string, string | null][] = [["npm", "roughjs", null], [null, "p5.brush", "brush"], [null, "matter-js", "box"], ["threedotjs", "three.js", null], ["greensock", "gsap", null], ["d3", "d3", null]];
   const SK: RShape[] = [
     { kind: "rect", a: [90, 40, 380, 260], fill: "rgba(212,168,67,0.55)", at: rj + 2, dur: 14 },
@@ -279,12 +279,17 @@ export const S1: React.FC<SceneProps> = ({ end }) => {
       {
         a: bc, t: "zoom", el: (
           <>
-            <Bubble at={bc + 2} me y={200}><div style={{ ...row, gap: 14 }}><GithubMark size={40} color={K.accentHi} /><span style={{ fontFamily: MONO, fontSize: 30 }}><Typed at={bc + 4} text="github.com/rough-stuff/rough" cps={1.6} /></span></div></Bubble>
-            <Bubble at={bn - 2} me y={360}>Dùng nét vẽ tay này cho video, đổi màu sang vàng gold</Bubble>
-            <Bubble at={dg - 2} y={600}><span style={{ ...row, gap: 12 }}>Đã áp dụng cho mọi khung hình <Tick at={dg + 4} size={44} color={K.ok} /></span></Bubble>
-            <div style={{ position: "absolute", left: 90, top: 800, width: 900, height: 280 }}>
-              {f >= dg && <Sketch shapes={[{ kind: "rect", a: [150, 20, 600, 220], fill: "rgba(212,168,67,0.5)", at: dg + 2, dur: 12 }]} w={900} h={280} />}
-              {f >= dg + 10 && <div style={{ position: "absolute", left: 0, top: 95, width: 900, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 56, color: K.text, ...enter(f, dg + 10, { s: 0.5, y: 0 }) }}>Video của bạn</div>}
+            <In at={bc} x={0} y={140} w={1080} s={0.5}><div style={{ ...row, justifyContent: "center", gap: 34 }}><div style={{ width: 130, height: 130, borderRadius: 34, background: "#F5F1EA", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 20px 50px rgba(0,0,0,0.5)" }}><GithubMark size={84} color="#111" /></div><span style={{ fontFamily: FONT, fontWeight: 800, fontSize: 80, color: K.accentHi }}>→</span><ClaudeTile size={130} glow={f >= dg} /></div></In>
+            <Bubble at={bc + 3} me y={330}><div style={{ ...row, gap: 14 }}><GithubMark size={40} color={K.accentHi} /><span style={{ fontFamily: MONO, fontSize: 30 }}><Typed at={bc + 4} text="github.com/rough-stuff/rough" cps={1.6} /></span></div></Bubble>
+            <Glass at={lg - 6} x={230} y={470} w={760} h={190} on={lg} style={{ ...row, gap: 22 }}>
+              <Av src="av_rough-stuff.png" size={110} />
+              <div><div style={{ ...row, gap: 12, fontFamily: MONO, fontWeight: 800, fontSize: 32 }}><GithubMark size={34} color={K.text} />rough-stuff/rough</div><div style={{ fontSize: 26, color: K.muted, fontWeight: 600, marginTop: 6 }}>Create graphics with a hand-drawn, sketchy, appearance</div><div style={{ fontFamily: MONO, fontSize: 24, color: K.accentHi, marginTop: 6 }}>★ 21.6K · MIT</div></div>
+            </Glass>
+            <Bubble at={bn - 2} me y={690}>Dùng nét vẽ tay này cho video, đổi màu sang vàng gold</Bubble>
+            <Bubble at={dg - 2} y={880}><span style={{ ...row, gap: 12 }}>Đã áp dụng cho mọi khung hình <Tick at={dg + 4} size={44} color={K.ok} /></span></Bubble>
+            <div style={{ position: "absolute", left: 90, top: 1060, width: 900, height: 200 }}>
+              {f >= dg && <Sketch shapes={[{ kind: "rect", a: [190, 10, 520, 170], fill: "rgba(212,168,67,0.5)", at: dg + 2, dur: 12 }]} w={900} h={200} />}
+              {f >= dg + 10 && <div style={{ position: "absolute", left: 0, top: 60, width: 900, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 56, color: K.text, ...enter(f, dg + 10, { s: 0.5, y: 0 }) }}>Video của bạn</div>}
             </div>
           </>
         ),
