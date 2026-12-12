@@ -85,7 +85,7 @@ export const M0: React.FC<SceneProps> = ({ end }) => {
       {
         a: bc, t: "zoom", el: (
           <>
-            <DarkShot src={M("cn_a.mp4")} url="github.com/Leonxlnx/cinetic" ar={0.5625} at={bc} x={70} y={150} w={940} h={587} video={{ from: 0.5 }} />
+            <DarkShot src={M("cn_b.mp4")} url="github.com/Leonxlnx/cinetic" ar={0.5625} at={bc} x={70} y={150} w={940} h={587} video={{ from: 0 }} />
             <In at={bc + 2} x={440} y={680} s={0.5}><ClaudeTile size={200} glow={f >= md} /></In>
             <In at={md - 2} x={0} y={920} w={1080} s={0.8} dy={20}><div style={{ textAlign: "center" }}><GradNum size={110} style={{ whiteSpace: "nowrap" }}>Motion designer</GradNum></div></In>
             <CPill at={cn - 2} y={1080} tone="accent" size={40}>chuyên nghiệp</CPill>
@@ -108,7 +108,7 @@ export const M1: React.FC<SceneProps> = ({ end }) => {
         a: ng, t: "zoom", el: (
           <>
             <Head at={ng} icon={<ImgTile src="cn_mark.png" size={80} bg="#0E1116" />}>Phim giới thiệu sản phẩm</Head>
-            <DarkShot src={M("cn_b.mp4")} url="cinetic 2 · launch film" ar={0.5625} at={ng + 1} x={70} y={300} w={940} h={587} video={{ from: 6.2 }} />
+            <DarkShot src={M("cn_a.mp4")} url="cinetic 2 · launch film" ar={0.5625} at={ng + 1} x={70} y={300} w={940} h={587} video={{ from: 0 }} />
             <CPill at={gt} y={950} tone="glass" size={36}>🎬 Video giới thiệu sản phẩm</CPill>
             <CPill at={tr - 2} y={1050} tone="accent" size={42}>Chất lượng như trailer</CPill>
           </>
@@ -122,7 +122,7 @@ export const M1: React.FC<SceneProps> = ({ end }) => {
               <div><span style={{ color: K.accentHi }}>{"<Launch"}</span>{" world=\"cobalt\""}</div>
               <div>{"  beats={[hook, turn, payoff]} />"}</div>
             </Glass>
-            <DarkShot src={M("cn_b.mp4")} url="15 thế giới đồ hoạ · 192 hiệu ứng" ar={0.5625} at={vh + 2} x={140} y={450} w={800} h={508} video={{ from: 0.2 }} />
+            <DarkShot src={M("cn_c.mp4")} url="15 thế giới đồ hoạ · 192 hiệu ứng" ar={0.5625} at={vh + 2} x={140} y={450} w={800} h={508} video={{ from: 0, rate: 0.66 }} />
             <CPill at={nc - 2} y={1020} tone="accent" size={42}>Nhiều phong cách để chọn</CPill>
           </>
         ),
@@ -219,7 +219,7 @@ export const M3: React.FC<SceneProps> = ({ end }) => {
       {
         a: dk, t: "rise", el: (
           <>
-            <DarkShot src={M("mm_wispr.mp4")} url="motionmaxxing · trước / sau" ar={1.3333} at={dk} x={230} y={130} w={620} h={885} video={{ from: 7.5 }} />
+            <DarkShot src={M("mm_wispr.mp4")} url="motionmaxxing · trước / sau" ar={1.3333} at={dk} x={230} y={130} w={620} h={885} video={{ from: 0 }} />
             <CPill at={dt - 4} y={1060} tone="accent" size={40}>Như designer thật làm</CPill>
           </>
         ),

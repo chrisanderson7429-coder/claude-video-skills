@@ -77,7 +77,8 @@ const trStyle = (t: Tr, p: number, entering: boolean): { st: React.CSSProperties
   const k = entering ? 1 - p : p; // 0 = đứng yên, 1 = xa nhất
   const sgn = entering ? 1 : -1;
   // Cảnh cũ mờ dần chậm hơn cảnh mới hiện lên → hai cảnh hòa vào nhau, không bị khoảng tối.
-  const o = entering ? Math.min(1, p * (CALM ? 2.2 : 2.6)) : CALM ? Math.min(1, (1 - p) * 2.4) : Math.min(1, (1 - p) * 1.7);
+  // Chế độ êm: hòa trộn dài hơn (cảnh mới hiện trong ~8 frame, cảnh cũ tắt dần suốt 12 frame) để độ sáng đổi từ từ.
+  const o = entering ? Math.min(1, p * (CALM ? 1.5 : 2.6)) : CALM ? Math.min(1, (1 - p) * 1.25) : Math.min(1, (1 - p) * 1.7);
   switch (t) {
     case "whipL": return { st: { translate: `${sgn * 520 * k}px 0px`, opacity: o }, bx: 40 * k, by: 0 };
     case "whipR": return { st: { translate: `${-sgn * 520 * k}px 0px`, opacity: o }, bx: 40 * k, by: 0 };
