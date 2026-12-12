@@ -4,14 +4,16 @@
 import React from "react";
 import { AbsoluteFill, Img, random, staticFile, useCurrentFrame } from "remotion";
 import { evolvePath } from "@remotion/paths";
-import { K, FONT, lerp, spr } from "./kit";
+import { K, FONT, isCalm, lerp, spr } from "./kit";
 
 /** Rung khung (camera shake) quanh frame `at`, tắt dần trong `dur` frame. */
 export const Shake: React.FC<{ at: number; amp?: number; dur?: number; children: React.ReactNode }> = ({ at, amp = 16, dur = 12, children }) => {
   const f = useCurrentFrame();
   const k = f >= at && f < at + dur ? 1 - (f - at) / dur : 0;
-  const dx = k ? (random(`sx${f}`) - 0.5) * 2 * amp * k : 0;
-  const dy = k ? (random(`sy${f}`) - 0.5) * 2 * amp * k : 0;
+  // Chế độ êm: lắc mượt dạng sin, biên độ nhỏ, thay cho giật ngẫu nhiên từng frame.
+  const calm = isCalm();
+  const dx = k ? (calm ? Math.sin((f - at) * 1.3) * amp * 0.35 * k : (random(`sx${f}`) - 0.5) * 2 * amp * k) : 0;
+  const dy = k ? (calm ? Math.cos((f - at) * 1.1) * amp * 0.2 * k : (random(`sy${f}`) - 0.5) * 2 * amp * k) : 0;
   return <AbsoluteFill style={{ translate: `${dx}px ${dy}px` }}>{children}</AbsoluteFill>;
 };
 
@@ -119,7 +121,7 @@ export const Stamp: React.FC<{ at: number; x: number; y: number; text: string; t
 /** Nhiễu glitch (lệch kênh màu + giật ngang) trong khoảng [from, to). */
 export const Glitch: React.FC<{ from: number; to: number; children: React.ReactNode }> = ({ from, to, children }) => {
   const f = useCurrentFrame();
-  const on = f >= from && f < to && random(`g${Math.floor(f / 3)}`) > 0.45;
+  const on = !isCalm() && f >= from && f < to && random(`g${Math.floor(f / 3)}`) > 0.45;
   const dx = on ? (random(`gx${f}`) - 0.5) * 24 : 0;
   return <AbsoluteFill style={{ translate: `${dx}px 0px`, filter: on ? "drop-shadow(5px 0 0 rgba(255,0,80,0.7)) drop-shadow(-5px 0 0 rgba(0,220,255,0.7))" : undefined }}>{children}</AbsoluteFill>;
 };

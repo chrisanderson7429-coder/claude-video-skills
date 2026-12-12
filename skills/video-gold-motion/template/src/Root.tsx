@@ -16,6 +16,7 @@ import { ClipKitVideo, CK_DURATION } from "./videos/clipkit/Video";
 import { SkillsFiveVideo, S5_DURATION } from "./videos/skills5/Video";
 import { Style4Video, ST4_DURATION } from "./videos/style4/Video";
 import { Rival3Video, RV_DURATION } from "./videos/rival3/Video";
+import { MotionReposVideo, MR_DURATION } from "./videos/motion5/Video";
 
 // Mỗi video mới: chép thư mục src/videos/example thành src/videos/<ten-video>, rồi thêm một <Composition> ở đây.
 export const RemotionRoot: React.FC = () => (
@@ -26,6 +27,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Skills5" component={SkillsFiveVideo} durationInFrames={S5_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Style4" component={Style4Video} durationInFrames={ST4_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Rival3" component={Rival3Video} durationInFrames={RV_DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="MotionRepos" component={MotionReposVideo} durationInFrames={MR_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="AiAgents" component={AiAgentsVideo} durationInFrames={AA_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="FreeTools" component={FreeToolsVideo} durationInFrames={FT_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="AgentRepos" component={AgentReposVideo} durationInFrames={AR_DURATION} fps={FPS} width={W} height={H} />

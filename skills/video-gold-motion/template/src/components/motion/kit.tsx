@@ -60,6 +60,13 @@ export const DarkBg: React.FC = () => {
   );
 };
 
+/* ───────────── Chế độ "êm" (chống nhấp nháy) ───────────── */
+// Video gọi setCalm(true) trước khi vẽ: bỏ chớp sáng ở chuyển cảnh zoom, giảm nhòe, cảnh cũ giữ sáng tới khi cảnh mới hiện gần đủ,
+// tắt Glitch, giảm Shake và vệt sáng lướt trên Glass — tránh độ sáng khung hình nhảy lên xuống.
+let CALM = false;
+export const setCalm = (v: boolean) => { CALM = v; };
+export const isCalm = () => CALM;
+
 /* ───────────── Cảnh ngắn (beat) + chuyển cảnh ───────────── */
 
 export type Tr = "whipL" | "whipR" | "zoom" | "rise" | "tilt" | "spin";
@@ -70,7 +77,7 @@ const trStyle = (t: Tr, p: number, entering: boolean): { st: React.CSSProperties
   const k = entering ? 1 - p : p; // 0 = đứng yên, 1 = xa nhất
   const sgn = entering ? 1 : -1;
   // Cảnh cũ mờ dần chậm hơn cảnh mới hiện lên → hai cảnh hòa vào nhau, không bị khoảng tối.
-  const o = entering ? Math.min(1, p * 2.6) : Math.min(1, (1 - p) * 1.7);
+  const o = entering ? Math.min(1, p * (CALM ? 2.2 : 2.6)) : CALM ? Math.min(1, (1 - p) * 2.4) : Math.min(1, (1 - p) * 1.7);
   switch (t) {
     case "whipL": return { st: { translate: `${sgn * 520 * k}px 0px`, opacity: o }, bx: 40 * k, by: 0 };
     case "whipR": return { st: { translate: `${-sgn * 520 * k}px 0px`, opacity: o }, bx: 40 * k, by: 0 };
@@ -98,9 +105,9 @@ const Beat: React.FC<{ a: number; b: number; tin: Tr; tout: Tr; first: boolean; 
   const t = f - a;
   const drift = `${(Math.sin(t / 37) * 9).toFixed(2)}px ${(Math.cos(t / 47) * 7).toFixed(2)}px`;
   const tilt = `${(Math.sin(t / 61) * 0.35).toFixed(3)}deg`;
-  const flash = !first && tin === "zoom" ? Math.max(0, 1 - Math.abs(f - a) / 5) * 0.22 : 0;
+  const flash = !CALM && !first && tin === "zoom" ? Math.max(0, 1 - Math.abs(f - a) / 5) * 0.22 : 0;
   // Nhòe chuyển động bằng CSS blur (filter SVG gây vệt ô vuông lặp lại khi render bằng Chrome).
-  const bl = Math.max(bx, by) * 0.35;
+  const bl = Math.max(bx, by) * (CALM ? 0.18 : 0.35);
   return (
     <AbsoluteFill style={{ ...st, filter: bl > 0.3 ? `blur(${bl.toFixed(1)}px)` : undefined }}>
       <AbsoluteFill style={{ scale: String(push), translate: drift, rotate: tilt, transformOrigin: "540px 800px" }}>{children}</AbsoluteFill>
@@ -183,7 +190,7 @@ export const Glass: React.FC<{
     >
       {on !== undefined && f >= on && f < on + 22 && (
         <div style={{ position: "absolute", inset: 0, borderRadius: r, overflow: "hidden", pointerEvents: "none" }}>
-          <div style={{ position: "absolute", top: -40, bottom: -40, width: 120, left: `${lerp(f, on, on + 20, -20, 120)}%`, rotate: "18deg", background: "linear-gradient(90deg, transparent, rgba(255,240,200,0.28), transparent)" }} />
+          <div style={{ position: "absolute", top: -40, bottom: -40, width: 120, left: `${lerp(f, on, on + 20, -20, 120)}%`, rotate: "18deg", background: `linear-gradient(90deg, transparent, rgba(255,240,200,${CALM ? 0.12 : 0.28}), transparent)` }} />
         </div>
       )}
       {children}
