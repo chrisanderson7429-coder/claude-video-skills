@@ -10,7 +10,7 @@ import React from "react";
 import { Img, staticFile, useCurrentFrame } from "remotion";
 import { cues } from "../../scenes/common";
 import { LOGO_PATHS } from "./logos";
-import { K, FONT, MONO, Beats, Counter, Cursor, DarkShot, Glass, GithubMark, Ico, IcoTile, In, Tick, TitleCard, Wire, enter, lerp } from "../../components/motion/kit";
+import { K, FONT, MONO, Beats, Counter, Cursor, DarkShot, Glass, GithubMark, Ico, IcoTile, In, Tick, TitleCard, Typed, Wire, XMark, enter, lerp, spr } from "../../components/motion/kit";
 import { GradNum, Pill, row } from "../../components/motion/blocks";
 import { Burst, PunchText, Shake, Stamp } from "../../components/motion/fx";
 
@@ -62,45 +62,104 @@ const Chip: React.FC<{ ic?: string; logo?: string; t: string; on?: boolean; warn
   </div>
 );
 
-/* ═════════════ 0 · Mở đầu (hook) ═════════════ */
+/* ═════════════ 0 · Mở đầu (hook) — mô phỏng ═════════════ */
+/** Trang kết quả Google giả lập: ô tìm kiếm tự gõ, danh sách cuộn, website của bạn tụt dần. */
+const SERP_SITES = ["seo-agency.vn", "topseo.com", "wiki/seo", "blog.ahrefs.com", "moz.com", "seo-hanoi.vn", "searchengineland.com", "semrush.com/blog", "neilpatel.com", "backlinko.com"];
+const Serp: React.FC<{ at: number; x: number; y: number; w: number; h: number; sink: number }> = ({ at, x, y, w, h, sink }) => {
+  const f = useCurrentFrame();
+  const rowH = 96;
+  const myPos = Math.round(lerp(f, at + 8, at + 8 + sink, 3, 47));
+  const scroll = lerp(f, at + 8, at + 8 + sink, 0, rowH * 6);
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: w, height: h, borderRadius: 28, overflow: "hidden", background: "#15161A", border: `2px solid ${K.line}`, boxShadow: "0 30px 70px rgba(0,0,0,0.5)", ...enter(f, at, { s: 0.92, y: 40 }) }}>
+      <div style={{ ...row, gap: 16, padding: "20px 24px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+        <Logo n="google" size={44} color="#F5F1EA" />
+        <div style={{ flex: 1, ...row, gap: 12, padding: "14px 22px", borderRadius: 40, background: "#23252B", fontFamily: FONT, fontWeight: 600, fontSize: 30, color: K.text }}>
+          <Ico name="search" size={30} color={K.muted} /><Typed at={at + 2} text="dịch vụ seo" cps={1.2} />
+        </div>
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 96 - scroll }}>
+        {Array.from({ length: 12 }).map((_, i) => (
+          <div key={i} style={{ height: rowH, padding: "12px 24px", boxSizing: "border-box", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+            <div style={{ fontFamily: MONO, fontSize: 20, color: "#8AB4F8" }}>{SERP_SITES[i % SERP_SITES.length]}</div>
+            <div style={{ marginTop: 8, height: 14, width: `${60 + ((i * 17) % 30)}%`, borderRadius: 7, background: "rgba(255,255,255,0.14)" }} />
+          </div>
+        ))}
+      </div>
+      <div style={{ position: "absolute", left: 18, right: 18, bottom: 18, ...row, gap: 16, padding: "18px 22px", borderRadius: 20, background: "rgba(255,77,77,0.14)", border: `2px solid ${K.warn}` }}>
+        <Ico name="monitor" size={40} color="#FFB3B3" />
+        <div style={{ flex: 1, fontFamily: MONO, fontSize: 26, color: K.text }}>website-cua-ban.com</div>
+        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 44, color: "#FF9A9A" }}>#{myPos} ↓</div>
+      </div>
+    </div>
+  );
+};
+
+/** Khung chat Claude: câu hỏi + câu trả lời chạy chữ. */
+const GENERIC = ["Hãy viết nội dung chất lượng.", "Dùng từ khóa phù hợp.", "Tối ưu tốc độ trang.", "Xây dựng backlink uy tín."];
+
 export const E0: React.FC<SceneProps> = ({ end }) => {
   const q = cues(0);
   const f = useCurrentFrame();
+  const sk = q("SEO"), nh = q("nhưng");
   const kq = q("kết quả", 0, -3), cc = q("chung chung,"), dl = q("dữ liệu thật,"), sg = q("sửa gì");
   const ld = q("Lý do", 0, -3), md = q("mặc định"), cd = q("chuyên dụng");
   const ce = q("chấm điểm", 0, -3), tk = q("từ khóa"), sl = q("số liệu");
-  const SLOTS: [string, string, number][] = [["chart", "Chấm điểm website", ce + 2], ["search", "Nghiên cứu từ khóa", tk], ["google", "Số liệu Google", sl]];
+  const lid = spr(f, md - 2, 12, 90);
   return (
     <Beats noIntro end={end} list={[
       {
         a: 0, t: "zoom", el: (
           <>
-            <Head at={0} icon={<ClaudeTile size={84} />}>Claude làm SEO…</Head>
-            <Glass at={2} x={230} y={330} w={760} h={130} style={{ fontSize: 36, fontWeight: 700 }}>“Tối ưu SEO cho website của mình”</Glass>
-            <Glass at={10} x={90} y={500} w={760} h={300} style={{ fontSize: 32, fontWeight: 600, color: K.muted, lineHeight: 1.5 }}>
-              <div>• Hãy viết nội dung chất lượng…</div><div>• Dùng từ khóa phù hợp…</div><div>• Tối ưu tốc độ trang…</div>
-            </Glass>
+            <Serp at={0} x={70} y={150} w={940} h={760} sink={nh - 4} />
+            <In at={sk - 2} x={0} y={960} w={1080} s={0.7} dy={20}><div style={{ ...row, justifyContent: "center", gap: 18, fontFamily: FONT, fontWeight: 800, fontSize: 54, color: K.text }}><ClaudeTile size={80} />Dùng Claude làm SEO…</div></In>
+            <Stamp at={nh} x={540} y={1150} text="TỤT HẠNG" size={84} rot={-5} />
           </>
         ),
       },
       {
         a: kq, t: "zoom", el: (
           <>
-            <Head at={kq}>Kết quả thì…</Head>
-            {([["chat", "Chung chung", cc], ["chart", "Không có dữ liệu thật", dl], ["warn", "Không biết sửa gì trước?", sg]] as [string, string, number][]).map(([ic, t, at], i) => (
-              <In key={t} at={at - 4} x={140} y={320 + i * 190} s={0.6} dx={-40}><Chip ic={ic} t={t} warn size={44} /></In>
+            <div style={{ position: "absolute", left: 230, top: 150, width: 760, ...enter(f, kq, { x: 60, y: 0 }) }}>
+              <div style={{ padding: "22px 28px", borderRadius: 30, borderTopRightRadius: 8, background: "rgba(212,168,67,0.18)", border: `2px solid ${K.accent}`, fontFamily: FONT, fontWeight: 700, fontSize: 34, color: K.text }}>Tối ưu SEO cho website của mình</div>
+            </div>
+            <div style={{ position: "absolute", left: 70, top: 310, width: 900, ...row, alignItems: "flex-start", gap: 18, ...enter(f, kq + 3, { x: -60, y: 0 }) }}>
+              <ClaudeTile size={70} />
+              <div style={{ flex: 1, padding: "22px 28px", borderRadius: 30, borderTopLeftRadius: 8, background: "rgba(255,255,255,0.07)", border: `2px solid ${K.line}`, fontFamily: FONT, fontWeight: 600, fontSize: 32, lineHeight: 1.6, color: K.text }}>
+                {GENERIC.map((t, i) => {
+                  const at = kq + 4 + i * 5;
+                  const gray = f >= cc;
+                  return f >= at ? (
+                    <div key={t} style={{ position: "relative", opacity: gray ? 0.45 : 1 }}>
+                      • <Typed at={at} text={t} cps={2.4} caret={false} />
+                      {gray && <div style={{ position: "absolute", left: 0, top: "52%", height: 4, borderRadius: 2, background: K.warn, width: `${lerp(f, cc + i * 2, cc + i * 2 + 8, 0, 100)}%` }} />}
+                    </div>
+                  ) : null;
+                })}
+              </div>
+            </div>
+            <In at={cc - 2} x={90} y={720} s={0.5}><Chip ic="chat" t="Chung chung" warn size={36} /></In>
+            <In at={dl - 2} x={470} y={720} s={0.5}><Chip ic="chart" t="Không có số liệu" warn size={36} /></In>
+            {f >= sg - 2 && ["?", "?", "?"].map((c, i) => (
+              <div key={i} style={{ position: "absolute", left: 300 + i * 200, top: 850 + Math.sin((f - sg) / 4 + i * 2) * 26, fontFamily: FONT, fontWeight: 800, fontSize: 110, color: K.accentHi, ...enter(f, sg - 2 + i * 2, { s: 0.3, y: 0 }) }}>{c}</div>
             ))}
-            <Stamp at={sg + 6} x={540} y={1000} text="VÔ DỤNG" size={90} rot={-5} />
+            <Stamp at={sg + 8} x={540} y={1130} text="SỬA GÌ TRƯỚC?" size={74} rot={-5} />
           </>
         ),
       },
       {
         a: ld, t: "zoom", el: (
           <>
-            <Head at={ld}>Lý do</Head>
-            <In at={ld + 1} x={390} y={300} s={0.5}><ClaudeTile size={300} /></In>
-            <CPill at={md} y={660} tone="glass" size={40}>Claude mặc định</CPill>
-            <CPill at={cd - 2} y={770} tone="warn" size={40}>Không có công cụ chuyên dụng</CPill>
+            <Head at={ld}>Vì sao vậy?</Head>
+            <In at={ld + 1} x={440} y={260} s={0.5}><ClaudeTile size={200} /></In>
+            <CPill at={md - 2} y={490} tone="glass" size={36}>Claude mặc định</CPill>
+            <div style={{ position: "absolute", left: 240, top: 640, width: 600, height: 340, ...enter(f, ld + 4, { s: 0.7, y: 40 }) }}>
+              <div style={{ position: "absolute", left: 0, top: 90, width: 600, height: 250, borderRadius: 30, background: "#1C1813", border: `3px solid ${K.accent}`, display: "flex", alignItems: "center", justifyContent: "center", gap: 24 }}>
+                {[0, 1, 2].map((k) => <div key={k} style={{ width: 130, height: 130, borderRadius: 24, border: `3px dashed ${f >= cd ? K.warn : "rgba(255,255,255,0.25)"}`, translate: `${f >= cd ? Math.sin((f - cd) * 1.2 + k) * 4 * Math.max(0, 1 - (f - cd) / 24) : 0}px 0px` }} />)}
+              </div>
+              <div style={{ position: "absolute", left: 0, top: 90, width: 600, height: 60, borderRadius: "30px 30px 0 0", background: K.accent, transformOrigin: "0% 100%", rotate: `${-lid * 16}deg`, translate: `${-lid * 20}px ${-lid * 14}px` }} />
+            </div>
+            <CPill at={cd - 2} y={1010} tone="warn" size={40}>Hộp đồ nghề SEO: trống</CPill>
           </>
         ),
       },
@@ -108,13 +167,28 @@ export const E0: React.FC<SceneProps> = ({ end }) => {
         a: ce, t: "zoom", el: (
           <>
             <Head at={ce}>Thiếu công cụ để…</Head>
-            {SLOTS.map(([ic, t, at], i) => (
-              <Glass key={t} at={at - 6} x={90} y={300 + i * 220} w={900} h={180} style={{ ...row, gap: 26 }}>
-                {ic === "google" ? <LTile n="google" size={110} bg="#F5F1EA" color="#4285F4" /> : <IcoTile name={ic} size={110} />}
-                <div style={{ flex: 1, fontWeight: 800, fontSize: 44 }}>{t}</div>
-                <div style={{ width: 70, height: 70, borderRadius: 99, border: `3px solid ${K.warn}`, display: "flex", alignItems: "center", justifyContent: "center", opacity: f >= at + 4 ? 1 : 0, color: "#FF9A9A", fontSize: 44, fontWeight: 800 }}>✕</div>
-              </Glass>
-            ))}
+            {/* 1. Chấm điểm: kim đồng hồ quay loạn */}
+            <Glass at={ce + 1} x={70} y={290} w={940} h={210} style={{ ...row, gap: 26 }}>
+              <svg width={150} height={100} viewBox="0 0 150 100"><path d="M10 90 A65 65 0 0 1 140 90" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth={12} strokeLinecap="round" />
+                <line x1={75} y1={90} x2={75 + Math.cos(Math.PI + ((Math.sin(f / 5) + 1) / 2) * Math.PI) * 55} y2={90 + Math.sin(Math.PI + ((Math.sin(f / 5) + 1) / 2) * Math.PI) * 55} stroke={K.accentHi} strokeWidth={6} strokeLinecap="round" /></svg>
+              <div style={{ flex: 1 }}><div style={{ fontWeight: 800, fontSize: 40 }}>Chấm điểm website</div><div style={{ fontFamily: MONO, fontSize: 30, color: "#FF9A9A" }}>??/100</div></div>
+              <XMark at={ce + 10} x={800} y={40} size={110} />
+            </Glass>
+            {/* 2. Từ khóa: ô tìm quay vòng, không có dữ liệu */}
+            <Glass at={tk - 6} x={70} y={530} w={940} h={210} style={{ ...row, gap: 26 }}>
+              <div style={{ width: 130, height: 130, borderRadius: 99, border: "10px solid rgba(255,255,255,0.12)", borderTopColor: K.accentHi, rotate: `${f * 12}deg` }} />
+              <div style={{ flex: 1 }}><div style={{ fontWeight: 800, fontSize: 40 }}>Nghiên cứu từ khóa</div><div style={{ fontFamily: MONO, fontSize: 30, color: "#FF9A9A" }}>Không có dữ liệu</div></div>
+              <XMark at={tk + 6} x={800} y={40} size={110} />
+            </Glass>
+            {/* 3. Số liệu Google: biểu đồ khóa */}
+            <Glass at={sl - 6} x={70} y={770} w={940} h={210} style={{ ...row, gap: 26 }}>
+              <div style={{ position: "relative", width: 130, height: 130 }}>
+                <LTile n="google" size={130} bg="#F5F1EA" color="#4285F4" />
+                <div style={{ position: "absolute", right: -14, bottom: -14, width: 60, height: 60, borderRadius: 99, background: "#1C1813", border: `3px solid ${K.warn}`, display: "flex", alignItems: "center", justifyContent: "center" }}><Ico name="lock" size={32} color="#FFB3B3" /></div>
+              </div>
+              <div style={{ flex: 1 }}><div style={{ fontWeight: 800, fontSize: 40 }}>Số liệu Google</div><div style={{ fontFamily: MONO, fontSize: 30, color: "#FF9A9A" }}>Không truy cập được</div></div>
+              <XMark at={sl + 6} x={800} y={40} size={110} />
+            </Glass>
           </>
         ),
       },
@@ -126,20 +200,37 @@ export const E0: React.FC<SceneProps> = ({ end }) => {
 export const E1: React.FC<SceneProps> = ({ end }) => {
   const q = cues(1);
   const f = useCurrentFrame();
-  const rd = q("rất dở,"), tk = q("trừ khi"), c4 = q("4 công");
-  const vc = q("Và các", 0, -3), tki = q("tiết kiệm"), dd = q("đắt đỏ"), mt = q("mỗi tháng.");
+  const nt = q("Nói thẳng"), rd = q("rất dở,"), tk = q("trừ khi"), c4 = q("4 công");
+  const vc = q("Và các", 0, -3), tki = q("tiết kiệm"), dd = q("đắt đỏ");
+  const plugged = f >= c4 + 14;
+  const months = Math.min(12, Math.max(0, Math.floor((f - vc - 4) / 4)));
+  const drain = lerp(f, tki, tki + 18, 0, 1);
   return (
     <Beats end={end} list={[
       {
         a: 0, t: "zoom", el: (
-          <Shake at={rd} amp={12}>
-            <In at={2} x={390} y={200} s={0.5}><ClaudeTile size={300} glow={f >= c4} /></In>
-            <Stamp at={rd} x={540} y={620} text="SEO RẤT DỞ" size={96} rot={-5} />
-            {f >= tk && TOOLS.map((t, i) => {
+          <Shake at={rd} amp={10}>
+            <Head at={nt} icon={<IcoTile name="file" size={76} on />}>Phiếu điểm SEO của Claude</Head>
+            <Glass at={2} x={240} y={290} w={600} h={460} on={c4 + 14} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
+              <ClaudeTile size={110} glow={plugged} />
+              <div style={{ position: "relative", height: 220, width: 400, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div style={{ position: "absolute", fontFamily: FONT, fontWeight: 800, fontSize: 220, lineHeight: 1, color: f >= rd ? "#FF6B6B" : "rgba(255,255,255,0.25)", opacity: plugged ? 1 - lerp(f, c4 + 14, c4 + 22, 0, 1) : 1, scale: String(f >= rd ? 2 - spr(f, rd, 12, 160) : 0.9 + Math.sin(f / 6) * 0.04) }}>{f >= rd ? "F" : "?"}</div>
+                {plugged && <div style={{ position: "absolute", ...enter(f, c4 + 16, { s: 0.3, y: 0 }) }}><GradNum size={200}>A+</GradNum></div>}
+              </div>
+            </Glass>
+            {TOOLS.map((t, i) => {
               const at = c4 - 4 + i * 3;
-              return f >= at ? <div key={t.name} style={{ position: "absolute", left: 120 + i * 220, top: 820, ...enter(f, at, { s: 0.4, y: 60 }) }}>{t.el(180)}</div> : null;
+              const p = spr(f, at, 13, 110);
+              const x0 = 120 + i * 220, y0 = 1250, x1 = 120 + i * 220, y1 = 840;
+              return f >= at ? (
+                <React.Fragment key={t.name}>
+                  <div style={{ position: "absolute", left: x0 + (x1 - x0) * p, top: y0 + (y1 - y0) * p, opacity: Math.min(1, p * 2) }}>{t.el(170)}</div>
+                  <Wire at={at + 8} d={`M${x1 + 85} 840 C ${x1 + 85} 780, 540 800, 540 752`} dur={8} dots={1} />
+                </React.Fragment>
+              ) : null;
             })}
-            <In at={c4} x={0} y={1060} w={1080} s={0.8} dy={20}><div style={{ textAlign: "center" }}><GradNum size={100} style={{ whiteSpace: "nowrap" }}>…trừ khi có 4 công cụ</GradNum></div></In>
+            <In at={tk} x={0} y={1060} w={1080} s={0.8} dy={20}><div style={{ textAlign: "center" }}><GradNum size={90} style={{ whiteSpace: "nowrap" }}>…trừ khi có 4 công cụ</GradNum></div></In>
+            <Stamp at={rd} x={790} y={330} text="RẤT DỞ" size={64} rot={8} />
           </Shake>
         ),
       },
@@ -147,12 +238,22 @@ export const E1: React.FC<SceneProps> = ({ end }) => {
         a: vc, t: "zoom", el: (
           <>
             <Head at={vc} icon={<IcoTile name="coin" size={80} on />}>Phí SEO mỗi tháng</Head>
-            <Glass at={vc + 2} x={190} y={320} w={700} h={330} on={dd} tone={f >= tki ? "glass" : "warn"} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16 }}>
-              <div style={{ ...row, gap: 18 }}><LTile n="semrush" size={90} bg="#FF642D" /><span style={{ fontWeight: 800, fontSize: 44 }}>Công cụ SEO trả phí</span></div>
-              <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 110, color: "#FF9A9A", textDecoration: f >= tki ? "line-through" : "none" }}>$$$</div>
-            </Glass>
-            <CPill at={tki} y={720} tone="ok" size={46}>✓ Tiết kiệm khoản phí đắt đỏ</CPill>
-            <CPill at={mt - 4} y={830} tone="glass" size={36}>mỗi tháng</CPill>
+            <div style={{ position: "absolute", left: 70, top: 290, width: 940, display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 12 }}>
+              {Array.from({ length: 12 }).map((_, i) => (
+                <div key={i} style={{ height: 120, borderRadius: 18, background: i < months ? (f >= tki ? "rgba(63,178,127,0.16)" : "rgba(255,77,77,0.14)") : "rgba(255,255,255,0.04)", border: `2px solid ${i < months ? (f >= tki ? K.ok : K.warn) : K.line}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4 }}>
+                  <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 24, color: K.muted }}>T{i + 1}</div>
+                  <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 32, color: f >= tki ? "#7FE0A8" : "#FF9A9A", opacity: i < months ? 1 : 0 }}>{f >= tki ? "✓" : "$$$"}</div>
+                </div>
+              ))}
+            </div>
+            {/* chồng đồng xu cao dần rồi rút về khi "tiết kiệm" */}
+            <div style={{ position: "absolute", left: 0, top: 600, width: 1080, height: 360 }}>
+              {Array.from({ length: 12 }).map((_, i) => i < months ? (
+                <div key={i} style={{ position: "absolute", left: 440 + (i % 2) * 10, top: 320 - i * 26 - drain * (i * 26 + 40) * 0, width: 200, height: 36, borderRadius: 99, background: `linear-gradient(180deg, ${K.accentHi}, ${K.accent})`, border: "2px solid #7E5C17", opacity: 1 - drain * (i / 12 + 0.2), translate: `${drain * (i % 2 ? 260 : -260)}px ${drain * 40}px` }} />
+              ) : null)}
+            </div>
+            <CPill at={dd - 2} y={980} tone="warn" size={38}>Đắt đỏ, tháng nào cũng trả</CPill>
+            <CPill at={tki} y={1080} tone="ok" size={44}>✓ Tiết kiệm khoản phí này</CPill>
           </>
         ),
       },
@@ -189,9 +290,20 @@ export const E2: React.FC<SceneProps> = ({ end }) => {
           <>
             <Head at={nc} icon={<ImgTile src="geo_mark.png" size={80} bg="#0B1220" pad={0.06} />}>Chấm điểm website</Head>
             <In at={nc + 1} x={0} y={300} w={1080} s={0.8} dy={20}><div style={{ textAlign: "center" }}><GradNum size={260} style={{ whiteSpace: "nowrap" }}><Counter at={nc + 1} dur={t100 - nc + 6} from={0} to={94} /><span style={{ fontSize: 110 }}>/100</span></GradNum></div></In>
-            <div style={{ position: "absolute", left: 140, top: 650, width: 800, height: 30, borderRadius: 15, background: "rgba(255,255,255,0.08)", overflow: "hidden" }}><div style={{ width: `${lerp(f, nc + 1, t100 + 6, 0, 94)}%`, height: "100%", background: `linear-gradient(90deg, ${K.accent}, ${K.accentHi})` }} /></div>
-            <CPill at={t100 - 2} y={740} tone="accent" size={40}>Thang điểm 100</CPill>
-            <div style={{ position: "absolute", left: 0, top: 850, width: 1080, textAlign: "center", fontFamily: MONO, fontSize: 22, color: K.muted }}>Ví dụ trong README: geoready.dev đạt 94/100</div>
+            {(() => {
+              const v = lerp(f, nc + 1, t100 + 6, 0, 0.94);
+              const ang = Math.PI + v * Math.PI;
+              return (
+                <svg width={600} height={330} viewBox="0 0 600 330" style={{ position: "absolute", left: 240, top: 560, ...enter(f, nc + 2, { s: 0.8, y: 30 }) }}>
+                  <path d="M40 300 A260 260 0 0 1 560 300" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth={34} strokeLinecap="round" />
+                  <path d="M40 300 A260 260 0 0 1 560 300" fill="none" stroke={K.accentHi} strokeWidth={34} strokeLinecap="round" pathLength={1} strokeDasharray={`${v} 1`} />
+                  <line x1={300} y1={300} x2={300 + Math.cos(ang) * 210} y2={300 + Math.sin(ang) * 210} stroke="#FFF" strokeWidth={10} strokeLinecap="round" />
+                  <circle cx={300} cy={300} r={22} fill={K.accentHi} />
+                </svg>
+              );
+            })()}
+            <CPill at={t100 - 2} y={920} tone="accent" size={40}>Thang điểm 100</CPill>
+            <div style={{ position: "absolute", left: 0, top: 1020, width: 1080, textAlign: "center", fontFamily: MONO, fontSize: 22, color: K.muted }}>Ví dụ trong README: geoready.dev đạt 94/100</div>
           </>
         ),
       },
@@ -205,6 +317,7 @@ export const E2: React.FC<SceneProps> = ({ end }) => {
             <Glass at={dh - 6} x={140} y={640} w={800} h={330} on={dh} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               <div style={{ ...row, gap: 12, fontWeight: 800, fontSize: 32 }}><Ico name="file" size={38} color={K.accentHi} />website-cua-ban.com</div>
               {[0.9, 0.75, 0.82, 0.6].map((w, i) => <div key={i} style={{ height: 22, width: `${w * 100}%`, borderRadius: 11, background: f >= dh + i * 4 ? "rgba(212,168,67,0.5)" : "rgba(255,255,255,0.12)" }} />)}
+              <div style={{ position: "absolute", left: 0, right: 0, top: 70 + ((f - xm) * 6) % 240, height: 6, background: `linear-gradient(90deg, transparent, ${K.accentHi}, transparent)`, opacity: 0.8 }} />
             </Glass>
           </>
         ),
@@ -333,6 +446,11 @@ export const E4: React.FC<SceneProps> = ({ end }) => {
                 );
               })}
             </Glass>
+            {(() => {
+              const k = Math.min(3, Math.max(0, (f - vn - 6) / 8));
+              const y = 400 + k * 104;
+              return f >= vn + 6 ? <div style={{ position: "absolute", left: 760, top: y, width: 150, height: 150, borderRadius: 99, border: `8px solid ${K.accentHi}`, background: "rgba(212,168,67,0.08)", boxShadow: `0 0 30px ${K.accentGlow}` }}><div style={{ position: "absolute", right: -40, bottom: -30, width: 70, height: 14, borderRadius: 7, background: K.accentHi, rotate: "45deg" }} /></div> : null;
+            })()}
             <CPill at={v2 - 4} y={920} tone="accent" size={40}>Vị trí 11–20 = trang 2 → cơ hội lên top</CPill>
           </>
         ),
@@ -367,10 +485,10 @@ export const E5: React.FC<SceneProps> = ({ end }) => {
           <>
             <Head at={rd} icon={<IcoTile name="target" size={76} on />}>Kế hoạch ưu tiên</Head>
             {PRI.map(([lv, t, tone], i) => (
-              <div key={t} style={{ position: "absolute", left: 90, top: 300 + i * 150, width: 900, ...enter(f, rd + 2 + i * 3, { x: -50, y: 0 }) }}>
+              <div key={t} style={{ position: "absolute", left: 90, top: 300 + ([2, 0, 3, 1][i] + ([0, 1, 2, 3][i] - [2, 0, 3, 1][i]) * spr(f, ut - 6, 14, 110)) * 150, width: 900, ...enter(f, rd + 2 + i * 2, { x: -50, y: 0 }) }}>
                 <div style={{ ...row, gap: 20, padding: "20px 26px", borderRadius: 24, background: "rgba(255,255,255,0.06)", border: `2px solid ${i === 0 && f >= ut ? K.accent : K.line}` }}>
                   <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 44, color: K.accentHi, width: 40 }}>{i + 1}</div>
-                  <div style={{ flex: 1, fontWeight: 800, fontSize: 36 }}>{t}</div>
+                  <div style={{ flex: 1, fontFamily: FONT, fontWeight: 800, fontSize: 36, color: K.text }}>{t}</div>
                   <Pill tone={tone as "warn" | "accent" | "glass"} size={26}>{lv}</Pill>
                 </div>
               </div>
