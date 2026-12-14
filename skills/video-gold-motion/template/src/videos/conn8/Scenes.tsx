@@ -504,9 +504,9 @@ export const C5: React.FC<SceneProps> = ({ end }) => {
 
 /* ═════════════ 6 · Canva ═════════════ */
 const Slide: React.FC<{ i: number; w: number; brand: number; title: string }> = ({ i, w, brand, title }) => {
-  const bg = brand > 0.5 ? `linear-gradient(160deg, #2A2116, #120E08)` : "linear-gradient(160deg, #EDEDED, #CFCFCF)";
+  // Chuyển màu bằng hai lớp hòa trộn (không đổi nền đột ngột → không chớp sáng).
   return (
-    <div style={{ width: w, height: w * 1.25, borderRadius: 18, background: bg, border: `3px solid ${brand > 0.5 ? K.accent : "#BBB"}`, padding: 18, boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 10, flexShrink: 0, boxShadow: "0 16px 40px rgba(0,0,0,0.45)" }}>
+    <div style={{ position: "relative", width: w, height: w * 1.25, borderRadius: 18, overflow: "hidden", background: `linear-gradient(160deg, rgba(42,33,22,${brand}), rgba(18,14,8,${brand})), linear-gradient(160deg, #8F8A82, #6F6A62)`, border: `3px solid ${brand > 0.5 ? K.accent : "#BBB"}`, padding: 18, boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 10, flexShrink: 0, boxShadow: "0 16px 40px rgba(0,0,0,0.45)" }}>
       <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: w * 0.16, color: brand > 0.5 ? K.accentHi : "#444" }}>{String(i).padStart(2, "0")}</div>
       <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: w * 0.1, color: brand > 0.5 ? "#F5F1EA" : "#222", lineHeight: 1.2 }}>{title}</div>
       <div style={{ marginTop: "auto", height: 8, width: "60%", borderRadius: 4, background: brand > 0.5 ? K.accent : "#999" }} />
