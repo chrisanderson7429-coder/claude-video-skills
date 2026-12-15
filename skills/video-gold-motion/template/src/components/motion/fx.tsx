@@ -132,7 +132,8 @@ export const PunchText: React.FC<{ at: number; y: number; text: string; size?: n
   if (f < at) return null;
   const s = spr(f, at, 10, 200);
   return (
-    <div style={{ position: "absolute", left: 0, top: y - size * 0.3, paddingTop: size * 0.3, paddingBottom: size * 0.12, width: 1080, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 1.2, textTransform: "uppercase", letterSpacing: -size * 0.01, scale: String(3 - 2 * s), opacity: Math.min(1, s * 1.6), filter: `blur(${(1 - Math.min(1, s * 1.3)) * 20}px)`, ...(gold ? { background: "linear-gradient(180deg, #FFF1CC 0%, #E6BE63 40%, #D4A843 65%, #7E5C17 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", textShadow: "none" } : { color, textShadow: `0 10px 40px rgba(0,0,0,0.6)` }) }}>{text}</div>
+    <div style={{ position: "absolute", left: 0, top: y - size * 0.3, paddingTop: size * 0.3, paddingBottom: size * 0.12, width: 1080, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 1.2, textTransform: "uppercase", letterSpacing: -size * 0.01, // Chế độ êm: phóng nhẹ (1.35→1) và không blur — blur trên chữ phóng ×3 gây lỗi khung lặp ô khi render.
+    scale: String(isCalm() ? 1.35 - 0.35 * s : 3 - 2 * s), opacity: Math.min(1, s * 1.6), filter: isCalm() ? undefined : `blur(${(1 - Math.min(1, s * 1.3)) * 20}px)`, ...(gold ? { background: "linear-gradient(180deg, #FFF1CC 0%, #E6BE63 40%, #D4A843 65%, #7E5C17 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", textShadow: "none" } : { color, textShadow: `0 10px 40px rgba(0,0,0,0.6)` }) }}>{text}</div>
   );
 };
 

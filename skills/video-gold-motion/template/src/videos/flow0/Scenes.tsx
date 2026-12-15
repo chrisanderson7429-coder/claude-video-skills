@@ -393,8 +393,8 @@ export const F4: React.FC<SceneProps> = ({ end }) => {
         a: sk, t: "zoom", el: (
           <>
             <StepHead at={sk} n={3} title="Chỉ xuất khi bạn duyệt" />
-            <Glass at={sk + 2} x={190} y={430} w={700} h={360} tone={f >= tv ? "accent" : "glass"} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 22 }}>
-              <div style={{ width: 130, height: 130, borderRadius: 99, background: f >= tv ? "rgba(26,19,6,0.15)" : "rgba(255,77,77,0.14)", border: `4px solid ${f >= tv ? "#1A1306" : K.warn}`, display: "flex", alignItems: "center", justifyContent: "center" }}><Ico name={f >= tv ? "play" : "lock"} size={70} color={f >= tv ? "#1A1306" : "#FFB3B3"} /></div>
+            <Glass at={sk + 2} x={190} y={430} w={700} h={360} on={tv} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 22 }}>
+              <div style={{ width: 130, height: 130, borderRadius: 99, background: f >= tv ? "rgba(212,168,67,0.2)" : "rgba(255,77,77,0.14)", border: `4px solid ${f >= tv ? K.accentHi : K.warn}`, display: "flex", alignItems: "center", justifyContent: "center" }}><Ico name={f >= tv ? "play" : "lock"} size={70} color={f >= tv ? K.accentHi : "#FFB3B3"} /></div>
               <div style={{ fontWeight: 800, fontSize: 40 }}>{f >= tv ? "Đang tạo video…" : "Chưa xuất gì cả"}</div>
             </Glass>
             <Glass at={xr - 4} x={240} y={850} w={600} h={130} tone={f >= tv ? "accent" : "glass"} on={bn} style={{ ...row, justifyContent: "center", gap: 14 }}>
@@ -476,8 +476,8 @@ export const F6: React.FC<SceneProps> = ({ end }) => {
       {
         a: 0, t: "zoom", el: (
           <>
-            {f < tb - 4 ? (
-              <>
+            {f < tb + 8 && (
+              <div style={{ position: "absolute", inset: 0, opacity: 1 - lerp(f, tb - 6, tb + 6, 0, 1) }}>
                 <div style={{ position: "absolute", left: 300, top: 160, ...enter(f, 2, { s: 0.8, y: 40 }) }}>
                   <Phone w={480} glow>
                     <Img src={staticFile(M("raw_vs_edit.jpg"))} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.9)" }} />
@@ -485,9 +485,10 @@ export const F6: React.FC<SceneProps> = ({ end }) => {
                 </div>
                 <Stamp at={ss - 4} x={540} y={1060} text="REEL SẴN SÀNG" size={80} rot={-5} tone="accent" />
                 <Burst at={ss} x={540} y={1060} r={420} n={22} />
-              </>
-            ) : (
-              <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1400, ...enter(f, tb - 4, { s: 0.9, y: 0 }) }}>
+              </div>
+            )}
+            {f >= tb - 6 && (
+              <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1400, opacity: lerp(f, tb - 6, tb + 6, 0, 1) }}>
                 <div style={{ position: "absolute", left: 0, top: 70, width: 1080, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 52, color: K.accentHi }}>Toàn bộ quy trình</div>
                 <div style={{ position: "absolute", left: 0, top: 50, width: 1080, height: 1400, translate: "0px 30px" }}>
                   <BigRoad draw={[0, 1]} nodesAt={[0, 0, 0, 0, 0, 0]} marker={lerp(f, tb - 2, tb + 26, 0, 5)} allDone={tb + 24} />
