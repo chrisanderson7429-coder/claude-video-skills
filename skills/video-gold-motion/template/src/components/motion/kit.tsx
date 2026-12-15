@@ -47,13 +47,13 @@ export const DarkBg: React.FC = () => {
   const parts = useMemo(() => Array.from({ length: 46 }, (_, k) => ({ x: random(`px${k}`) * 1080, y: random(`py${k}`) * 1920, s: 1.5 + random(`ps${k}`) * 3.5, v: 0.4 + random(`pv${k}`) * 1.4, a: 0.15 + random(`pa${k}`) * 0.5 })), []);
   return (
     <AbsoluteFill style={{ backgroundColor: K.bg, overflow: "hidden" }}>
-      <AbsoluteFill style={{ backgroundImage: DECO_TILE, backgroundSize: "140px 140px", backgroundPosition: `${(f * 0.35) % 140}px ${(f * 0.6) % 140}px`, opacity: 0.14, maskImage: "radial-gradient(ellipse 75% 60% at 50% 42%, transparent 25%, black 80%)" }} />
-      <AbsoluteFill style={{ background: `repeating-conic-gradient(from ${f * 0.04}deg at 50% 112%, rgba(212,168,67,0.07) 0deg 1.4deg, transparent 1.4deg 7deg)`, maskImage: "radial-gradient(ellipse 90% 55% at 50% 100%, black 0%, transparent 85%)" }} />
+      <AbsoluteFill style={{ backgroundImage: DECO_TILE, backgroundSize: "140px 140px", backgroundPosition: CALM ? "0px 0px" : `${(f * 0.35) % 140}px ${(f * 0.6) % 140}px`, opacity: CALM ? 0.1 : 0.14, maskImage: "radial-gradient(ellipse 75% 60% at 50% 42%, transparent 25%, black 80%)" }} />
+      <AbsoluteFill style={{ background: `repeating-conic-gradient(from ${CALM ? 0 : f * 0.04}deg at 50% 112%, rgba(212,168,67,0.07) 0deg 1.4deg, transparent 1.4deg 7deg)`, maskImage: "radial-gradient(ellipse 90% 55% at 50% 100%, black 0%, transparent 85%)" }} />
       <AbsoluteFill style={{ background: `radial-gradient(ellipse 85% 38% at ${50 + dx}% 104%, rgba(212,168,67,${0.36 * b}) 0%, rgba(110,82,24,${0.16 * b}) 45%, transparent 75%)` }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 40% at 15% 0%, rgba(245,218,150,0.07) 0%, transparent 70%)" }} />
       {parts.map((p, k) => {
         const y = (((p.y - f * p.v) % 1920) + 1920) % 1920;
-        return <div key={k} style={{ position: "absolute", left: p.x + Math.sin(f / 40 + k) * 12, top: y, width: p.s, height: p.s, borderRadius: 9, background: K.accentHi, opacity: p.a * (0.6 + 0.4 * Math.sin(f / 20 + k)), boxShadow: `0 0 ${p.s * 3}px ${K.accent}` }} />;
+        return <div key={k} style={{ position: "absolute", left: p.x + Math.sin(f / 40 + k) * 12, top: y, width: p.s, height: p.s, borderRadius: 9, background: K.accentHi, opacity: CALM ? p.a * 0.8 : p.a * (0.6 + 0.4 * Math.sin(f / 20 + k)), boxShadow: `0 0 ${p.s * 3}px ${K.accent}` }} />;
       })}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,0.55) 100%)" }} />
     </AbsoluteFill>
@@ -101,11 +101,12 @@ const Beat: React.FC<{ a: number; b: number; tin: Tr; tout: Tr; first: boolean; 
   const tp = (x0: number, x1: number) => interpolate(f, [x0, x1], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   if (!first && f < a + H1) ({ st, bx, by } = trStyle(tin, tp(a - H0, a + H1), true));
   else if (f >= b - H0) ({ st, bx, by } = trStyle(tout, tp(b - H0, b + H1), false));
-  const push = 1 + 0.06 * interpolate(f, [a, b], [0, 1], clamp);
+  // Chế độ êm: không nghiêng/trôi lệch pixel lẻ (làm chữ rung răng cưa), zoom đẩy rất nhẹ.
+  const push = 1 + (CALM ? 0.025 : 0.06) * interpolate(f, [a, b], [0, 1], clamp);
   // Camera trôi nhẹ liên tục để cảnh không đứng yên như slide.
   const t = f - a;
-  const drift = `${(Math.sin(t / 37) * 9).toFixed(2)}px ${(Math.cos(t / 47) * 7).toFixed(2)}px`;
-  const tilt = `${(Math.sin(t / 61) * 0.35).toFixed(3)}deg`;
+  const drift = CALM ? "0px 0px" : `${(Math.sin(t / 37) * 9).toFixed(2)}px ${(Math.cos(t / 47) * 7).toFixed(2)}px`;
+  const tilt = CALM ? "0deg" : `${(Math.sin(t / 61) * 0.35).toFixed(3)}deg`;
   const flash = !CALM && !first && tin === "zoom" ? Math.max(0, 1 - Math.abs(f - a) / 5) * 0.22 : 0;
   // Nhòe chuyển động bằng CSS blur (filter SVG gây vệt ô vuông lặp lại khi render bằng Chrome).
   const bl = Math.max(bx, by) * (CALM ? 0.18 : 0.35);
@@ -183,7 +184,7 @@ export const Glass: React.FC<{
   return (
     <div
       style={{
-        position: "absolute", left: x, top: y + Math.sin(f / 26 + x * 0.011 + y * 0.007) * 3, width: w, height: h, boxSizing: "border-box", padding: pad, borderRadius: r,
+        position: "absolute", left: x, top: y + (CALM ? 0 : Math.sin(f / 26 + x * 0.011 + y * 0.007) * 3), width: w, height: h, boxSizing: "border-box", padding: pad, borderRadius: r,
         background: fill, border: `2px solid ${border}`, lineHeight: 1.3, color: tone === "accent" ? "#1A1306" : K.text, fontFamily: FONT,
         boxShadow: `inset 0 1px 0 rgba(255,255,255,0.10), 0 30px 70px rgba(0,0,0,0.5), 0 0 ${50 * (tone === "glass" ? a : 1)}px rgba(${tone === "warn" ? "255,77,77" : "212,168,67"},${glowA})`,
         ...enter(f, at, { y: dy }), ...style,
@@ -238,7 +239,7 @@ export const Typed: React.FC<{ at: number; text: string; cps?: number; caret?: b
   return (
     <span>
       {text.slice(0, n)}
-      {caret && <span style={{ display: "inline-block", width: 3, height: "1em", marginLeft: 4, background: K.accent, verticalAlign: "-0.12em", opacity: n < text.length || blink ? 1 : 0 }} />}
+      {caret && <span style={{ display: "inline-block", width: 3, height: "1em", marginLeft: 4, background: K.accent, verticalAlign: "-0.12em", opacity: n < text.length || blink || CALM ? 1 : 0 }} />}
     </span>
   );
 };

@@ -10,6 +10,6 @@ const be = process.env.CHROME || undefined;
 const serveUrl = await bundle({ entryPoint: path.join(proj, "src/index.ts") });
 const composition = await selectComposition({ serveUrl, id: comp, browserExecutable: be });
 let last = -1;
-await renderMedia({ serveUrl, composition, codec: "h264", crf: 20, outputLocation: out, browserExecutable: be, concurrency: Number(process.env.CONC || 4), audioBitrate: "192k",
+await renderMedia({ serveUrl, composition, codec: "h264", crf: Number(process.env.CRF || 20), outputLocation: out, browserExecutable: be, concurrency: Number(process.env.CONC || 4), audioBitrate: "192k",
   onProgress: ({ progress }) => { const p = Math.floor(progress * 100); if (p % 5 === 0 && p !== last) { last = p; console.log("progress", p + "%"); } } });
 console.log("DONE", out);

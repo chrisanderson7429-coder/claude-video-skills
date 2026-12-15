@@ -8,7 +8,7 @@ import { Img, staticFile, useCurrentFrame } from "remotion";
 import { cues } from "../../scenes/common";
 import { phraseFrame } from "../../lib";
 import { LOGO_PATHS } from "./logos";
-import { K, FONT, MONO, Beats, Cursor, Glass, Ico, IcoTile, In, Tick, Typed, Wire, XMark, enter, lerp, spr } from "../../components/motion/kit";
+import { K, FONT, MONO, Beats, Cursor, Glass, Ico, IcoTile, In, Tick, Typed, Wire, enter, lerp, spr } from "../../components/motion/kit";
 import { GradNum, Pill, row } from "../../components/motion/blocks";
 import { Burst, PunchText, Stamp } from "../../components/motion/fx";
 
@@ -127,58 +127,98 @@ const BigRoad: React.FC<{ draw: [number, number]; nodesAt: number[]; marker: num
   );
 };
 
-/* ═════════════ 0 · Mở đầu ═════════════ */
+/* ═════════════ 0 · Mở đầu (hook điện ảnh) ═════════════ */
 export const F0: React.FC<SceneProps> = ({ end }) => {
   const q = cues(0);
   const f = useCurrentFrame();
-  const tb = q("từng bước");
-  const bc = q("Bạn có", 0, -3), ft = q("footage"), rm = q("reel mẫu"), gv = q("giống như");
-  const mk = q("mà không", 0, -3), pm = q("phần mềm"), dn = q("đồng nào.");
-  // đường rối (không ai chỉ đường)
-  const tangle = "M120 700 C 300 300, 500 1000, 620 600 S 900 300, 760 820 S 300 980, 420 520 S 820 640, 960 420";
+  const cl = q("Claude,"), nh = q("nhưng"), tb = q("từng bước");
+  const bc = q("Bạn có", 0, -3), ft = q("footage"), rm = q("reel mẫu"), md = q("muốn dựng"), gv = q("giống như");
+  const mk = q("mà không", 0, -3), pm = q("phần mềm"), kt = q("không tốn"), dn = q("đồng nào.");
+  // tường video làm bằng Claude (ảnh showcase thật của repo): kéo lùi chậm, rồi tối & mất màu khi "nhưng…"
+  const wallZ = 1.35 - 0.25 * lerp(f, 0, nh + 10, 0, 1);
+  const dim = lerp(f, nh - 2, nh + 12, 0, 1);
+  const maze = "M80 760 C 260 520, 380 980, 540 700 S 820 420, 900 760 S 560 1020, 420 820 S 220 560, 520 560 S 960 640, 1000 520";
+  const merge = spr(f, gv - 4, 14, 90);
+  const shatter = lerp(f, kt - 12, kt + 4, 0, 1);
+  const flip = lerp(f, kt - 4, kt + 14, 0, 1);
   return (
     <Beats noIntro end={end} list={[
       {
         a: 0, t: "zoom", el: (
           <>
-            <In at={0} x={0} y={150} w={1080} s={0.6}><div style={{ ...row, justifyContent: "center", gap: 18, fontFamily: FONT, fontWeight: 800, fontSize: 54, color: K.text }}><ClaudeTile size={84} />Ai cũng làm video…</div></In>
-            <svg width={1080} height={1200} style={{ position: "absolute", left: 0, top: 0 }}>
-              <path d={tangle} fill="none" stroke={K.accentHi} strokeWidth={10} strokeLinecap="round" pathLength={1} strokeDasharray={`${lerp(f, 4, tb + 4, 0, 1)} 1`} />
+            <div style={{ position: "absolute", left: 540 - 1100, top: 560 - 619, width: 2200, height: 1238, scale: String(wallZ), filter: `grayscale(${dim * 0.85}) brightness(${0.75 - dim * 0.4})` }}>
+              <Img src={staticFile(M("showcase.jpg"))} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            </div>
+            <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 80% 55% at 50% 45%, transparent 30%, rgba(10,8,5,0.85) 100%)" }} />
+            <div style={{ position: "absolute", left: 0, top: 1000, width: 1080, textAlign: "center", opacity: 1 - dim }}>
+              <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 52, color: K.text, textShadow: "0 6px 30px rgba(0,0,0,0.9)" }}>Ai cũng đang làm video</div>
+              <div style={{ ...row, justifyContent: "center", gap: 16, marginTop: 10 }}><ClaudeTile size={76} glow={f >= cl} /><GradNum size={80} style={{ whiteSpace: "nowrap" }}>bằng Claude</GradNum></div>
+            </div>
+            <svg width={1080} height={1300} style={{ position: "absolute", left: 0, top: 0 }}>
+              <path d={maze} fill="none" stroke={K.accentHi} strokeWidth={9} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - lerp(f, nh, tb + 8, 0, 1)} />
             </svg>
-            <div style={{ position: "absolute", left: 80, top: 650, fontSize: 70 }}>📍</div>
-            {f >= tb && ["?", "?", "?"].map((c, i) => <div key={i} style={{ position: "absolute", left: 260 + i * 240, top: 380 + Math.sin((f - tb) / 4 + i * 2) * 30, fontFamily: FONT, fontWeight: 800, fontSize: 120, color: K.accentHi, ...enter(f, tb + i * 2, { s: 0.3, y: 0 }) }}>{c}</div>)}
-            <PunchText at={tb - 2} y={1080} text="Làm từng bước ra sao?" size={76} gold />
+            {f >= nh && <div style={{ position: "absolute", left: 40, top: 690, fontSize: 70, ...enter(f, nh, { s: 0.4, y: 0 }) }}>📍</div>}
+            {f >= tb - 2 && [0, 1, 2].map((i) => <div key={i} style={{ position: "absolute", left: 300 + i * 220, top: 440 + Math.sin((f - tb) / 6 + i * 2) * 18, fontFamily: FONT, fontWeight: 800, fontSize: 110, color: K.accentHi, ...enter(f, tb - 2 + i * 3, { s: 0.4, y: 0 }) }}>?</div>)}
+            <PunchText at={tb - 4} y={1020} text="Làm từng bước ra sao?" size={76} gold />
           </>
         ),
       },
       {
         a: bc, t: "zoom", el: (
           <>
-            <Glass at={ft - 4} x={70} y={260} w={420} h={420} on={ft} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 18 }}>
-              <IcoTile name="rec" size={130} on /><div style={{ fontWeight: 800, fontSize: 38 }}>Footage quay thô</div>
-              <div style={{ fontFamily: MONO, fontSize: 24, color: K.muted }}>take1.mov</div>
-            </Glass>
-            <Glass at={rm - 4} x={590} y={260} w={420} h={420} on={rm} style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 18 }}>
-              <div style={{ width: 130, height: 130, borderRadius: 34, background: "#E1306C", display: "flex", alignItems: "center", justifyContent: "center" }}><Logo n="instagram" size={78} color="#FFF" /></div>
-              <div style={{ fontWeight: 800, fontSize: 38 }}>Reel mẫu ❤️</div>
-              <div style={{ fontFamily: MONO, fontSize: 24, color: K.muted }}>reel bạn rất thích</div>
-            </Glass>
-            <Wire at={gv - 6} d="M280 700 C 280 820, 540 780, 540 860" dur={10} dots={2} />
-            <Wire at={gv - 4} d="M800 700 C 800 820, 540 780, 540 860" dur={10} dots={2} />
-            <In at={gv - 2} x={0} y={870} w={1080} s={0.6}><div style={{ ...row, justifyContent: "center", gap: 16 }}><IcoTile name="star" size={100} on /><GradNum size={76} style={{ whiteSpace: "nowrap" }}>Video giống vậy</GradNum></div></In>
+            {/* footage thô */}
+            <div style={{ position: "absolute", left: 70 + 200 * merge, top: 300, opacity: 1 - merge * 0.9, scale: String(1 - merge * 0.25), ...enter(f, ft - 4, { x: -80, y: 0 }) }}>
+              <Phone w={400}>
+                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, #5A5650, #2A2826)" }} />
+                <div style={{ position: "absolute", left: "50%", top: 170, translate: "-50% 0", width: 150, height: 180, borderRadius: "50% 50% 46% 46%", background: "#8E857A" }} />
+                <div style={{ position: "absolute", left: "50%", top: 330, translate: "-50% 0", width: 280, height: 400, borderRadius: "140px 140px 0 0", background: "#5E5852" }} />
+                <div style={{ position: "absolute", left: 16, top: 16, padding: "6px 12px", borderRadius: 8, background: "rgba(0,0,0,0.6)", fontFamily: MONO, fontWeight: 800, fontSize: 22, color: "#FF6B6B" }}>● RAW</div>
+              </Phone>
+              <div style={{ textAlign: "center", marginTop: 14, fontFamily: FONT, fontWeight: 800, fontSize: 36, color: K.text }}>Footage thô</div>
+            </div>
+            {/* reel mẫu */}
+            {f >= rm - 4 && <div style={{ position: "absolute", left: 610 - 200 * merge, top: 300, opacity: 1 - merge * 0.9, scale: String(1 - merge * 0.25), ...enter(f, rm - 4, { x: 80, y: 0 }) }}>
+              <Phone w={400}>
+                <Img src={staticFile(M("editorial.jpg"))} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <div style={{ position: "absolute", right: 14, top: 14, fontSize: 40 }}>❤️</div>
+              </Phone>
+              <div style={{ textAlign: "center", marginTop: 14, fontFamily: FONT, fontWeight: 800, fontSize: 36, color: K.text }}>Reel mẫu bạn thích</div>
+            </div>}
+            {f >= md - 4 && <div style={{ position: "absolute", left: 0, top: 190, width: 1080, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: 70, color: K.accentHi, opacity: 1 - merge, ...enter(f, md - 4, { s: 0.5, y: 0 }) }}>+</div>}
+            {/* kết quả */}
+            {f >= gv - 4 && <div style={{ position: "absolute", left: 300, top: 260, opacity: Math.min(1, merge * 1.4), scale: String(0.8 + 0.2 * merge) }}>
+              <Phone w={480} glow>
+                <Img src={staticFile(M("editorial.jpg"))} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <div style={{ position: "absolute", left: 20, right: 20, bottom: 60, padding: "10px 0", borderRadius: 10, textAlign: "center", background: K.accent, fontFamily: FONT, fontWeight: 800, fontSize: 34, color: "#1A1306" }}>VIDEO CỦA BẠN</div>
+              </Phone>
+            </div>}
+            <CPill at={gv + 4} y={1150} tone="accent" size={40}>Giống y phong cách reel mẫu</CPill>
           </>
         ),
       },
       {
         a: mk, t: "zoom", el: (
           <>
-            <Glass at={mk + 1} x={90} y={250} w={900} h={340} tone={f >= pm + 6 ? "warn" : "glass"} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-              <div style={{ ...row, gap: 14, fontWeight: 800, fontSize: 34 }}><Ico name="monitor" size={40} color={K.muted} />Phần mềm dựng</div>
-              {[0, 1, 2].map((r) => <div key={r} style={{ ...row, gap: 6 }}>{Array.from({ length: 10 }).map((_, i) => <div key={i} style={{ height: 40, flex: 1 + ((i * 7 + r * 3) % 4), borderRadius: 6, background: ["rgba(77,124,240,0.5)", "rgba(63,178,127,0.5)", "rgba(232,150,58,0.5)"][r] }} />)}</div>)}
-            </Glass>
-            <XMark at={pm + 4} x={380} y={260} size={320} />
-            <In at={dn - 8} x={0} y={680} w={1080} s={0.8} dy={20}><div style={{ textAlign: "center" }}><GradNum size={200} style={{ whiteSpace: "nowrap" }}>0đ</GradNum></div></In>
-            <CPill at={dn - 2} y={960} tone="ok" size={40}>Không học phần mềm · không tốn đồng nào</CPill>
+            {/* phần mềm dựng vỡ ra */}
+            <div style={{ position: "absolute", left: 90, top: 250, width: 900, ...enter(f, mk + 1, { s: 0.9, y: 30 }) }}>
+              <div style={{ ...row, gap: 14, fontFamily: FONT, fontWeight: 800, fontSize: 36, color: K.text, opacity: 1 - shatter, marginBottom: 18 }}><Ico name="monitor" size={44} color={K.muted} />Phần mềm dựng phức tạp</div>
+              {[0, 1, 2, 3].map((r) => (
+                <div key={r} style={{ ...row, gap: 8, marginBottom: 12 }}>
+                  {Array.from({ length: 7 }).map((_, i) => {
+                    const dx = (i - 3) * 60 * shatter + Math.sin(i * 3 + r) * 40 * shatter, dy = (r - 1.5) * 90 * shatter + Math.cos(i + r * 2) * 60 * shatter;
+                    return <div key={i} style={{ height: 100, flex: 1 + ((i * 7 + r * 3) % 4), borderRadius: 10, background: ["rgba(77,124,240,0.55)", "rgba(63,178,127,0.55)", "rgba(232,150,58,0.55)", "rgba(217,87,122,0.55)"][r], translate: `${dx}px ${dy}px`, rotate: `${(i - 3) * 8 * shatter}deg`, opacity: 1 - shatter }} />;
+                  })}
+                </div>
+              ))}
+            </div>
+            {f >= pm - 2 && f < kt + 4 && <div style={{ position: "absolute", left: 0, top: 860, width: 1080, ...row, justifyContent: "center", gap: 18, opacity: Math.min(lerp(f, pm - 2, pm + 6, 0, 1), 1 - shatter) }}>
+              <Pill tone="warn" size={34}>⏳ Học hàng tháng</Pill><Pill tone="warn" size={34}>💸 Phí thuê bao</Pill>
+            </div>}
+            {/* đồng xu 0đ lật */}
+            {f >= kt - 4 && <div style={{ position: "absolute", left: 540 - 170, top: 520, width: 340, height: 340, borderRadius: 999, background: `radial-gradient(circle at 35% 30%, #FFF1CC, ${K.accent} 55%, #7E5C17)`, border: "8px solid #F6E2AA", boxShadow: `0 0 60px ${K.accentGlow}`, display: "flex", alignItems: "center", justifyContent: "center", scale: `${Math.max(0.05, Math.abs(Math.cos(flip * Math.PI * 2)))} 1`, opacity: Math.min(1, flip * 3) }}>
+              <span style={{ fontFamily: FONT, fontWeight: 800, fontSize: 150, color: "#1A1306" }}>0đ</span>
+            </div>}
+            <Stamp at={dn - 4} x={540} y={1000} text="KHÔNG TỐN ĐỒNG NÀO" size={66} rot={-5} tone="accent" />
           </>
         ),
       },
