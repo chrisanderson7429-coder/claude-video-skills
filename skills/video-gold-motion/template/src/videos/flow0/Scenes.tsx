@@ -136,7 +136,7 @@ export const F0: React.FC<SceneProps> = ({ end }) => {
   const mk = q("mà không", 0, -3), pm = q("phần mềm"), kt = q("không tốn"), dn = q("đồng nào.");
   // tường video làm bằng Claude (ảnh showcase thật của repo): kéo lùi chậm, rồi tối & mất màu khi "nhưng…"
   const wallZ = 1.35 - 0.25 * lerp(f, 0, nh + 10, 0, 1);
-  const dim = lerp(f, nh - 2, nh + 12, 0, 1);
+  const dim = Math.min(1, Math.max(0, (f - (nh - 4)) / 24)); // tuyến tính, chậm → độ sáng giảm đều
   const maze = "M80 760 C 260 520, 380 980, 540 700 S 820 420, 900 760 S 560 1020, 420 820 S 220 560, 520 560 S 960 640, 1000 520";
   const merge = spr(f, gv - 4, 14, 90);
   const shatter = lerp(f, kt - 12, kt + 4, 0, 1);
@@ -179,7 +179,7 @@ export const F0: React.FC<SceneProps> = ({ end }) => {
             {/* reel mẫu */}
             {f >= rm - 4 && <div style={{ position: "absolute", left: 610 - 200 * merge, top: 300, opacity: 1 - merge * 0.9, scale: String(1 - merge * 0.25), ...enter(f, rm - 4, { x: 80, y: 0 }) }}>
               <Phone w={400}>
-                <Img src={staticFile(M("editorial.jpg"))} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <Img src={staticFile(M("editorial.jpg"))} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.72) sepia(0.15)" }} />
                 <div style={{ position: "absolute", right: 14, top: 14, fontSize: 40 }}>❤️</div>
               </Phone>
               <div style={{ textAlign: "center", marginTop: 14, fontFamily: FONT, fontWeight: 800, fontSize: 36, color: K.text }}>Reel mẫu bạn thích</div>
@@ -188,7 +188,7 @@ export const F0: React.FC<SceneProps> = ({ end }) => {
             {/* kết quả */}
             {f >= gv - 4 && <div style={{ position: "absolute", left: 300, top: 260, opacity: Math.min(1, merge * 1.4), scale: String(0.8 + 0.2 * merge) }}>
               <Phone w={480} glow>
-                <Img src={staticFile(M("editorial.jpg"))} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <Img src={staticFile(M("editorial.jpg"))} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.72) sepia(0.15)" }} />
                 <div style={{ position: "absolute", left: 20, right: 20, bottom: 60, padding: "10px 0", borderRadius: 10, textAlign: "center", background: K.accent, fontFamily: FONT, fontWeight: 800, fontSize: 34, color: "#1A1306" }}>VIDEO CỦA BẠN</div>
               </Phone>
             </div>}

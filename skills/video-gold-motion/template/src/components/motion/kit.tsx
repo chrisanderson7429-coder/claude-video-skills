@@ -109,7 +109,8 @@ const Beat: React.FC<{ a: number; b: number; tin: Tr; tout: Tr; first: boolean; 
   const tilt = CALM ? "0deg" : `${(Math.sin(t / 61) * 0.35).toFixed(3)}deg`;
   const flash = !CALM && !first && tin === "zoom" ? Math.max(0, 1 - Math.abs(f - a) / 5) * 0.22 : 0;
   // Nhòe chuyển động bằng CSS blur (filter SVG gây vệt ô vuông lặp lại khi render bằng Chrome).
-  const bl = Math.max(bx, by) * (CALM ? 0.18 : 0.35);
+  // Chế độ êm: không blur khi chuyển cảnh — blur + chữ gradient (background-clip:text) gây lỗi khung lặp ô trong Chrome.
+  const bl = CALM ? 0 : Math.max(bx, by) * 0.35;
   return (
     <AbsoluteFill style={{ ...st, filter: bl > 0.3 ? `blur(${bl.toFixed(1)}px)` : undefined }}>
       <AbsoluteFill style={{ scale: String(push), translate: drift, rotate: tilt, transformOrigin: "540px 800px" }}>{children}</AbsoluteFill>
