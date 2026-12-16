@@ -94,7 +94,7 @@ const Beat: React.FC<{ a: number; b: number; tin: Tr; tout: Tr; first: boolean; 
   const f = useCurrentFrame();
   // Cửa sổ chuyển cảnh lệch về sau mốc a (3 frame trước, 9 frame sau): lúc hai cảnh giao nhau, các phần tử của cảnh mới
   // (thường vào tại a) đã kịp hiện, nên không có khoảng tối trống giữa hai cảnh.
-  const H0 = 3, H1 = 9;
+  const H0 = CALM ? 6 : 3, H1 = CALM ? 15 : 9; // chế độ êm: hòa trộn dài hơn → độ sáng đổi từ từ
   if (f < a - H0 || f >= b + H1) return null;
   let st: React.CSSProperties = {}, bx = 0, by = 0;
   // Đường cong vào–ra đều (không dùng EASE kiểu expo-out: nó đẩy chuyển cảnh dồn vào 2–3 frame đầu, gây chớp tối).
