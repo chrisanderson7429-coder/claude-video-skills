@@ -20,6 +20,7 @@ import { MotionReposVideo, MR_DURATION } from "./videos/motion5/Video";
 import { Seo4Video, SE_DURATION } from "./videos/seo4/Video";
 import { Conn8Video, C8_DURATION } from "./videos/conn8/Video";
 import { Flow0Video, F0_DURATION } from "./videos/flow0/Video";
+import { AiVid4Video, AV_DURATION } from "./videos/aivid4/Video";
 
 // Mỗi video mới: chép thư mục src/videos/example thành src/videos/<ten-video>, rồi thêm một <Composition> ở đây.
 export const RemotionRoot: React.FC = () => (
@@ -34,6 +35,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Seo4" component={Seo4Video} durationInFrames={SE_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Conn8" component={Conn8Video} durationInFrames={C8_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Flow0" component={Flow0Video} durationInFrames={F0_DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="AiVid4" component={AiVid4Video} durationInFrames={AV_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="AiAgents" component={AiAgentsVideo} durationInFrames={AA_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="FreeTools" component={FreeToolsVideo} durationInFrames={FT_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="AgentRepos" component={AgentReposVideo} durationInFrames={AR_DURATION} fps={FPS} width={W} height={H} />
