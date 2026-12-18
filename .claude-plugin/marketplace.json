@@ -5,8 +5,8 @@
     {
       "name": "claude-video-skills",
       "source": "./",
-      "description": "Hai skill dựng video dọc 9:16 bằng Remotion: motion graphics vàng gold và video giải thích có nhân vật hoạt hình.",
-      "version": "1.0.0"
+      "description": "Ba skill dựng video dọc 9:16 bằng Remotion: motion graphics vàng gold, video giải thích có nhân vật hoạt hình, và video vật thể 3D đất sét màu san hô.",
+      "version": "1.1.0"
     }
   ]
 }

@@ -1,0 +1,70 @@
+---
+name: video-coral-3d
+description: Dựng video giải thích dọc 9:16 (Reels/TikTok/Shorts) phong cách vật thể 3D đất sét, nền tối và nền kem xen kẽ đổi bằng hiệu ứng vỡ pixel, màu nhấn san hô, phụ đề karaoke chữ rất đậm (từ kế tiếp hiện mờ trước), nhân vật hoạt hình nhỏ ở góc dưới phải, linh vật pixel nhảy giữa các vật, thẻ HUD chương ở trái dưới, bằng Remotion. Dùng khi người dùng muốn video "giới thiệu công cụ / sản phẩm công nghệ" kiểu Reel nước ngoài, "phong cách 3D san hô", hoặc đưa kịch bản + giọng đọc và muốn dựng theo mẫu này.
+---
+
+# Video 3D đất sét màu san hô
+
+Video dọc 1080×1920, 30 fps. Phong cách được bóc từ một Reel giới thiệu công cụ AI (xem **[ANALYSIS.md](ANALYSIS.md)** cho bản phân tích từng khung hình: bố cục, màu, nhịp, công thức kịch bản). Thư mục `template/` là dự án Remotion chạy được ngay, có video ví dụ 8 đoạn (~55 giây) "Chạy AI ngay trên máy tính".
+
+## Phong cách (bắt buộc giữ)
+
+- **Bố cục cố định**: huy hiệu kênh ở trên (y≈140) → phụ đề karaoke (y≈250–520) → sân khấu vật thể (y≈560–1360) → thẻ HUD trái dưới (y≈1390) + nhân vật phải dưới (đầu ở 850,1600, cắt ngang ngực).
+- **Không có khung giới thiệu**: frame 0 đã có vật thể, phụ đề, nhân vật. Câu đầu là móc câu.
+- **Nền đổi theo ý nghĩa**: `THEMES` trong `script.ts`, mỗi đoạn một giá trị. **Tối = bối cảnh / vấn đề, sáng = hé lộ / giải pháp / tin tốt.** Đổi nền tự chạy hiệu ứng vỡ pixel bậc thang. Mỗi phân đoạn cùng nền dài 5–10 giây.
+- **Màu**: nền tối nâu đen ấm, nền sáng kem, màu nhấn san hô `#E07A5F` (đổi bằng prop `mauNhan`). Không thêm màu thứ ba, trừ trắng/kem cho vật liệu.
+- **Vật thể là đất sét 3D**, không phải thẻ chữ phẳng: gradient sáng mép trên, bóng mềm dưới chân, bo góc lớn. Vật chính **ở lại và biến đổi** (sáng lên, đổi nhãn, nứt, vỡ, bay vào nhau), không cắt cứng trong cùng một nền.
+- **Mỗi 0,5–1,5 giây một nhịp hình** khớp đúng một từ: vật mới vào, nhãn đổi, kim quay, số chạy, nút HUD sáng.
+- **Phụ đề karaoke**: chữ Inter Tight 900, cỡ 108px, căn giữa, tối đa 2 dòng. Từ đang nói hiện rõ, **từ kế tiếp hiện trước dạng xám nhoè**. Từ trong `EMPHASIS` tô màu nhấn. Cụm trong `BIG` tách màn riêng, cỡ 190px, tô gradient san hô (dùng cho con số, tên riêng, từ khoá bình luận). `ICONS` chèn icon nhỏ trước danh từ.
+- **Linh vật pixel** nhảy giữa các vật trong mỗi cảnh (đậu lên phím, lên nóc màn hình…). Đặt điểm đáp bằng toạ độ chân chạm đất.
+- **Thẻ HUD** bắt đầu từ đoạn 2: nhãn ngắn + tiêu đề, 2–3 nút sáng lần lượt theo lời đọc (như mục lục của chương).
+
+## Công thức kịch bản 8 nhịp (≈ 45–60 giây)
+
+| # | Nền | Nhịp | Mẫu câu |
+|---|---|---|---|
+| 1 | Tối | Móc câu | "Bạn có thể [lợi ích lớn khó tin], [không tốn X]." |
+| 2 | Sáng | Xoá rào cản / hé lộ tên | "Không A, không B, và C." / "Nó tên là ___. Miễn phí, mã nguồn mở, ___ sao trên GitHub." |
+| 3 | Tối | Vấn đề | "Bình thường cần [thứ khổng lồ]. Máy bạn chỉ có [số nhỏ]." (số nhỏ đưa vào `BIG`) |
+| 4 | Sáng | Mẹo | "Mẹo nằm ở đây. [Hình ảnh hoá cơ chế bằng một ẩn dụ vật lý]." |
+| 5 | Tối | Cơ chế chi tiết | "Vì vậy, [ai] làm [gì] ở [đâu]…" (3 nơi → 3 nút HUD) |
+| 6 | Sáng | Điểm cộng | "[Tính năng phụ] nên [nhanh hơn / rẻ hơn]." |
+| 7 | Tối | Cách dùng 3 bước | "Chỉ cần ba bước: ___, ___, rồi ___." |
+| 8 | Sáng | Kêu gọi | "Bình luận "TỪ-KHOÁ", mình gửi bạn ___." (từ khoá vào `BIG`) |
+
+Câu ngắn, nhịp nhanh (~3,5 âm tiết/giây). Chỉ đưa con số, tên công cụ, tính năng khi người dùng cung cấp hoặc đã kiểm chứng; không tự bịa số liệu.
+
+## Bộ thành phần
+
+| Tệp | Thành phần |
+|---|---|
+| `src/components/Stage.tsx` | `Stage` (nền tối/sáng: chùm đèn, lưới ô, ô pixel nhấp nháy, vignette, cảnh chuyển vỡ pixel), `WipeEdge` (khối pixel quét qua nội dung). Tự chạy theo `THEMES`. |
+| `src/components/Captions.tsx` | Phụ đề karaoke (đọc `EMPHASIS`, `BIG`, `ICONS`). |
+| `src/components/Chrome.tsx` | `Handle` (huy hiệu kênh), `Hud` (thẻ chương), `Mascot` (linh vật nhảy theo `keys`), `Sprite`. |
+| `src/components/clay/Clay.tsx` | `Place` (đặt vật tại tâm x,y; `at` vào, `out` rời, `move` di chuyển theo frame), vật thể: `Tower` (case máy tính, quạt quay, RAM/GPU/CPU sáng), `Monitor` (terminal gõ chữ), `Keycap`, `PriceTag` (cắt dây rơi), `Brick` (khối mô hình: nứt, vỡ tung, sáng từng ô), `Swarm` (bầy hạt hàng nghìn ô), `Gauge`, `Gpu`, `Server`, `Phone` (bình luận nổi lên), `Box`, `Plane`, `Bubble`, `Token`, `Pill`, `Counter`, `Meter`, `CheckBadge`, `FloorShadow`; hiệu ứng: `Ring` (sóng xung kích), `Stars` (sao bung), `Flash`, `Slash`, `FlyCubes`. Chất liệu: `clay()`, `metal()`, `cream()`. |
+| `src/components/clay/Icon.tsx` | Icon nét đậm (`code`, `cube`, `lock`, `chip`, `spark`, `terminal`, `gift`, `star`, `check`, `download`, `plug`, `chat`, `bolt`, `ram`, `cpu`, `gpu`, `search`, `cloud`, `shield`, `infinity`). |
+| `src/components/Character.tsx` | Nhân vật đổi pose, mấp máy môi (dùng chung bộ pose với `video-character-explainer`, xem [POSES.md](POSES.md)). |
+| `src/lib.ts` | `q`/`phraseFrame`, `between`, `track` (nội suy nhiều mốc), `enter`, `popIn`, `rnd`. |
+
+Chủ đề khác máy tính thì vẽ thêm vật thể mới trong `clay/` theo cùng chất liệu (`clay()` cho khối màu nhấn, `metal()` cho khối tối, `cream()` cho khối sáng), kích thước cố định, đặt bằng `Place`.
+
+## Quy trình
+
+1. **Kịch bản** (`src/data/script.ts`): `PARAGRAPHS` (mỗi phần tử một đoạn, viết đúng nguyên văn lời đọc), `THEMES` (nền từng đoạn), `EMPHASIS`, `BIG`, `ICONS`. Mỗi cụm phải khớp từng chữ, kể cả dấu câu dính liền.
+2. **Chưa có giọng**: `node scripts/fake-timeline.mjs src/data/script.ts src/data/words.json src/data/loudness.json` tạo mốc ước lượng để dựng trước.
+3. **Dựng cảnh** (`src/scenes/ScenesA.tsx`, `ScenesB.tsx`): mỗi đoạn một component. `const q = cues(p)` rồi `q("cụm từ", lầnXuấtHiện, lệchFrame)` cho frame (tương đối trong cảnh) khi giọng nói cụm đó. Đặt vật bằng `<Place x y at={q("…")} out={…} move={(t) => ({ x: track(t, [[a, x0], [b, x1]]) })}>`. Thêm `<Mascot keys=[…]>` cho mỗi cảnh. Số cảnh khác 8 thì sửa mảng `SCENES` trong `src/Video.tsx`.
+4. **Nhân vật, HUD, âm thanh** trong `src/Video.tsx`: `buildPoses()` (pose theo câu), `buildHud()` (một thẻ mỗi đoạn, nút sáng theo cụm từ), `buildSfx()`.
+5. **Nạp giọng**: `.\nap-giong.ps1 -Giong <file> [-TocDo 0.9]`. Script nhận dạng bằng Whisper, căn chữ, đo âm lượng cho khẩu hình và bật `HAS_VOICE`. Cần `ffmpeg` trong PATH, hoặc truyền `-Ffmpeg`.
+6. **Tự soát**: render nhẹ `npx remotion render Coral3DExample out/low.mp4 --scale=0.4 --muted`, rồi `node scripts/contact-sheet.mjs out/low.mp4 <mốc giây>`. Kiểm từng khung: vật đè phụ đề hoặc HUD, vật bị nhân vật che, chữ phụ đề quá 2 dòng, linh vật lơ lửng không đứng trên vật, cảnh trống quá 1,5 giây không có nhịp hình mới, nền không đổi đúng ý nghĩa. Sửa đến khi mọi cảnh đạt ≥ 8/10; kiểm lại khung đã sửa bằng `npx remotion still Coral3DExample out/x.png --frame=<n>`.
+7. **Xuất**: `.\xuat-video.ps1 -Composition Coral3DExample` → `out/Coral3DExample.mp4`. Đổi tên kênh (`tenKenh`) và màu nhấn (`mauNhan`) trong Remotion Studio hoặc `src/Root.tsx`.
+
+## Lưu ý kỹ thuật
+
+- Mọi chuyển động dựa trên `useCurrentFrame()`. Không dùng CSS `transition`/`animation`.
+- Toạ độ tuyệt đối theo khung 1080×1920. Vật thể giữ trong y≈560–1360, x≈60–1020.
+- Dòng phụ đề tiếng Việt cần `lineHeight ≥ 1.2` để dấu không chạm dòng trên (đã đặt 1.22).
+- Bộ lọc `blur` nặng khi render: mỗi khung tối đa vài vật đang nhoè. Máy ít nhân thì render lâu, đừng ép `--concurrency` cao hơn số nhân CPU.
+- Không dùng emoji trong vật thể (máy render có thể thiếu font emoji).
+- Âm hiệu ứng lấy từ `remotion.media` (cần mạng khi render), có thể thay bằng tệp trong `public/`.
+- Trên Windows, whisper.cpp không chạy trong đường dẫn có dấu tiếng Việt. Script đã tự dùng `%LOCALAPPDATA%\remotion-whisper`.
+- Không sao chép nhân vật, tên kênh hay linh vật của video gốc. Nhân vật dùng bộ pose của bạn (`public/poses/`), tên kênh là prop.

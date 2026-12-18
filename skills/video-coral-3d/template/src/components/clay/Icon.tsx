@@ -1,0 +1,35 @@
+import React from "react";
+
+/** Icon nét đậm, vẽ trong khung 24×24. Dùng trong phụ đề (chèn giữa câu), HUD và vật thể. */
+export type IconName =
+  | "code" | "cube" | "lock" | "chip" | "spark" | "terminal" | "gift" | "star" | "check" | "download"
+  | "plug" | "chat" | "bolt" | "ram" | "cpu" | "gpu" | "search" | "cloud" | "shield" | "infinity";
+
+const P: Record<IconName, React.ReactNode> = {
+  code: <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
+  cube: <><path d="M12 2l9 5v10l-9 5-9-5V7z" /><path d="M3 7l9 5 9-5M12 12v10" /></>,
+  lock: <><rect x="4" y="10" width="16" height="11" rx="3" /><path d="M8 10V7a4 4 0 018 0v3" /></>,
+  chip: <><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" /></>,
+  spark: <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" />,
+  terminal: <><rect x="2" y="4" width="20" height="16" rx="3" /><path d="M6 9l3 3-3 3M12 15h6" /></>,
+  gift: <><rect x="3" y="9" width="18" height="12" rx="2" /><path d="M2 9h20M12 9v12M12 9c-2-5-7-5-6-1M12 9c2-5 7-5 6-1" /></>,
+  star: <path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7L12 17.8 5.8 21.2l1.4-7L2 9.4l7-.9z" />,
+  check: <path d="M4 12.5l5 5L20 6.5" />,
+  download: <path d="M12 3v12M7 10l5 5 5-5M4 20h16" />,
+  plug: <path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 01-12 0zM12 18v4" />,
+  chat: <path d="M4 5h16v11H9l-5 4z" />,
+  bolt: <path d="M13 2L4 14h7l-1 8 9-12h-7z" />,
+  ram: <><rect x="2" y="7" width="20" height="10" rx="2" /><path d="M6 17v3M10 17v3M14 17v3M18 17v3M6 10v4M10 10v4M14 10v4M18 10v4" /></>,
+  cpu: <><rect x="5" y="5" width="14" height="14" rx="2" /><rect x="9" y="9" width="6" height="6" /><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" /></>,
+  gpu: <><rect x="2" y="6" width="20" height="12" rx="2" /><circle cx="8" cy="12" r="3" /><circle cx="16" cy="12" r="3" /></>,
+  search: <><circle cx="10" cy="10" r="6" /><path d="M15 15l6 6" /></>,
+  cloud: <path d="M7 18h10a4 4 0 000-8 6 6 0 00-11.5 1.5A3.3 3.3 0 007 18z" />,
+  shield: <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" />,
+  infinity: <path d="M7 8c-5 0-5 8 0 8s7-8 10-8 5 8 0 8-5-8-10-8z" />,
+};
+
+export const Icon: React.FC<{ name: IconName; size?: number; color?: string; stroke?: number; fill?: string }> = ({ name, size = 40, color = "currentColor", stroke = 2.4, fill = "none" }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill={fill} stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {P[name]}
+  </svg>
+);
