@@ -3,7 +3,8 @@ import React from "react";
 /** Icon nét đậm, vẽ trong khung 24×24. Dùng trong phụ đề (chèn giữa câu), HUD và vật thể. */
 export type IconName =
   | "code" | "cube" | "lock" | "chip" | "spark" | "terminal" | "gift" | "star" | "check" | "download"
-  | "plug" | "chat" | "bolt" | "ram" | "cpu" | "gpu" | "search" | "cloud" | "shield" | "infinity";
+  | "plug" | "chat" | "bolt" | "ram" | "cpu" | "gpu" | "search" | "cloud" | "shield" | "infinity"
+  | "laptop" | "warn" | "share" | "user" | "layers";
 
 const P: Record<IconName, React.ReactNode> = {
   code: <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
@@ -26,6 +27,11 @@ const P: Record<IconName, React.ReactNode> = {
   cloud: <path d="M7 18h10a4 4 0 000-8 6 6 0 00-11.5 1.5A3.3 3.3 0 007 18z" />,
   shield: <path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" />,
   infinity: <path d="M7 8c-5 0-5 8 0 8s7-8 10-8 5 8 0 8-5-8-10-8z" />,
+  laptop: <><rect x="4" y="5" width="16" height="11" rx="2" /><path d="M2 19h20" /></>,
+  warn: <><path d="M12 3l10 18H2z" /><path d="M12 10v5M12 18v.5" /></>,
+  share: <><circle cx="6" cy="12" r="3" /><circle cx="18" cy="6" r="3" /><circle cx="18" cy="18" r="3" /><path d="M8.7 10.6l6.6-3.2M8.7 13.4l6.6 3.2" /></>,
+  user: <><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6" /></>,
+  layers: <><path d="M12 3l9 5-9 5-9-5z" /><path d="M3 13l9 5 9-5" /></>,
 };
 
 export const Icon: React.FC<{ name: IconName; size?: number; color?: string; stroke?: number; fill?: string }> = ({ name, size = 40, color = "currentColor", stroke = 2.4, fill = "none" }) => (

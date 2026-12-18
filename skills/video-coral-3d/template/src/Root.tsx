@@ -1,25 +1,20 @@
 import React from "react";
 import { Composition } from "remotion";
-import { Video, TAIL, themeSchema, OY_WORDS } from "./Video";
+import { Video, DEF as EXAMPLE } from "./Video";
+import { Video as StrataVideo, DEF as STRATA } from "./videos/strata/Video";
+import { themeSchema, VideoDef } from "./components/VideoShell";
 import { msToF } from "./lib";
 import { FPS, W, H } from "./theme";
 import { MouthCalib, calibSchema, calibDefaults } from "./MouthCalib";
 import { IMG_W, IMG_H } from "./data/poses";
 
-const DURATION = msToF(OY_WORDS[OY_WORDS.length - 1].e) + TAIL;
+const lengthOf = (d: VideoDef) => msToF(d.words[d.words.length - 1].e) + d.tail;
+const PROPS = { mauNhan: "#E07A5F", tenKenh: "kenhcuaban" };
 
 export const RemotionRoot: React.FC = () => (
   <>
-    <Composition
-      id="Coral3DExample"
-      component={Video}
-      durationInFrames={DURATION}
-      fps={FPS}
-      width={W}
-      height={H}
-      schema={themeSchema}
-      defaultProps={{ mauNhan: "#E07A5F", tenKenh: "kenhcuaban" }}
-    />
+    <Composition id="Coral3DExample" component={Video} durationInFrames={lengthOf(EXAMPLE)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
+    <Composition id="Strata" component={StrataVideo} durationInFrames={lengthOf(STRATA)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     {/* Công cụ canh miệng/mắt cho ảnh pose mới (xem POSES.md) */}
     <Composition id="CanhMieng" component={MouthCalib} durationInFrames={30} fps={FPS} width={IMG_W} height={IMG_H} schema={calibSchema} defaultProps={calibDefaults} />
   </>

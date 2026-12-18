@@ -480,3 +480,80 @@ export const FlyCubes: React.FC<{ at: number; x0: number; y0: number; x1: number
     </>
   );
 };
+
+// ───────────── thẻ tên sản phẩm, repo, huy hiệu ─────────────
+/** Thẻ tên sản phẩm tối, có biểu tượng lớp xếp chồng và tên in hoa giãn chữ. Kích thước 420×250. */
+export const NameCard: React.FC<{ name: string; sub?: string }> = ({ name, sub }) => (
+  <div style={{ width: 420, height: 250, ...metal(34), border: `3px solid ${shade(C.accent, -0.2)}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 18 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 10, alignItems: "center" }}>
+      {[0.6, 1, 0.75].map((w, k) => <div key={k} style={{ width: 180 * w, height: 22, borderRadius: 11, ...(k === 1 ? clay(C.accent, 11) : cream(11)), boxShadow: "none" }} />)}
+    </div>
+    <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 52, color: "#fff", letterSpacing: "0.28em", marginRight: "-0.28em" }}>{name}</div>
+    {sub && <div style={{ ...mono(16, C.accentSoft, 500) }}>{sub}</div>}
+  </div>
+);
+
+/** Thẻ repo kiểu GitHub: tên, mô tả ngắn, nút sao với số chạy, nhãn giấy phép. Rộng 640. */
+export const RepoCard: React.FC<{ name: string; desc: string; stars: number; starsAt: number; license?: string }> = ({ name, desc, stars, starsAt, license = "MIT" }) => (
+  <div style={{ width: 640, ...metal(30), padding: 30, border: "2px solid rgba(255,255,255,0.08)" }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+      <Icon name="layers" size={40} color={C.accentSoft} />
+      <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 40, color: "#fff" }}>{name}</div>
+      <div style={{ marginLeft: "auto", ...mono(18, "#C9BCB3", 500), border: "2px solid #5A4C44", borderRadius: 999, padding: "4px 14px" }}>Public</div>
+    </div>
+    <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 26, color: "#C9BCB3", margin: "16px 0 24px" }}>{desc}</div>
+    <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
+      <div style={{ ...clay(C.accent, 18), display: "flex", alignItems: "center", gap: 12, padding: "14px 22px" }}>
+        <Icon name="star" size={34} color="#fff" fill="#fff" stroke={1} />
+        <Counter to={stars} at={starsAt} dur={26} size={46} color="#fff" />
+      </div>
+      <div style={{ ...cream(16), padding: "16px 20px", ...mono(26, "#2A211D") }}>{license}</div>
+    </div>
+  </div>
+);
+
+/** Đồng xu / huy hiệu tròn có chữ (vd "MIT", "0đ"). */
+export const Coin: React.FC<{ text: string; sub?: string; d?: number }> = ({ text, sub, d = 220 }) => (
+  <div style={{ width: d, height: d, borderRadius: "50%", ...clay(C.accent, d / 2), display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", border: `6px solid ${shade(C.accent, 0.35)}` }}>
+    <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: d * 0.3, color: "#fff", letterSpacing: "-0.03em" }}>{text}</div>
+    {sub && <div style={{ ...mono(d * 0.08, "#FFE9E1") }}>{sub}</div>}
+  </div>
+);
+
+/** Thẻ nền tảng phần cứng: icon + tên + dấu tick khi `ok` (frame). Kích thước 360×150. */
+export const Platform: React.FC<{ name: string; icon: IconName; ok: number }> = ({ name, icon, ok }) => {
+  const f = useCurrentFrame();
+  const t = popIn(f, ok, 10);
+  return (
+    <div style={{ position: "relative", width: 360, height: 150, ...cream(30), display: "flex", alignItems: "center", gap: 20, padding: "0 28px" }}>
+      <div style={{ width: 86, height: 86, borderRadius: 22, ...metal(22), display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name={icon} size={52} color={C.accent} /></div>
+      <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 46, color: "#1A1614", letterSpacing: "-0.03em" }}>{name}</div>
+      <div style={{ position: "absolute", right: -18, top: -18, width: 60, height: 60, borderRadius: 30, ...clay(C.accent, 30), display: "flex", alignItems: "center", justifyContent: "center", scale: String(t), opacity: Math.min(1, t) }}>
+        <Icon name="check" size={36} color="#fff" stroke={3.4} />
+      </div>
+    </div>
+  );
+};
+
+/** Biển cảnh báo tam giác màu nhấn. */
+export const WarnSign: React.FC<{ size?: number }> = ({ size = 220 }) => (
+  <svg width={size} height={size * 0.9} viewBox="0 0 100 90" style={{ filter: `drop-shadow(0 16px 30px ${C.accentGlow})` }}>
+    <defs><linearGradient id="warnG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={shade(C.accent, 0.3)} /><stop offset="1" stopColor={C.accentDeep} /></linearGradient></defs>
+    <path d="M50 4 L96 84 Q98 88 94 88 L6 88 Q2 88 4 84 Z" fill="url(#warnG)" stroke="#fff" strokeOpacity={0.4} strokeWidth={2} strokeLinejoin="round" />
+    <rect x="45" y="30" width="10" height="32" rx="5" fill="#fff" />
+    <circle cx="50" cy="74" r="6" fill="#fff" />
+  </svg>
+);
+
+/** Thanh RAM dựng đứng, nhãn dung lượng. Kích thước 110×420. `glow` 0..1. */
+export const RamStick: React.FC<{ label?: string; glow?: number }> = ({ label = "16 GB", glow = 0 }) => (
+  <div style={{ position: "relative", width: 110, height: 420 }}>
+    <div style={{ ...abs(0, 0, 110, 390), ...clay(C.accent, 14), boxShadow: `0 20px 40px rgba(0,0,0,0.3), 0 0 ${glow * 40}px ${C.accentGlow}`, display: "flex", flexDirection: "column", alignItems: "center", gap: 12, paddingTop: 24 }}>
+      {Array.from({ length: 6 }, (_, k) => <div key={k} style={{ width: 70, height: 38, borderRadius: 6, background: "#1E1714", boxShadow: glow > 0.3 ? `inset 0 0 10px ${C.accentGlow}` : undefined }} />)}
+    </div>
+    <div style={{ ...abs(10, 388, 90, 30), background: `repeating-linear-gradient(90deg, #E9C9A0 0 6px, transparent 6px 10px)` }} />
+    <div style={{ ...abs(-30, 150, 170, 50), display: "flex", justifyContent: "center" }}>
+      <div style={{ ...cream(12), padding: "6px 12px", ...mono(24, "#2A211D"), whiteSpace: "nowrap" }}>{label}</div>
+    </div>
+  </div>
+);

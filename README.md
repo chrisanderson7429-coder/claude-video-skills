@@ -42,4 +42,4 @@ Video ví dụ chưa kèm giọng đọc (`HAS_VOICE = false`). Nạp giọng c�
 
 ## Giấy phép
 
-MIT. Âm thanh hiệu ứng tải từ `remotion.media` khi render. Font lấy từ Google Fonts qua `@remotion/google-fonts`. Remotion có [giấy phép riêng](https://www.remotion.dev/docs/license): miễn phí cho cá nhân và công ty nhỏ.
+MIT. Âm thanh hiệu ứng của `video-gold-motion` và `video-character-explainer` tải từ `remotion.media` khi render (`video-coral-3d` dùng tệp có sẵn trong `public/sfx/`). Font lấy từ Google Fonts qua `@remotion/google-fonts`. Remotion có [giấy phép riêng](https://www.remotion.dev/docs/license): miễn phí cho cá nhân và công ty nhỏ.

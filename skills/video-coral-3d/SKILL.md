@@ -5,7 +5,7 @@ description: Dựng video giải thích dọc 9:16 (Reels/TikTok/Shorts) phong c
 
 # Video 3D đất sét màu san hô
 
-Video dọc 1080×1920, 30 fps. Phong cách được bóc từ một Reel giới thiệu công cụ AI (xem **[ANALYSIS.md](ANALYSIS.md)** cho bản phân tích từng khung hình: bố cục, màu, nhịp, công thức kịch bản). Thư mục `template/` là dự án Remotion chạy được ngay, có video ví dụ 8 đoạn (~55 giây) "Chạy AI ngay trên máy tính".
+Video dọc 1080×1920, 30 fps. Phong cách được bóc từ một Reel giới thiệu công cụ AI (xem **[ANALYSIS.md](ANALYSIS.md)** cho bản phân tích từng khung hình: bố cục, màu, nhịp, công thức kịch bản). Thư mục `template/` là dự án Remotion chạy được ngay, có hai video: ví dụ 8 đoạn "Chạy AI ngay trên máy tính" (`src/Video.tsx`, composition `Coral3DExample`) và video thật 11 đoạn "Strata" (`src/videos/strata/`, composition `Strata`) làm mẫu cho video có giọng đọc.
 
 ## Phong cách (bắt buộc giữ)
 
@@ -38,10 +38,11 @@ Câu ngắn, nhịp nhanh (~3,5 âm tiết/giây). Chỉ đưa con số, tên c�
 
 | Tệp | Thành phần |
 |---|---|
+| `src/components/VideoShell.tsx` | Khung chung của mọi video: nền, cảnh, HUD, nhân vật, phụ đề, huy hiệu, giọng, âm hiệu ứng. Mỗi video chỉ khai báo một `VideoDef`. |
 | `src/components/Stage.tsx` | `Stage` (nền tối/sáng: chùm đèn, lưới ô, ô pixel nhấp nháy, vignette, cảnh chuyển vỡ pixel), `WipeEdge` (khối pixel quét qua nội dung). Tự chạy theo `THEMES`. |
 | `src/components/Captions.tsx` | Phụ đề karaoke (đọc `EMPHASIS`, `BIG`, `ICONS`). |
 | `src/components/Chrome.tsx` | `Handle` (huy hiệu kênh), `Hud` (thẻ chương), `Mascot` (linh vật nhảy theo `keys`), `Sprite`. |
-| `src/components/clay/Clay.tsx` | `Place` (đặt vật tại tâm x,y; `at` vào, `out` rời, `move` di chuyển theo frame), vật thể: `Tower` (case máy tính, quạt quay, RAM/GPU/CPU sáng), `Monitor` (terminal gõ chữ), `Keycap`, `PriceTag` (cắt dây rơi), `Brick` (khối mô hình: nứt, vỡ tung, sáng từng ô), `Swarm` (bầy hạt hàng nghìn ô), `Gauge`, `Gpu`, `Server`, `Phone` (bình luận nổi lên), `Box`, `Plane`, `Bubble`, `Token`, `Pill`, `Counter`, `Meter`, `CheckBadge`, `FloorShadow`; hiệu ứng: `Ring` (sóng xung kích), `Stars` (sao bung), `Flash`, `Slash`, `FlyCubes`. Chất liệu: `clay()`, `metal()`, `cream()`. |
+| `src/components/clay/Clay.tsx` | `Place` (đặt vật tại tâm x,y; `at` vào, `out` rời, `move` di chuyển theo frame), vật thể: `Tower` (case máy tính, quạt quay, RAM/GPU/CPU sáng), `Monitor` (terminal gõ chữ), `Keycap`, `PriceTag` (cắt dây rơi), `Brick` (khối mô hình: nứt, vỡ tung, sáng từng ô), `Swarm` (bầy hạt hàng nghìn ô), `Gauge`, `Gpu`, `Server`, `Phone` (bình luận nổi lên), `Box`, `Plane`, `NameCard` (thẻ tên sản phẩm), `RepoCard` (repo kiểu GitHub, sao chạy số), `Coin`, `Platform` (thẻ nền tảng có tick), `WarnSign`, `RamStick`, `Bubble`, `Token`, `Pill`, `Counter`, `Meter`, `CheckBadge`, `FloorShadow`; hiệu ứng: `Ring` (sóng xung kích), `Stars` (sao bung), `Flash`, `Slash`, `FlyCubes`. Chất liệu: `clay()`, `metal()`, `cream()`. |
 | `src/components/clay/Icon.tsx` | Icon nét đậm (`code`, `cube`, `lock`, `chip`, `spark`, `terminal`, `gift`, `star`, `check`, `download`, `plug`, `chat`, `bolt`, `ram`, `cpu`, `gpu`, `search`, `cloud`, `shield`, `infinity`). |
 | `src/components/Character.tsx` | Nhân vật đổi pose, mấp máy môi (dùng chung bộ pose với `video-character-explainer`, xem [POSES.md](POSES.md)). |
 | `src/lib.ts` | `q`/`phraseFrame`, `between`, `track` (nội suy nhiều mốc), `enter`, `popIn`, `rnd`. |
@@ -50,13 +51,14 @@ Chủ đề khác máy tính thì vẽ thêm vật thể mới trong `clay/` the
 
 ## Quy trình
 
-1. **Kịch bản** (`src/data/script.ts`): `PARAGRAPHS` (mỗi phần tử một đoạn, viết đúng nguyên văn lời đọc), `THEMES` (nền từng đoạn), `EMPHASIS`, `BIG`, `ICONS`. Mỗi cụm phải khớp từng chữ, kể cả dấu câu dính liền.
-2. **Chưa có giọng**: `node scripts/fake-timeline.mjs src/data/script.ts src/data/words.json src/data/loudness.json` tạo mốc ước lượng để dựng trước.
-3. **Dựng cảnh** (`src/scenes/ScenesA.tsx`, `ScenesB.tsx`): mỗi đoạn một component. `const q = cues(p)` rồi `q("cụm từ", lầnXuấtHiện, lệchFrame)` cho frame (tương đối trong cảnh) khi giọng nói cụm đó. Đặt vật bằng `<Place x y at={q("…")} out={…} move={(t) => ({ x: track(t, [[a, x0], [b, x1]]) })}>`. Thêm `<Mascot keys=[…]>` cho mỗi cảnh. Số cảnh khác 8 thì sửa mảng `SCENES` trong `src/Video.tsx`.
-4. **Nhân vật, HUD, âm thanh** trong `src/Video.tsx`: `buildPoses()` (pose theo câu), `buildHud()` (một thẻ mỗi đoạn, nút sáng theo cụm từ), `buildSfx()`.
-5. **Nạp giọng**: `.\nap-giong.ps1 -Giong <file> [-TocDo 0.9]`. Script nhận dạng bằng Whisper, căn chữ, đo âm lượng cho khẩu hình và bật `HAS_VOICE`. Cần `ffmpeg` trong PATH, hoặc truyền `-Ffmpeg`.
-6. **Tự soát**: render nhẹ `npx remotion render Coral3DExample out/low.mp4 --scale=0.4 --muted`, rồi `node scripts/contact-sheet.mjs out/low.mp4 <mốc giây>`. Kiểm từng khung: vật đè phụ đề hoặc HUD, vật bị nhân vật che, chữ phụ đề quá 2 dòng, linh vật lơ lửng không đứng trên vật, cảnh trống quá 1,5 giây không có nhịp hình mới, nền không đổi đúng ý nghĩa. Sửa đến khi mọi cảnh đạt ≥ 8/10; kiểm lại khung đã sửa bằng `npx remotion still Coral3DExample out/x.png --frame=<n>`.
-7. **Xuất**: `.\xuat-video.ps1 -Composition Coral3DExample` → `out/Coral3DExample.mp4`. Đổi tên kênh (`tenKenh`) và màu nhấn (`mauNhan`) trong Remotion Studio hoặc `src/Root.tsx`.
+1. **Tạo video mới**: chép `src/videos/strata` thành `src/videos/<ten>` (gồm `script.ts`, `Scenes.tsx`, `Video.tsx`, `words.json`, `loudness.json`), đặt `HAS_VOICE = false`, thêm một `<Composition>` trong `src/Root.tsx`.
+2. **Kịch bản** (`script.ts`): `PARAGRAPHS` (mỗi phần tử một cảnh, viết đúng nguyên văn lời đọc; đoạn của người dùng dài quá 8 giây hoặc lẫn hai ý tối/sáng thì tách thành hai cảnh ở dấu chấm), `THEMES` (nền từng cảnh), `EMPHASIS`, `BIG`, `ICONS`. Mỗi cụm phải khớp từng chữ (so khớp bỏ dấu câu, không phân biệt hoa thường). Con số viết bằng chữ số như lời đọc (`65.000`, `12 GB`).
+3. **Chưa có giọng**: `node scripts/fake-timeline.mjs src/videos/<ten>/script.ts src/videos/<ten>/words.json src/videos/<ten>/loudness.json` tạo mốc ước lượng để dựng trước.
+4. **Dựng cảnh** (`Scenes.tsx`): mỗi cảnh một component, xuất mảng `SCENES`. `const q = cues(p)` rồi `q("cụm từ", lầnXuấtHiện, lệchFrame)` cho frame (tương đối trong cảnh) khi giọng nói cụm đó. Đặt vật bằng `<Place x y at={q("…")} out={…} move={(t) => ({ x: track(t, [[a, x0], [b, x1]]) })}>`. Mỗi cảnh có `<Mascot keys=[…]>` với điểm đáp là đỉnh một vật. **Khung đầu mỗi cảnh không được trống**: vật chính vào ở frame 2–6, không chờ tới từ khoá.
+5. **Nhân vật, HUD, âm thanh** trong `Video.tsx`: `buildPoses()` (pose theo câu), `buildHud()` (một thẻ mỗi cảnh, 2–4 nút sáng theo cụm từ), `buildSfx()`.
+6. **Nạp giọng**: `.\nap-giong.ps1 -Video <ten> -Giong <file> [-TocDo 1.1] [-KhoangLang]`. Mặc định nhận dạng bằng Whisper (cần mạng lần đầu để tải model). `-KhoangLang` căn chữ theo khoảng lặng + số âm tiết (`scripts/align-pauses.mjs`), không cần Whisper, rất khớp với giọng TTS nghỉ đều ở dấu câu. Chạy tay trên macOS/Linux: `ffmpeg -i <file> -filter:a atempo=1.1 public/<ten>/voice.mp3`, `node scripts/align-pauses.mjs public/<ten>/voice.mp3 src/videos/<ten>/script.ts src/videos/<ten>/words.json`, `node scripts/loudness.mjs ffmpeg public/<ten>/voice.mp3 src/videos/<ten>/loudness.json`, rồi đặt `HAS_VOICE = true`. Từ Latin/viết tắt đọc nhiều âm tiết (vd `CPU`) thêm vào bảng `SYL` trong `align-pauses.mjs`.
+7. **Tự soát**: render nhẹ `npx remotion render <Id> out/low.mp4 --scale=0.4 --muted`, tách 2 khung/giây và ghép lưới (`node scripts/contact-sheet.mjs out/low.mp4 <mốc giây>` hoặc ffmpeg `fps=2,tile=10x2`). Kiểm từng khung: cảnh trống (nhất là đầu cảnh), vật đè phụ đề hoặc HUD, vật bị nhân vật che, phụ đề quá 2 dòng, linh vật lơ lửng, nền không đổi đúng ý nghĩa. Sửa đến khi mọi cảnh đạt ≥ 8/10; kiểm lại khung đã sửa bằng `npx remotion still <Id> out/x.png --frame=<n>`.
+8. **Xuất**: `.\xuat-video.ps1 -Composition <Id>` → `out/<Id>.mp4`. Đổi tên kênh (`tenKenh`) và màu nhấn (`mauNhan`) trong Remotion Studio hoặc `src/Root.tsx`.
 
 ## Lưu ý kỹ thuật
 
@@ -65,6 +67,7 @@ Chủ đề khác máy tính thì vẽ thêm vật thể mới trong `clay/` the
 - Dòng phụ đề tiếng Việt cần `lineHeight ≥ 1.2` để dấu không chạm dòng trên (đã đặt 1.22).
 - Bộ lọc `blur` nặng khi render: mỗi khung tối đa vài vật đang nhoè. Máy ít nhân thì render lâu, đừng ép `--concurrency` cao hơn số nhân CPU.
 - Không dùng emoji trong vật thể (máy render có thể thiếu font emoji).
-- Âm hiệu ứng lấy từ `remotion.media` (cần mạng khi render), có thể thay bằng tệp trong `public/`.
+- Âm hiệu ứng nằm trong `public/sfx/` (tổng hợp bằng ffmpeg, không cần mạng); thay tệp cùng tên để dùng âm khác.
+- Giọng đọc (`public/**/voice.mp3`) không được đưa vào git (`.gitignore`); máy khác cần nạp lại giọng.
 - Trên Windows, whisper.cpp không chạy trong đường dẫn có dấu tiếng Việt. Script đã tự dùng `%LOCALAPPDATA%\remotion-whisper`.
 - Không sao chép nhân vật, tên kênh hay linh vật của video gốc. Nhân vật dùng bộ pose của bạn (`public/poses/`), tên kênh là prop.

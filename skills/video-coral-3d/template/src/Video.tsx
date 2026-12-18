@@ -1,17 +1,11 @@
-import React, { useMemo } from "react";
-import { AbsoluteFill, Sequence, staticFile, interpolate, useCurrentFrame } from "remotion";
-import { Audio } from "@remotion/media";
-import { z } from "zod";
-import { zColor } from "@remotion/zod-types";
-import { Stage, WipeEdge } from "./components/Stage";
-import { Captions } from "./components/Captions";
-import { Character, PoseCue } from "./components/Character";
-import { Handle, Hud, HudItem } from "./components/Chrome";
+import React from "react";
+import { PoseCue } from "./components/Character";
+import { HudItem } from "./components/Chrome";
+import { SFX, Sfx, ThemeProps, VideoDef, VideoShell } from "./components/VideoShell";
 import { S1, S2, S3, S4 } from "./scenes/ScenesA";
 import { S5, S6, S7, S8 } from "./scenes/ScenesB";
-import { modeOf, sceneStart, setModes, SceneProps } from "./scenes/common";
-import { phraseFrame, paraEnd, setTimeline, Word } from "./lib";
-import { applyTheme } from "./theme";
+import { modeOf, sceneStart, SceneProps } from "./scenes/common";
+import { phraseFrame, Word } from "./lib";
 import { BIG, ICONS, THEMES } from "./data/script";
 import wordsJson from "./data/words.json";
 import loudJson from "./data/loudness.json";
@@ -56,15 +50,6 @@ const buildHud = (): HudItem[] => [
     { label: "\"LOCAL\"", icon: "chat", at: P(7, "Bình luận") }, { label: "LINK", icon: "download", at: P(7, "gửi bạn") }] },
 ];
 
-// Hiệu ứng âm thanh (thư viện mẫu của Remotion, cần mạng khi render; có thể thay bằng kho SFX riêng trong public/)
-const SFX = {
-  whoosh: "https://remotion.media/whoosh.wav",
-  click: "https://remotion.media/mouse-click.wav",
-  ding: "https://remotion.media/ding.wav",
-  whip: "https://remotion.media/whip.wav",
-  switch: "https://remotion.media/switch.wav",
-};
-type Sfx = { at: number; src: string; vol: number };
 const buildSfx = (hud: HudItem[]): Sfx[] => [
   ...SCENES.map((_, p) => ({ at: sceneStart(p), src: p > 0 && modeOf(p) !== modeOf(p - 1) ? SFX.whip : SFX.whoosh, vol: 0.35 })),
   ...hud.flatMap((h) => h.steps.map((s) => ({ at: s.at, src: SFX.click, vol: 0.35 }))),
@@ -74,53 +59,9 @@ const buildSfx = (hud: HudItem[]): Sfx[] => [
   { at: P(5, "nhanh hơn hẳn."), src: SFX.ding, vol: 0.3 }, { at: P(7, "gửi bạn"), src: SFX.whoosh, vol: 0.4 },
 ];
 
-export const themeSchema = z.object({
-  mauNhan: zColor().describe("Màu nhấn (san hô / đất nung mặc định)"),
-  tenKenh: z.string().describe("Tên kênh hiện trên huy hiệu đầu video"),
-});
-export type ThemeProps = z.infer<typeof themeSchema>;
-
-export const Video: React.FC<ThemeProps> = ({ mauNhan, tenKenh }) => {
-  applyTheme(mauNhan);
-  setTimeline(OY_WORDS, OY_LOUD);
-  setModes(THEMES);
-  const POSES = useMemo(buildPoses, []);
-  const HUD = useMemo(buildHud, []);
-  const sfx = useMemo(() => buildSfx(HUD), [HUD]);
-  return (
-    <AbsoluteFill>
-      <Stage />
-      {SCENES.map((Scene, p) => {
-        const from = sceneStart(p);
-        const to = p + 1 < SCENES.length ? sceneStart(p + 1) : paraEnd(p) + TAIL;
-        return (
-          <Sequence key={p} from={from} durationInFrames={to - from} name={`Cảnh ${p + 1}`}>
-            <SceneFrame dur={to - from}><Scene mode={modeOf(p)} dur={to - from} /></SceneFrame>
-          </Sequence>
-        );
-      })}
-      <WipeEdge />
-      <Hud items={HUD} />
-      <Character cues={POSES} />
-      <Captions big={BIG} icons={ICONS} />
-      <Handle name={tenKenh} />
-      {HAS_VOICE && <Audio src={staticFile("voice.mp3")} />}
-      {HAS_VOICE && sfx.map((s, k) => (
-        <Sequence key={k} from={Math.max(0, s.at)} durationInFrames={45} name="sfx">
-          <Audio src={s.src} volume={s.vol} />
-        </Sequence>
-      ))}
-    </AbsoluteFill>
-  );
+export const DEF: VideoDef = {
+  words: OY_WORDS, loud: OY_LOUD, scenes: SCENES, themes: THEMES, big: BIG, icons: ICONS,
+  poses: buildPoses, hud: buildHud, sfx: buildSfx, voice: HAS_VOICE ? "voice.mp3" : null, tail: TAIL,
 };
 
-/** Cảnh rời đi ở 6 frame cuối: thu nhỏ nhẹ, nhoè, mờ (cảnh chuyển pixel phủ lên khi đổi nền). */
-const SceneFrame: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur, children }) => {
-  const f = useCurrentFrame();
-  const t = interpolate(f, [dur - 6, dur], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  return (
-    <AbsoluteFill style={{ opacity: 1 - t, scale: String(1 - t * 0.06), filter: t > 0 ? `blur(${t * 10}px)` : undefined }}>
-      {children}
-    </AbsoluteFill>
-  );
-};
+export const Video: React.FC<ThemeProps> = (props) => <VideoShell {...props} def={DEF} />;
