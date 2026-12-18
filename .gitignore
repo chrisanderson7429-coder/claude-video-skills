@@ -4,3 +4,4 @@ out/
 *.wav
 .env
 .DS_Store
+!skills/video-coral-3d/template/public/sfx/*.wav
