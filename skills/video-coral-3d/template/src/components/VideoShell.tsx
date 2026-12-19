@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Sequence, staticFile, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Sequence, staticFile, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { Audio } from "@remotion/media";
 import { z } from "zod";
 import { zColor } from "@remotion/zod-types";
@@ -40,6 +40,8 @@ export type VideoDef = {
   sfx: (hud: HudItem[]) => Sfx[];
   /** tệp giọng trong public/ (vd "voice.mp3" hoặc "strata/voice.mp3"); null = chưa có giọng */
   voice: string | null;
+  /** nhạc nền trong public/ (vd "strata/music.mp3"), volume 0..1; để trống = không nhạc */
+  music?: { src: string; volume: number } | null;
   tail: number;
 };
 
@@ -72,6 +74,7 @@ export const VideoShell: React.FC<ThemeProps & { def: VideoDef }> = ({ mauNhan, 
       <Captions big={def.big} icons={def.icons} />
       <Handle name={tenKenh} />
       {def.voice && <Audio src={staticFile(def.voice)} />}
+      {def.music && <Music src={def.music.src} volume={def.music.volume} />}
       {def.voice && sfx.map((s, k) => (
         <Sequence key={k} from={Math.max(0, s.at)} durationInFrames={45} name="sfx">
           <Audio src={staticFile(s.src)} volume={s.vol} />
@@ -89,5 +92,17 @@ const SceneFrame: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur,
     <AbsoluteFill style={{ opacity: 1 - t, scale: String(1 - t * 0.06), filter: t > 0 ? `blur(${t * 10}px)` : undefined }}>
       {children}
     </AbsoluteFill>
+  );
+};
+
+/** Nhạc nền nhỏ chạy suốt video: mờ vào 1 giây đầu, mờ ra 1,5 giây cuối, tự lặp nếu ngắn hơn video. */
+const Music: React.FC<{ src: string; volume: number }> = ({ src, volume }) => {
+  const { durationInFrames, fps } = useVideoConfig();
+  return (
+    <Audio
+      src={staticFile(src)}
+      loop
+      volume={(f) => volume * interpolate(f, [0, fps, durationInFrames - fps * 1.5, durationInFrames], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+    />
   );
 };

@@ -9,7 +9,7 @@ import { MouthCalib, calibSchema, calibDefaults } from "./MouthCalib";
 import { IMG_W, IMG_H } from "./data/poses";
 
 const lengthOf = (d: VideoDef) => msToF(d.words[d.words.length - 1].e) + d.tail;
-const PROPS = { mauNhan: "#E07A5F", tenKenh: "kenhcuaban" };
+const PROPS = { mauNhan: "#E07A5F", tenKenh: "hoangaipi" };
 
 export const RemotionRoot: React.FC = () => (
   <>

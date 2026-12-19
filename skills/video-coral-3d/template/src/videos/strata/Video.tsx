@@ -64,6 +64,8 @@ const buildSfx = (hud: HudItem[]): Sfx[] => [
 export const DEF: VideoDef = {
   words: wordsJson as Word[], loud: loudJson as number[], scenes: SCENES, themes: THEMES, big: BIG, icons: ICONS,
   poses: buildPoses, hud: buildHud, sfx: buildSfx, voice: HAS_VOICE ? "strata/voice.mp3" : null, tail: 30,
+  // nhạc nền 10% (~ -20 dB, thấp hơn giọng khoảng 13 dB); đặt null nếu chưa có tệp public/strata/music.mp3
+  music: HAS_VOICE ? { src: "strata/music.mp3", volume: 0.1 } : null,
 };
 
 export const Video: React.FC<ThemeProps> = (props) => <VideoShell {...props} def={DEF} />;
