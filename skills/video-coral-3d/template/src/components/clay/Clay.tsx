@@ -488,7 +488,7 @@ export const NameCard: React.FC<{ name: string; sub?: string }> = ({ name, sub }
     <div style={{ display: "flex", flexDirection: "column", gap: 10, alignItems: "center" }}>
       {[0.6, 1, 0.75].map((w, k) => <div key={k} style={{ width: 180 * w, height: 22, borderRadius: 11, ...(k === 1 ? clay(C.accent, 11) : cream(11)), boxShadow: "none" }} />)}
     </div>
-    <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 52, color: "#fff", letterSpacing: "0.28em", marginRight: "-0.28em" }}>{name}</div>
+    <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: name.length > 7 ? Math.min(52, 560 / name.length) : 52, color: "#fff", letterSpacing: name.length > 7 ? "0.12em" : "0.28em", marginRight: name.length > 7 ? "-0.12em" : "-0.28em", whiteSpace: "nowrap" }}>{name}</div>
     {sub && <div style={{ ...mono(16, C.accentSoft, 500) }}>{sub}</div>}
   </div>
 );

@@ -4,7 +4,8 @@ import React from "react";
 export type IconName =
   | "code" | "cube" | "lock" | "chip" | "spark" | "terminal" | "gift" | "star" | "check" | "download"
   | "plug" | "chat" | "bolt" | "ram" | "cpu" | "gpu" | "search" | "cloud" | "shield" | "infinity"
-  | "laptop" | "warn" | "share" | "user" | "layers";
+  | "laptop" | "warn" | "share" | "user" | "layers"
+  | "mouse" | "headset" | "keyboard" | "gamepad" | "battery";
 
 const P: Record<IconName, React.ReactNode> = {
   code: <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
@@ -32,6 +33,11 @@ const P: Record<IconName, React.ReactNode> = {
   share: <><circle cx="6" cy="12" r="3" /><circle cx="18" cy="6" r="3" /><circle cx="18" cy="18" r="3" /><path d="M8.7 10.6l6.6-3.2M8.7 13.4l6.6 3.2" /></>,
   user: <><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6" /></>,
   layers: <><path d="M12 3l9 5-9 5-9-5z" /><path d="M3 13l9 5 9-5" /></>,
+  mouse: <><rect x="6" y="2" width="12" height="20" rx="6" /><path d="M12 6v4" /></>,
+  headset: <><path d="M4 15v-3a8 8 0 0116 0v3" /><rect x="3" y="14" width="5" height="7" rx="2" /><rect x="16" y="14" width="5" height="7" rx="2" /></>,
+  keyboard: <><rect x="2" y="6" width="20" height="12" rx="2" /><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" /></>,
+  gamepad: <><path d="M7 7h10a5 5 0 014.8 6.4l-1 3.4a2.5 2.5 0 01-4.3.8L14.5 16h-5l-2 1.6a2.5 2.5 0 01-4.3-.8l-1-3.4A5 5 0 017 7z" /><path d="M8 10v3M6.5 11.5h3M15.5 11h.01M17.5 12.5h.01" /></>,
+  battery: <><rect x="2" y="7" width="17" height="10" rx="2" /><path d="M22 11v2M5 10v4M8 10v4" /></>,
 };
 
 export const Icon: React.FC<{ name: IconName; size?: number; color?: string; stroke?: number; fill?: string }> = ({ name, size = 40, color = "currentColor", stroke = 2.4, fill = "none" }) => (

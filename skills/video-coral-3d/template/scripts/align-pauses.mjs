@@ -25,7 +25,7 @@ if (sil.length && sil[sil.length - 1].e > total - 50) { speechEnd = sil[sil.leng
 
 // ── 2. từ + trọng số âm tiết ──
 // Từ tiếng Việt = 1 âm tiết. Chữ Latin / số: ước lượng theo cách đọc tiếng Việt (thêm vào SYL nếu cần).
-const SYL = { ai: 2, gb: 2, mit: 3, cpu: 3, gpu: 3, amd: 3, nvidia: 3, intel: 2, github: 2, strata: 2, connect: 2, agent: 2, follow: 2, model: 2, claude: 1, code: 1, ram: 1, mac: 1, app: 1, api: 3, ok: 2 };
+const SYL = { ai: 2, gb: 2, mit: 3, cpu: 3, gpu: 3, amd: 3, nvidia: 3, intel: 2, github: 2, strata: 2, connect: 2, agent: 2, follow: 2, model: 2, claude: 1, code: 1, ram: 1, mac: 1, app: 1, api: 3, ok: 2, batteryhub: 4, wireless: 2, device: 2, battery: 3, monitor: 3, kb: 2, mb: 2, logitech: 3, g: 1, hub: 1, razer: 2, synapse: 2, corsair: 2, icue: 2, windows: 2, admin: 2, taskbar: 2, game: 1 };
 const numSyl = (n) => {
   // đọc số kiểu Việt: 65000 → sáu mươi lăm nghìn (4)
   let x = parseInt(n, 10); if (!isFinite(x)) return 2;
