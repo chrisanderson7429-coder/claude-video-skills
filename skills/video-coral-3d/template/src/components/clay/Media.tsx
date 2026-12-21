@@ -1,9 +1,9 @@
 import React from "react";
 import { Img, staticFile, useCurrentFrame } from "remotion";
 import { C, MONO, shade } from "../../theme";
-import { between, track } from "../../lib";
+import { between, popIn, track } from "../../lib";
 import { clay, cream, metal } from "./Clay";
-import { Icon } from "./Icon";
+import { Icon, IconName } from "./Icon";
 
 /*
  * Logo thật và ảnh chụp màn hình thật (đặt trong public/<video>/).
@@ -87,6 +87,90 @@ export const Timeline: React.FC<{ animOff?: number; subOff?: number; synced?: bo
       {row("PHỤ ĐỀ", subOff, 190)}
       {[0, 1, 2, 3, 4].map((k) => <div key={k} style={{ position: "absolute", left: 174 + [60, 210, 380, 520, 690][k] * 0.85 + 46, top: 76, width: 3, height: 190, background: synced ? "rgba(76,195,138,0.7)" : "rgba(255,255,255,0.18)" }} />)}
       <div style={{ position: "absolute", left: 174 + ((f * 6) % 700), top: 10, width: 4, height: 300, background: "#fff", boxShadow: "0 0 10px #fff" }} />
+    </div>
+  );
+};
+
+/**
+ * Khung cảnh 3D "điện ảnh" dựng bằng khối đất sét: quả cầu kính, khối lập phương, vòng xuyến, nền phản chiếu, đèn rọi.
+ * `lit` 0..1: 0 = khung dây (chưa render), 1 = đã render đầy đủ ánh sáng. Kích thước w × w·0.62.
+ */
+export const RenderStage: React.FC<{ w?: number; lit?: number; label?: string }> = ({ w = 800, lit = 1, label }) => {
+  const f = useCurrentFrame();
+  const h = w * 0.62;
+  const wire = 1 - lit;
+  const rot = f * 1.2;
+  return (
+    <div style={{ position: "relative", width: w, height: h, borderRadius: 28, overflow: "hidden", ...metal(28), border: `3px solid ${shade(C.accent, -0.15)}` }}>
+      <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse 60% 70% at 35% 20%, rgba(255,220,200,${0.25 * lit}), transparent 70%), linear-gradient(180deg, #2A211D 0%, #120D0C 100%)` }} />
+      {/* sàn phản chiếu */}
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: h * 0.32, background: `linear-gradient(180deg, rgba(224,122,95,${0.18 * lit}), rgba(0,0,0,0.4))`, borderTop: `2px solid rgba(255,255,255,${0.15 + 0.2 * wire})` }} />
+      {/* lưới khung dây */}
+      {wire > 0.02 && <div style={{ position: "absolute", inset: 0, opacity: wire, backgroundImage: "linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px)", backgroundSize: "40px 40px" }} />}
+      {/* quả cầu */}
+      <div style={{ position: "absolute", left: w * 0.12, top: h * 0.3, width: h * 0.46, height: h * 0.46, borderRadius: "50%",
+        background: lit > 0.02 ? `radial-gradient(circle at 32% 28%, #FFFFFF ${4 * lit}%, ${C.accentSoft} 18%, ${C.accent} 52%, ${C.accentDeep} 78%, #3A1A12 100%)` : "transparent",
+        border: `${3 * wire}px solid rgba(255,255,255,${wire})`, boxShadow: `0 ${30 * lit}px ${50 * lit}px rgba(0,0,0,${0.5 * lit})`, opacity: 0.4 + 0.6 * Math.max(lit, wire) }} />
+      {/* khối lập phương xoay */}
+      <div style={{ position: "absolute", left: w * 0.55, top: h * 0.36, width: h * 0.34, height: h * 0.34, rotate: `${12 + Math.sin(rot / 40) * 6}deg`,
+        ...(lit > 0.02 ? cream(18) : {}), border: `${3 * wire}px solid rgba(255,255,255,${wire})`, opacity: 0.4 + 0.6 * Math.max(lit, wire) }} />
+      {/* vòng xuyến */}
+      <div style={{ position: "absolute", left: w * 0.72, top: h * 0.12, width: h * 0.26, height: h * 0.26, borderRadius: "50%", border: `${h * 0.06}px solid ${lit > 0.02 ? C.accent : "transparent"}`, outline: wire > 0.02 ? `3px solid rgba(255,255,255,${wire})` : undefined, rotate: `${rot}deg`, scale: "1 0.55", opacity: 0.5 + 0.5 * lit }} />
+      {/* tia sáng điện ảnh */}
+      <div style={{ position: "absolute", left: -w * 0.1, top: -h * 0.2, width: w * 0.6, height: h * 1.2, background: `linear-gradient(120deg, rgba(255,240,225,${0.12 * lit}), transparent 60%)`, rotate: "-8deg" }} />
+      {label && <div style={{ position: "absolute", left: 18, top: 14, fontFamily: MONO, fontWeight: 700, fontSize: 20, color: "#fff", background: lit > 0.5 ? C.accent : "#3A302B", borderRadius: 8, padding: "4px 10px" }}>{label}</div>}
+      {/* thanh điện ảnh trên/dưới */}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: h * 0.07 * lit, background: "#000" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: h * 0.07 * lit, background: "#000" }} />
+    </div>
+  );
+};
+
+/** Bầy chim: rất nhiều chim nhỏ bay theo đàn hình sóng. `n` số chim vẽ, `at` frame bắt đầu hiện. Kích thước w × h. */
+export const Flock: React.FC<{ at: number; n?: number; w?: number; h?: number }> = ({ at, n = 420, w = 960, h = 560 }) => {
+  const f = useCurrentFrame();
+  const t = f - at;
+  if (t < 0) return null;
+  return (
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} style={{ overflow: "visible" }}>
+      {Array.from({ length: n }, (_, k) => {
+        const a = (k * 137.5) % 360, r = ((k * 53) % 100) / 100;
+        const appear = Math.min(1, Math.max(0, (t - r * 20) / 10));
+        const ph = t / 18 + k * 0.07;
+        const x = w * 0.5 + Math.cos((a * Math.PI) / 180) * r * w * 0.45 + Math.sin(ph) * 40 + (t * 2.2) % 60 - 30;
+        const y = h * 0.5 + Math.sin((a * Math.PI) / 180) * r * h * 0.42 + Math.sin(ph * 1.3 + x / 120) * 26;
+        const flap = Math.sin(t / 2 + k) * 4;
+        const s = 0.6 + ((k * 31) % 10) / 14;
+        return <path key={k} d={`M${x - 7 * s} ${y + flap * s} L${x} ${y} L${x + 7 * s} ${y + flap * s}`} stroke={k % 9 === 0 ? "#fff" : C.accentSoft} strokeWidth={3.2 * s} fill="none" strokeLinecap="round" opacity={appear * (0.7 + 0.3 * ((k * 7) % 10) / 10)} />;
+      })}
+    </svg>
+  );
+};
+
+/** Vòng lặp của agent: các nút quanh vòng tròn, nút đang làm sáng lên, mũi tên chạy theo vòng. `steps[i].at` = frame nút sáng. */
+export const LoopRing: React.FC<{ steps: { label: string; icon: IconName; at: number }[]; r?: number }> = ({ steps, r = 280 }) => {
+  const f = useCurrentFrame();
+  let cur = -1;
+  steps.forEach((s, i) => { if (f >= s.at) cur = i; });
+  const D = r * 2 + 240;
+  const arrowA = cur < 0 ? -90 : -90 + (cur / steps.length) * 360 + ((f % 30) / 30) * (360 / steps.length) * 0.6;
+  return (
+    <div style={{ position: "relative", width: D, height: D }}>
+      <svg width={D} height={D} style={{ position: "absolute", inset: 0 }}>
+        <circle cx={D / 2} cy={D / 2} r={r} fill="none" stroke="rgba(120,90,70,0.25)" strokeWidth={10} strokeDasharray="4 18" strokeLinecap="round" />
+        <circle cx={D / 2 + Math.cos((arrowA * Math.PI) / 180) * r} cy={D / 2 + Math.sin((arrowA * Math.PI) / 180) * r} r={14} fill={C.accent} opacity={cur < 0 ? 0 : 1} />
+      </svg>
+      {steps.map((s, i) => {
+        const a = ((-90 + (i * 360) / steps.length) * Math.PI) / 180;
+        const on = i === cur, done = i < cur;
+        const p = on ? popIn(f, s.at, 10) : 1;
+        return (
+          <div key={i} style={{ position: "absolute", left: D / 2 + Math.cos(a) * r - 120, top: D / 2 + Math.sin(a) * r - 60, width: 240, height: 120, ...(on ? clay(C.accent, 26) : cream(26)), opacity: done || on ? 1 : 0.55, scale: String(on ? 0.9 + 0.15 * p : 0.92), display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}>
+            <Icon name={s.icon} size={34} color={on ? "#fff" : C.accent} />
+            <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 24, color: on ? "#fff" : "#2A211D" }}>{s.label}</div>
+          </div>
+        );
+      })}
     </div>
   );
 };

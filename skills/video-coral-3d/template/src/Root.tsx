@@ -4,6 +4,7 @@ import { Video, DEF as EXAMPLE } from "./Video";
 import { Video as StrataVideo, DEF as STRATA } from "./videos/strata/Video";
 import { Video as BatteryVideo, DEF as BATTERY } from "./videos/batteryhub/Video";
 import { Video as RsVideo, DEF as RS } from "./videos/remotionskills/Video";
+import { Video as VorkVideo, DEF as VORK } from "./videos/vork/Video";
 import { themeSchema, VideoDef } from "./components/VideoShell";
 import { msToF } from "./lib";
 import { FPS, W, H } from "./theme";
@@ -19,6 +20,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Strata" component={StrataVideo} durationInFrames={lengthOf(STRATA)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     <Composition id="BatteryHub" component={BatteryVideo} durationInFrames={lengthOf(BATTERY)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     <Composition id="RemotionSkills" component={RsVideo} durationInFrames={lengthOf(RS)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
+    <Composition id="Vork" component={VorkVideo} durationInFrames={lengthOf(VORK)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     {/* Công cụ canh miệng/mắt cho ảnh pose mới (xem POSES.md) */}
     <Composition id="CanhMieng" component={MouthCalib} durationInFrames={30} fps={FPS} width={IMG_W} height={IMG_H} schema={calibSchema} defaultProps={calibDefaults} />
   </>
