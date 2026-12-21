@@ -3,6 +3,7 @@ import { Composition } from "remotion";
 import { Video, DEF as EXAMPLE } from "./Video";
 import { Video as StrataVideo, DEF as STRATA } from "./videos/strata/Video";
 import { Video as BatteryVideo, DEF as BATTERY } from "./videos/batteryhub/Video";
+import { Video as RsVideo, DEF as RS } from "./videos/remotionskills/Video";
 import { themeSchema, VideoDef } from "./components/VideoShell";
 import { msToF } from "./lib";
 import { FPS, W, H } from "./theme";
@@ -17,6 +18,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Coral3DExample" component={Video} durationInFrames={lengthOf(EXAMPLE)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     <Composition id="Strata" component={StrataVideo} durationInFrames={lengthOf(STRATA)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     <Composition id="BatteryHub" component={BatteryVideo} durationInFrames={lengthOf(BATTERY)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
+    <Composition id="RemotionSkills" component={RsVideo} durationInFrames={lengthOf(RS)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     {/* Công cụ canh miệng/mắt cho ảnh pose mới (xem POSES.md) */}
     <Composition id="CanhMieng" component={MouthCalib} durationInFrames={30} fps={FPS} width={IMG_W} height={IMG_H} schema={calibSchema} defaultProps={calibDefaults} />
   </>
