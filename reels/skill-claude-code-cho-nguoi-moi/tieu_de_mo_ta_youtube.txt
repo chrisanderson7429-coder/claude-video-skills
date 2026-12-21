@@ -1,0 +1,15 @@
+TIÊU ĐỀ
+Mới dùng Claude Code đừng cài bừa, 5 skill miễn phí này là đủ để bắt đầu
+
+MÔ TẢ
+Skill cho Claude Code nhiều đến mức người mới dễ bị ngợp. Thay vì cài hết, bạn chỉ cần bắt đầu với 5 add-on miễn phí và mã nguồn mở này:
+
+1. Founder Skill: đưa ý tưởng ra trước hội đồng cố vấn AI
+2. Napkin: Claude tự ghi lại lỗi để không mắc lại
+3. Ponytail: code ngắn hơn, kết quả vẫn giữ nguyên
+4. Superpowers: Claude hỏi và lập kế hoạch trước khi code
+5. Awesome Design MD: dựng giao diện theo phong cách các thương hiệu quen thuộc
+
+Với Awesome Design MD, các file được trích từ trang công khai chứ không phải tài liệu chính thức của thương hiệu, nên bạn nhớ kiểm tra repo trước khi cài. Follow, bình luận và chia sẻ nếu thấy hữu ích nhé.
+
+#ClaudeCode #AITools #Skill
