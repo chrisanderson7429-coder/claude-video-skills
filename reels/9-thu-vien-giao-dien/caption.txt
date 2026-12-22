@@ -1,0 +1,5 @@
+Giao diện AI làm ra cứ na ná nhau, hãy đưa cho nó đúng thư viện trước khi ra lệnh.
+9 thư viện đáng lưu gồm beUI, Liquid Glass UI, Transitions.dev, EvilCharts, BoardUI, Bencho, Arc UI, Kobra và HorizonX.
+Lưu lại, follow để xem thêm, bình luận thư viện bạn muốn thử và chia sẻ cho bạn bè làm web nhé.
+
+#ClaudeCode #UIDesign #ThietKeWeb #ReactJS

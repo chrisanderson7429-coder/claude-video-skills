@@ -1,0 +1,12 @@
+Nhờ AI làm giao diện mà ra cái nào cũng na ná nhau, vẫn mấy cái khung vuông, mấy cái nút tím, người ta nhìn một giây là biết ngay đồ AI làm. Vấn đề thường không phải AI kém, mà là bạn để nó tự vẽ mọi thứ từ con số không. Chỉ cần đưa cho nó đúng thư viện giao diện, sản phẩm của bạn sẽ khác hẳn. Đây là 9 thư viện đáng lưu lại, trong đó 8 cái dùng miễn phí được ngay từ đầu.
+Đầu tiên là beUI, với hơn hai trăm component có sẵn hiệu ứng chuyển động cho React.
+Thứ 2 là Liquid Glass UI, tạo hiệu ứng kính lỏng bẻ cong phần trang nằm phía sau, nhìn rất bắt mắt.
+Thứ 3 là Transitions.dev, lo phần chuyển cảnh khi mở menu, hộp thoại hay thông báo, chỗ mà AI thường làm rất cứng.
+Thứ 4 là EvilCharts, dành cho biểu đồ tự vẽ ra với hiệu ứng mượt.
+Thứ 5 là BoardUI, cả một bộ đầy đủ để làm trang quản trị, có bản miễn phí và bản trả phí.
+Thứ 6 là Bencho, bạn kéo thanh trượt chỉnh khối giao diện cho vừa ý rồi mới sao chép về.
+Thứ 7 là Arc UI, điểm hay là Claude Code có thể tự cài nó cho bạn.
+Thứ 8 là Kobra, có sẵn cả chuyển động lẫn âm thanh. Bản miễn phí chỉ có vài món và dùng cho mục đích cá nhân.
+Cuối cùng là HorizonX, kho hàng nghìn bộ giao diện và hiệu ứng đổ bóng. Cái này phải trả phí, từ khoảng 25 đô một tháng.
+Đừng cài hết cả 9. Hãy nhìn xem app của bạn đang thiếu gì, cần biểu đồ thì lấy EvilCharts, cần chuyển động thì Transitions.dev, cần trang quản trị thì BoardUI. Sau đó chỉ việc gọi tên nó trong câu lệnh, ví dụ hãy biến bảng doanh thu ở trang chủ thành biểu đồ bằng EvilCharts, Claude Code sẽ tự cài và dựng cho bạn.
+Lưu lại để dùng dần, follow để xem thêm mẹo dùng AI mỗi ngày, bình luận thư viện bạn muốn thử đầu tiên, và chia sẻ cho người bạn đang làm web nhé.

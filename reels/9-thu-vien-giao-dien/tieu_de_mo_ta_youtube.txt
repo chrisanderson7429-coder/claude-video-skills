@@ -1,0 +1,22 @@
+TIÊU ĐỀ
+Giao diện AI làm nhìn na ná nhau quá, 9 thư viện này giúp web của bạn khác hẳn
+
+MÔ TẢ
+AI tự vẽ giao diện từ đầu thì cái nào cũng giống nhau. Đưa cho nó đúng thư viện, kết quả sẽ đẹp và có chất riêng hơn nhiều.
+
+1. beUI (beui.dev): component React có chuyển động
+2. Liquid Glass UI (liquidglass.onemorethink.dev): hiệu ứng kính lỏng
+3. Transitions.dev (transitions.dev): chuyển cảnh cho menu, hộp thoại
+4. EvilCharts (evilcharts.com): biểu đồ động
+5. BoardUI (boardui.com): bộ làm trang quản trị
+6. Bencho (bencho.dev): chỉnh khối giao diện rồi sao chép
+7. Arc UI (uiarc.dev): Claude Code tự cài được
+8. Kobra (kobra.systems): có sẵn chuyển động và âm thanh
+9. HorizonX (horizonx.so): kho giao diện lớn, trả phí
+
+Muốn Claude Code tự cài Arc UI, chạy lệnh
+claude mcp add --transport http arc https://uiarc.dev/api/mcp
+
+Gói miễn phí và giá có thể thay đổi, bạn nhớ xem lại trên trang của từng thư viện trước khi dùng.
+
+#ClaudeCode #UIDesign #ThietKeWeb #ReactJS
