@@ -6,27 +6,19 @@ import { Mascot } from "../../components/Chrome";
 import { Bubble, CheckBadge, cream, Flash, Gauge, Keycap, Monitor, Phone, Pill, Place, Plane, Ring, Slash, Stars } from "../../components/clay/Clay";
 import { NumberTitle } from "../../components/clay/Docs";
 import { IconName } from "../../components/clay/Icon";
-import { BrowserShot } from "../../components/clay/Media";
-import { DesignTile, IconButton, PricingCards, RankList, SlopPage, StageRow, WebShot } from "../../components/clay/Web";
+import { CodeScan, CoffeeCup, DesignTile, IconButton, PricingCards, PromptBox, RankList, SlopPage, StageRow, WebShot, WordCard } from "../../components/clay/Web";
 
 /*
- * Ảnh trong public/skillweb lấy từ chính các repo: ảnh chụp trang GitHub (repo-*.png, 2560×1300) và ảnh kết quả mẫu trong README
- * (taste-*, imp-*, unslop-1..8, hall-*). Vùng an toàn: y≈560–1360.
+ * Ảnh trong public/skillweb là ảnh kết quả mẫu trong README của chính các skill (taste-*, imp-*, unslop-1..8, hall-*).
+ * Lời đọc không nhắc số sao nên không hiện ảnh trang GitHub; mỗi câu có hình giải thích riêng. Vùng an toàn: y≈560–1360.
  */
 const IMG = (n: string) => `skillweb/${n}`;
-const TOP = { x: 30, y: 320, w: 1400 }, ABOUT = { x: 1550, y: 355, w: 1010 };
 
-/** Mở đầu mỗi skill: thẻ số to giữa sân khấu, tới `up` thu nhỏ lên trên; ảnh chụp repo hiện bên dưới, trượt tới sao + mô tả. */
-const SkillIntro: React.FC<{ n: string; name: string; icon: IconName; up: number; repo: string; url: string; lines: number; out?: number }> = ({ n, name, icon, up, repo, url, lines, out }) => (
-  <>
-    <Place x={540} y={880} at={1} s={1.15} move={(t) => ({ y: track(t, [[up - 6, 880], [up + 6, 605]]), s: track(t, [[up - 6, 1.15], [up + 6, 0.5]]) })}>
-      <NumberTitle n={n} name={name} icon={icon} />
-    </Place>
-    <Place x={540} y={945} at={up - 2} out={out} s={1}>
-      <BrowserShot src={IMG(repo)} url={url} imgW={2560} imgH={1300} h={530} focus={[{ at: up - 2, ...TOP }, { at: up + 20, ...ABOUT }]}
-        marks={[{ from: up + 24, x: 2272, y: 364, w: 238, h: 82 }, { from: up + 30, x: 1936, y: 586, w: 580, h: 22 + lines * 48 }]} />
-    </Place>
-  </>
+/** Mở đầu mỗi skill: thẻ số to giữa sân khấu, tới `up` thu nhỏ lên trên nhường chỗ cho phần giải thích. */
+const Title: React.FC<{ n: string; name: string; icon: IconName; up: number }> = ({ n, name, icon, up }) => (
+  <Place x={540} y={880} at={1} s={1.15} move={(t) => ({ y: track(t, [[up - 6, 880], [up + 6, 605]]), s: track(t, [[up - 6, 1.15], [up + 6, 0.5]]) })}>
+    <NumberTitle n={n} name={name} icon={icon} />
+  </Place>
 );
 
 // 0 · tối · trang web AI: nền tím, chữ chuyển màu, thẻ đều tăm tắp, giống hàng nghìn trang khác
@@ -91,13 +83,17 @@ const S3: React.FC<SceneProps> = () => {
 // 3 · tối · 1. Taste Skill: chỉ cần một mô tả ngắn
 const S4: React.FC<SceneProps> = () => {
   const q = cues(3);
-  const up = q("Bạn chỉ"), vd = q("làm web");
+  const up = q("Bạn chỉ"), mt = q("mô tả"), ml = q("một lần,"), vd = q("làm web"), cf = q("cà phê");
   return (
     <>
       <Place x={540} y={1180} at={6} out={up - 4} s={1}><div style={{ ...cream(30), padding: "26px 44px" }}><Img src={staticFile(IMG("taste-wordmark.png"))} style={{ display: "block", width: 480, height: 116 }} /></div></Place>
-      <SkillIntro n="01" name="Taste Skill" icon="spark" up={up} repo="repo-taste.png" url="github.com/Leonxlnx/taste-skill" lines={4} />
-      <Place x={560} y={1285} at={vd - 2} s={1.1}><Bubble text="Làm web tiệm cà phê rang xay" side="right" /></Place>
-      <Mascot keys={[{ at: 0, x: 540, y: 732 }, { at: up + 8, x: 850, y: 684 }]} />
+      <Title n="01" name="Taste Skill" icon="spark" up={up} />
+      <Place x={540} y={845} at={up} s={1.05}><PromptBox send={cf + 8} parts={[{ at: vd - 4, text: "Làm web cho một tiệm " }, { at: cf - 8, text: "cà phê rang xay", hot: true }]} /></Place>
+      <Place x={300} y={1130} at={mt} s={1.15}><Pill text="MÔ TẢ NGẮN" icon="chat" tone="light" size={30} /></Place>
+      <Place x={300} y={1260} at={ml} s={1.15}><Pill text="CHỈ MỘT LẦN" icon="check" tone="accent" size={30} /></Place>
+      <Place x={790} y={1170} at={cf - 4} s={1.1}><CoffeeCup /></Place>
+      <Stars at={cf + 10} x={905} y={900} n={16} spread={220} />
+      <Mascot keys={[{ at: 0, x: 540, y: 732 }, { at: up + 8, x: 850, y: 716 }]} />
     </>
   );
 };
@@ -121,6 +117,12 @@ const S5: React.FC<SceneProps> = () => {
   );
 };
 
+// Từ vựng thật của Impeccable (các lệnh trong README)
+const WORDS: { w: string; m: string; i: IconName }[] = [
+  { w: "bolder", m: "nổi bật hơn", i: "bolt" }, { w: "quieter", m: "dịu lại", i: "cloud" }, { w: "distill", m: "bỏ phần thừa", i: "layers" },
+  { w: "colorize", m: "thêm màu", i: "spark" }, { w: "typeset", m: "chỉnh chữ", i: "keyboard" }, { w: "critique", m: "chấm điểm", i: "star" },
+];
+
 // 5 · tối · 2. Impeccable: ngôn ngữ thiết kế, "nổi bật hơn" → biết phải đổi gì
 const S6: React.FC<SceneProps> = () => {
   const f = useCurrentFrame();
@@ -128,12 +130,13 @@ const S6: React.FC<SceneProps> = () => {
   const up = q("Nó cho"), bn = q("bạn chỉ"), nb = q("nổi bật"), bi = q("là nó biết");
   return (
     <>
-      <SkillIntro n="02" name="Impeccable" icon="star" up={up} repo="repo-impeccable.png" url="github.com/pbakaus/impeccable" lines={4} out={bn} />
+      <Title n="02" name="Impeccable" icon="star" up={up} />
+      {WORDS.map((w, k) => <Place key={w.w} x={300 + (k % 2) * 480} y={800 + Math.floor(k / 2) * 205} at={up + k * 4} out={bn}><WordCard word={w.w} mean={w.m} icon={w.i} on={q("ngôn ngữ") + k * 4} /></Place>)}
       <Place x={540} y={722} at={bn + 2} s={1.1}><Bubble text="Làm bảng giá nổi bật hơn" side="right" /></Place>
       <Place x={540} y={1050} at={bn + 8} s={1.1}><PricingCards bold={between(f, nb + 4, nb + 18, 0, 1)} /></Place>
       <Ring at={nb + 8} x={540} y={1040} r={360} />
       <Place x={540} y={1320} at={bi}><Pill text="/impeccable bolder" icon="terminal" tone="accent" size={28} /></Place>
-      <Mascot keys={[{ at: 0, x: 540, y: 732 }, { at: up + 8, x: 850, y: 684 }, { at: bn + 14, x: 210, y: 872 }]} />
+      <Mascot keys={[{ at: 0, x: 540, y: 732 }, { at: up + 8, x: 780, y: 718 }, { at: bn + 14, x: 210, y: 872 }]} />
     </>
   );
 };
@@ -160,9 +163,10 @@ const S8: React.FC<SceneProps> = () => {
   const up = q("Gõ lệnh"), ba = q("rồi bảo");
   return (
     <>
-      <SkillIntro n="03" name="Unslop" icon="bolt" up={up} repo="repo-unslop.png" url="github.com/heydamir/unslop" lines={3} />
-      <Place x={540} y={1285} at={ba - 4} s={1.1}><Bubble text="/unslop sửa trang quản trị" side="right" /></Place>
-      <Mascot keys={[{ at: 0, x: 540, y: 732 }, { at: up + 8, x: 850, y: 684 }]} />
+      <Title n="03" name="Unslop" icon="bolt" up={up} />
+      <Place x={540} y={790} at={up} s={1.05}><PromptBox h={190} speed={1.5} send={ba + 18} parts={[{ at: up + 6, text: "/unslop ", hot: true }, { at: ba, text: "sửa trang quản trị" }]} /></Place>
+      <Place x={540} y={1135} at={ba + 4} s={1}><WebShot src={IMG("unslop-1.jpg")} w={640} ratio={0.62} /></Place>
+      <Mascot keys={[{ at: 0, x: 540, y: 732 }, { at: up + 8, x: 850, y: 692 }]} />
     </>
   );
 };
@@ -197,13 +201,13 @@ const S9: React.FC<SceneProps> = () => {
 // 9 · tối · 4. Hallmark: chống trang nào cũng giống nhau
 const S10: React.FC<SceneProps> = () => {
   const q = cues(9);
-  const up = q("Hallmark.", 0, 10), tr = q("việc trang");
+  const up = q("Skill này"), tr = q("trang nào"), cu = q("cũng");
   return (
     <>
-      <SkillIntro n="04" name="Hallmark" icon="layers" up={up} repo="repo-hallmark.png" url="github.com/Nutlope/hallmark" lines={2} out={tr + 4} />
-      {[210, 540, 870].map((x, k) => <Place key={x} x={x} y={960} at={tr + 3 + k * 3} s={0.42}><div style={{ position: "relative" }}><SlopPage /><Slash at={tr + 16 + k * 4} w={760} h={520} /></div></Place>)}
-      <Place x={540} y={1190} at={tr + 20}><Pill text="KHÔNG GIỐNG NHAU NỮA" icon="layers" tone="accent" size={28} /></Place>
-      <Mascot keys={[{ at: 0, x: 540, y: 732 }, { at: up + 8, x: 850, y: 684 }, { at: tr + 14, x: 540, y: 850 }]} />
+      <Title n="04" name="Hallmark" icon="layers" up={up} />
+      {[0, 1, 2, 3, 4, 5].map((k) => <Place key={k} x={210 + (k % 3) * 330} y={850 + Math.floor(k / 3) * 250} at={up + 4 + k * 4} s={0.41}><div style={{ position: "relative" }}><SlopPage /><Slash at={cu + k * 2} w={760} h={520} /></div></Place>)}
+      <Place x={540} y={1290} at={tr}><Pill text="TRANG NÀO CŨNG GIỐNG NHAU" icon="layers" tone="accent" size={28} /></Place>
+      <Mascot keys={[{ at: 0, x: 540, y: 732 }, { at: up + 8, x: 870, y: 742 }]} />
     </>
   );
 };
@@ -231,14 +235,16 @@ const S12: React.FC<SceneProps> = () => {
   const up = q("Nó rà"), kn = q("khả năng"), tn = q("trải nghiệm"), nu = q("ví dụ nút"), th = q("thiếu nhãn,"), rc = q("rồi chỉ"), fd = q("đúng file");
   return (
     <>
-      <SkillIntro n="05" name="Web Design Guidelines" icon="search" up={up} repo="repo-wdg.png" url="github.com/vercel-labs/agent-skills" lines={2} out={nu} />
-      <Place x={290} y={1290} at={kn} out={nu}><Pill text="LỖI TIẾP CẬN" icon="keyboard" tone="accent" size={28} /></Place>
-      <Place x={760} y={1290} at={tn} out={nu}><Pill text="LỖI TRẢI NGHIỆM" icon="user" tone="light" size={28} /></Place>
+      <Title n="05" name="Web Design Guidelines" icon="search" up={up} />
+      <Place x={540} y={990} at={up} out={nu} s={1.02}><CodeScan from={up + 6} dur={nu - up - 14} lines={[
+        { code: '<nav className="menu">' }, { code: "  <button><IconSearch/></button>", at: kn, tag: "TIẾP CẬN" }, { code: '  <a href="/gia">Giá</a>' },
+        { code: '  <img src="logo.png"/>', at: kn + 14, tag: "TIẾP CẬN" }, { code: "  <button onClick={xoa}>", at: tn, tag: "TRẢI NGHIỆM" }, { code: "</nav>" },
+      ]} /></Place>
       <Place x={540} y={860} at={nu} s={1.35} move={(t) => ({ y: track(t, [[rc - 4, 860], [rc + 6, 760]]), s: track(t, [[rc - 4, 1.35], [rc + 6, 0.9]]) })}><IconButton icon="search" label="Tìm kiếm" ok={fd + 22} /></Place>
       <Place x={540} y={1130} at={nu + 10} out={rc - 4} s={1.1}><Pill text="NÚT NÀY LÀ GÌ?" icon="search" tone="light" size={32} /></Place>
       <Ring at={th} x={540} y={860} r={340} color="#E5484D" />
       <Place x={540} y={1130} at={rc} s={1.05}><Monitor title="kết quả rà soát" badge="FILE:DÒNG" lines={[{ at: rc + 2, text: "Header.tsx:42" }, { at: rc + 8, text: "  nút thiếu nhãn", color: "#F4C3B2" }, { at: fd + 10, text: "Card.tsx:18" }, { at: fd + 16, text: "  ảnh thiếu mô tả", color: "#F4C3B2" }]} /></Place>
-      <Mascot keys={[{ at: 0, x: 540, y: 732 }, { at: up + 8, x: 850, y: 684 }, { at: nu + 8, x: 760, y: 728 }, { at: rc + 10, x: 305, y: 890 }]} />
+      <Mascot keys={[{ at: 0, x: 540, y: 732 }, { at: up + 8, x: 850, y: 712 }, { at: nu + 8, x: 760, y: 728 }, { at: rc + 10, x: 305, y: 890 }]} />
     </>
   );
 };

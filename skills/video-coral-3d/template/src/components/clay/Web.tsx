@@ -118,3 +118,74 @@ export const StageRow: React.FC<{ stage: string; icon: IconName; skills: { name:
     </div>
   );
 };
+
+/** Ô nhập lệnh cho AI, chữ gõ dần theo các mốc: parts = [{ at, text, hot }]. Rộng 900. */
+export const PromptBox: React.FC<{ parts: { at: number; text: string; hot?: boolean }[]; send: number; h?: number; speed?: number }> = ({ parts, send, h = 250, speed = 1.3 }) => {
+  const f = useCurrentFrame();
+  const press = f >= send && f < send + 8 ? Math.sin(((f - send) / 8) * Math.PI) : 0;
+  return (
+    <div style={{ position: "relative", width: 900, height: h, ...cream(44), padding: "34px 40px" }}>
+      <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 50, lineHeight: 1.3, letterSpacing: "-0.02em", color: "#1A1614", paddingRight: 110 }}>
+        {parts.map((p, i) => <span key={i} style={{ color: p.hot ? C.accentDeep : undefined }}>{f < p.at ? "" : p.text.slice(0, Math.floor((f - p.at) * speed))}</span>)}
+        <span style={{ opacity: f % 16 < 9 ? 1 : 0, color: C.accent }}>|</span>
+      </div>
+      <div style={{ position: "absolute", right: 30, bottom: 30, width: 96, height: 96, ...clay(f >= send ? C.accent : "#CDBFB4", 32), display: "flex", alignItems: "center", justifyContent: "center", scale: String(1 - press * 0.14) }}>
+        <svg width={52} height={52} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round"><path d="M12 20V4M5 11l7-7 7 7" /></svg>
+      </div>
+    </div>
+  );
+};
+
+/** Tách cà phê bốc khói. Kích thước 300×300. */
+export const CoffeeCup: React.FC = () => {
+  const f = useCurrentFrame();
+  return (
+    <div style={{ position: "relative", width: 300, height: 300 }}>
+      <svg width={300} height={110} style={abs(0, 0, 300, 110)}>
+        {[90, 130, 170].map((x, k) => <path key={x} d={`M${x} 100 q ${14 * Math.sin(f / 9 + k)} -24 0 -46 t ${10 * Math.sin(f / 11 + k)} -40`} stroke="#F4C3B2" strokeWidth={9} strokeLinecap="round" fill="none" opacity={0.75} />)}
+      </svg>
+      <div style={{ ...abs(196, 140, 84, 90), borderRadius: 45, border: `20px solid ${C.accent}` }} />
+      <div style={{ ...abs(30, 112, 200, 150), ...clay(C.accent, 30), borderRadius: "22px 22px 80px 80px" }} />
+      <div style={{ ...abs(42, 106, 176, 34), borderRadius: "50%", background: "radial-gradient(ellipse, #6B3A20 40%, #3B2417)", border: `6px solid ${C.accentSoft}` }} />
+      <div style={{ ...abs(0, 258, 262, 30), ...cream(15) }} />
+    </div>
+  );
+};
+
+/** Thẻ từ vựng: từ lệnh + nghĩa tiếng Việt, sáng lên từ `on`. Kích thước 430×170. */
+export const WordCard: React.FC<{ word: string; mean: string; icon: IconName; on: number }> = ({ word, mean, icon, on }) => {
+  const f = useCurrentFrame();
+  const g = f >= on;
+  return (
+    <div style={{ width: 430, height: 170, ...(g ? clay(C.accent, 32) : metal(32)), display: "flex", alignItems: "center", gap: 22, padding: "0 28px" }}>
+      <Icon name={icon} size={62} color={g ? "#fff" : C.accentSoft} />
+      <div>
+        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 38, color: "#fff" }}>{word}</div>
+        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 32, lineHeight: 1.3, color: g ? "#FFE9E1" : "#C9BCB3" }}>{mean}</div>
+      </div>
+    </div>
+  );
+};
+
+/** Rà code: vệt sáng quét dọc các dòng, dòng lỗi đỏ lên kèm nhãn tại `at`. Kích thước 940×600. */
+export const CodeScan: React.FC<{ lines: { code: string; at?: number; tag?: string }[]; from: number; dur: number }> = ({ lines, from, dur }) => {
+  const f = useCurrentFrame();
+  const y = between(f, from, from + dur, 0, 1);
+  const LH = 74;
+  return (
+    <div style={{ position: "relative", width: 940, height: 74 + lines.length * LH + 24, ...metal(36), border: `3px solid ${shade(C.accent, -0.15)}`, overflow: "hidden" }}>
+      <div style={{ ...abs(28, 20, 600, 40), fontFamily: MONO, fontWeight: 700, fontSize: 26, color: C.accentSoft }}>Header.tsx</div>
+      {lines.map((l, k) => {
+        const bad = l.at !== undefined && f >= l.at, p = l.at !== undefined ? popIn(f, l.at, 11) : 0;
+        return (
+          <div key={k} style={{ ...abs(16, 74 + k * LH, 908, LH - 8), borderRadius: 16, background: bad ? "rgba(229,72,77,0.28)" : "transparent", display: "flex", alignItems: "center", gap: 22, padding: "0 18px" }}>
+            <span style={{ fontFamily: MONO, fontSize: 26, color: "#7D7069", width: 40 }}>{41 + k}</span>
+            <span style={{ fontFamily: MONO, fontWeight: 500, fontSize: 30, color: bad ? "#fff" : "#D8CCC4", whiteSpace: "pre" }}>{l.code}</span>
+            {bad && l.tag && <span style={{ marginLeft: "auto", background: "#E5484D", color: "#fff", borderRadius: 14, padding: "8px 18px", fontFamily: SANS, fontWeight: 800, fontSize: 28, whiteSpace: "nowrap", scale: String(p) }}>{l.tag}</span>}
+          </div>
+        );
+      })}
+      <div style={{ ...abs(0, 66 + y * (lines.length * LH), 940, 6), background: "#fff", boxShadow: `0 0 30px 10px ${C.accentGlow}`, opacity: y >= 1 ? 0 : 0.9 }} />
+    </div>
+  );
+};
