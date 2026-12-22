@@ -44,7 +44,7 @@ export const NumberTitle: React.FC<{ n: string; name: string; icon: IconName }> 
     <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 190, lineHeight: 1, letterSpacing: "-0.06em", paddingRight: 12, background: `linear-gradient(180deg, ${C.accentSoft}, ${C.accent} 50%, ${C.accentDeep})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>{n}</div>
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       <Icon name={icon} size={64} color={C.accentSoft} />
-      <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: 56, lineHeight: 1.2, color: "#fff", letterSpacing: "-0.03em", whiteSpace: "nowrap" }}>{name}</div>
+      <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: Math.min(56, 800 / name.length), lineHeight: 1.2, color: "#fff", letterSpacing: "-0.03em", whiteSpace: "nowrap" }}>{name}</div>
     </div>
   </div>
 );

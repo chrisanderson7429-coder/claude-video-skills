@@ -6,6 +6,7 @@ import { Video as BatteryVideo, DEF as BATTERY } from "./videos/batteryhub/Video
 import { Video as RsVideo, DEF as RS } from "./videos/remotionskills/Video";
 import { Video as VorkVideo, DEF as VORK } from "./videos/vork/Video";
 import { Video as LoiVideo, DEF as LOI } from "./videos/loiappai/Video";
+import { Video as SkVideo, DEF as SKILLWEB } from "./videos/skillweb/Video";
 import { themeSchema, VideoDef } from "./components/VideoShell";
 import { msToF } from "./lib";
 import { FPS, W, H } from "./theme";
@@ -23,6 +24,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="RemotionSkills" component={RsVideo} durationInFrames={lengthOf(RS)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     <Composition id="Vork" component={VorkVideo} durationInFrames={lengthOf(VORK)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     <Composition id="LoiAppAI" component={LoiVideo} durationInFrames={lengthOf(LOI)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
+    <Composition id="SkillWeb" component={SkVideo} durationInFrames={lengthOf(SKILLWEB)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     {/* Công cụ canh miệng/mắt cho ảnh pose mới (xem POSES.md) */}
     <Composition id="CanhMieng" component={MouthCalib} durationInFrames={30} fps={FPS} width={IMG_W} height={IMG_H} schema={calibSchema} defaultProps={calibDefaults} />
   </>
