@@ -1,0 +1,17 @@
+TIÊU ĐỀ
+App làm bằng AI chạy ngon nhưng 4 lỗi này có thể khiến bạn trả giá hàng trăm nghìn đô
+
+MÔ TẢ
+AI giúp bạn làm app rất nhanh, nhưng không phải lúc nào cũng nhắc bạn những rủi ro tốn tiền. Trước khi cho người khác dùng, hãy kiểm tra:
+
+1. Băng thông: đặt giới hạn chi tiêu và chặn truy cập bất thường
+2. Khả năng tiếp cận: dùng được bằng bàn phím, ảnh có chữ mô tả
+3. Nhắn tin: có sự đồng ý bằng văn bản và lưu lại bằng chứng
+4. Vòng lặp vô hạn: có điều kiện dừng, giới hạn số phiên bản chạy
+
+Câu lệnh để nhờ AI rà soát:
+Hãy rà toàn bộ app này xem có chỗ nào tốn băng thông không giới hạn, lỗi tiếp cận, gửi tin chưa xin phép hay vòng lặp vô hạn không, rồi chỉ cho tôi cách sửa.
+
+Các mức phạt nhắc trong video là theo luật Mỹ, chỉ để tham khảo, không phải tư vấn pháp lý.
+
+#VibeCoding #LamApp #BaoMat

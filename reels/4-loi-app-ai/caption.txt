@@ -1,0 +1,5 @@
+Làm app bằng AI thì dễ, nhưng chỉ một lỗi nhỏ cũng có thể thành hóa đơn hàng chục nghìn đô hoặc một vụ kiện.
+Kiểm tra 4 chỗ này trước khi cho người khác dùng: băng thông, khả năng tiếp cận, xin phép nhắn tin và vòng lặp vô hạn.
+Lưu lại, follow để xem thêm, bình luận lỗi bạn đang mắc và chia sẻ cho bạn bè đang làm app nhé.
+
+#VibeCoding #LamApp #BaoMat
