@@ -1,0 +1,15 @@
+TIÊU ĐỀ
+Web AI làm nhìn vào là biết ngay, 5 skill Claude này giúp nó như có nhà thiết kế đứng sau
+
+MÔ TẢ
+AI làm web nhanh nhưng dễ ra một kiểu giống nhau. 5 skill này giúp Claude thiết kế có gu hơn:
+
+1. Taste Skill: từ một mô tả ngắn dựng ra trang hoàn chỉnh
+2. Impeccable: chỉnh giao diện bằng câu nói và chấm điểm thiết kế
+3. Unslop: rà và sửa giao diện làm vội
+4. Hallmark: mỗi trang một hướng thiết kế riêng
+5. Web Design Guidelines: tìm lỗi tiếp cận và trải nghiệm, chỉ đúng file và dòng
+
+Lưu lại để dùng dần, follow, bình luận và chia sẻ nếu thấy hữu ích nhé.
+
+#ClaudeSkills #ClaudeCode #ThietKeWeb #VibeCoding
