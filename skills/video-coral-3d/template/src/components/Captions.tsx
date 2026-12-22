@@ -70,7 +70,9 @@ export const Captions: React.FC<{ big: string[]; icons: { before: string; icon: 
   if (!c) return null;
   const mode = themeAt(f).ui;
   const out = between(f, c.to - 4, c.to, 0, 1);
-  const size = c.big ? 190 : 108;
+  // từ đinh luôn nằm gọn một dòng: cụm càng dài chữ càng nhỏ
+  const bigChars = c.words.reduce((n, w) => n + w.t.length + 0.6, 0);
+  const size = c.big ? Math.min(190, 930 / (bigChars * 0.56)) : 108;
   return (
     <div
       style={{
