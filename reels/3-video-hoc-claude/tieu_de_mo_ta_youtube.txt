@@ -1,0 +1,13 @@
+TIÊU ĐỀ
+Học Claude bài bản trước 2027 chỉ với 3 video miễn phí từ chính đội ngũ làm ra nó
+
+MÔ TẢ
+Bạn không cần mua khóa học để dùng Claude cho ra hồn. Ba video miễn phí trên YouTube này là đủ để bắt đầu, xem theo đúng thứ tự:
+
+1. Prompting 101: biến một câu yêu cầu sơ sài thành prompt đầy đủ
+2. Mastering Claude Code in 30 minutes: cách người tạo ra Claude Code dùng nó
+3. Claude Code best practices: CLAUDE.md, quản lý ngữ cảnh và quyền
+
+Vừa xem vừa làm thử thì nhớ lâu hơn. Follow, bình luận và chia sẻ nếu thấy hữu ích nhé.
+
+#Claude #ClaudeCode #PromptEngineering

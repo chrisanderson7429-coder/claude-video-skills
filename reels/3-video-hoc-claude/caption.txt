@@ -1,0 +1,5 @@
+Muốn dùng Claude bài bản trước 2027, chỉ cần xem 3 video miễn phí này: Prompting 101, Mastering Claude Code in 30 minutes và Claude Code best practices.
+Cả ba do chính đội ngũ Anthropic hướng dẫn, tổng cộng chưa tới hai tiếng.
+Lưu lại, follow để xem thêm, bình luận video bạn xem đầu tiên và chia sẻ cho bạn bè nhé.
+
+#Claude #ClaudeCode #PromptEngineering
