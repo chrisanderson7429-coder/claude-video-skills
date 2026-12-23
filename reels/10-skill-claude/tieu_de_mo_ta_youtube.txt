@@ -1,0 +1,31 @@
+TIÊU ĐỀ
+Cùng một Claude mà người khác làm được nhiều hơn bạn, 10 skill này là lý do
+
+MÔ TẢ
+Skill là bộ hướng dẫn dạy Claude làm một loại việc cho bài bản. 10 skill đáng thử:
+
+1. Prompt Master: viết câu lệnh cho nhiều công cụ AI
+2. Brag: biến dự án thành video ra mắt
+3. Unslop: chỉnh giao diện làm vội
+4. Planning with Files: giữ Claude đi đúng việc dài
+5. Obsidian Skills: làm việc với kho ghi chú
+6. I Have ADHD: trả lời ngắn, thẳng vào việc
+7. Copywriting: nằm trong bộ skill marketing
+8. Understand Anything: biến code thành bản đồ tương tác
+9. Mem Search: tìm lại việc đã làm ở phiên trước
+10. Skill Creator: tự tạo skill của riêng bạn
+
+Skill có thể chạy lệnh trên máy, bạn nên xem nội dung trước khi cài.
+
+GitHub
+github.com/nidhinjs/prompt-master
+github.com/latent-spaces/brag
+github.com/OthmanAdi/planning-with-files
+github.com/obsidianmd/obsidian-skills
+github.com/ayghri/i-have-adhd
+github.com/coreyhaines31/marketingskills
+github.com/Egonex-AI/Understand-Anything
+github.com/thedotmack/claude-mem
+github.com/anthropics/skills
+
+#ClaudeSkills #ClaudeCode #CongCuAI #GitHub

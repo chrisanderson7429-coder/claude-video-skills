@@ -1,0 +1,12 @@
+Cùng một mô hình Claude, cùng một gói sử dụng, mà có người nhờ nó làm được cả video quảng bá, nhớ được việc từ tuần trước, còn mình thì vẫn ngồi hỏi đáp qua lại. Khác nhau thường không nằm ở mô hình, mà ở chỗ họ cài thêm skill, tức là những bộ hướng dẫn dạy Claude cách làm một loại việc cho bài bản. Đây là 10 skill đáng thử, đều có sẵn trên GitHub.
+Đầu tiên là Prompt Master. Bạn nói ý định, nó viết giúp câu lệnh chuẩn cho gần như mọi công cụ AI, đỡ phải sửa đi sửa lại.
+Thứ 2 là Brag, biến dự án bạn vừa làm thành một video ra mắt ngắn, có nhạc và chuyển động.
+Thứ 3 là Unslop, sửa giao diện làm vội bằng AI cho nhìn như được thiết kế tử tế.
+Thứ 4 là Planning with Files. Nó ghi mục tiêu và tiến độ ra file, nên việc dài đến mấy Claude cũng không quên đang làm gì.
+Thứ 5 là Obsidian Skills, giúp Claude đọc, sửa và sắp xếp kho ghi chú Obsidian của bạn.
+Thứ 6 là I Have ADHD. Tên nghe lạ nhưng ai dùng cũng được, nó bắt Claude trả lời thẳng vào việc, bớt dài dòng.
+Thứ 7 là Copywriting, nằm trong bộ hơn 40 skill marketing, từ viết quảng cáo, trang bán hàng cho đến SEO.
+Thứ 8 là Understand Anything, biến cả đống code thành một bản đồ tương tác để bạn bấm vào xem và đặt câu hỏi, rất hợp khi nhận lại dự án của người khác.
+Thứ 9 là Mem Search, giúp Claude tìm lại những gì hai bên đã làm ở các phiên trước, bạn không phải kể lại từ đầu.
+Cuối cùng là Skill Creator, do chính Anthropic làm. Bạn mô tả một việc hay lặp lại, Claude sẽ đóng gói nó thành skill riêng cho bạn.
+Đừng cài cả 10 một lúc, hãy chọn một hai cái đúng với việc bạn làm hằng ngày. Skill có thể chạy lệnh trên máy, nên nhớ xem qua nội dung trước khi cài. Lưu video lại, follow để xem thêm mẹo dùng AI mỗi ngày, bình luận skill bạn muốn thử đầu tiên, và chia sẻ cho người bạn đang dùng Claude nhé.
