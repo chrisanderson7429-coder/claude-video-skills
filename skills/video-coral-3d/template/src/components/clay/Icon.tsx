@@ -5,7 +5,8 @@ export type IconName =
   | "code" | "cube" | "lock" | "chip" | "spark" | "terminal" | "gift" | "star" | "check" | "download"
   | "plug" | "chat" | "bolt" | "ram" | "cpu" | "gpu" | "search" | "cloud" | "shield" | "infinity"
   | "laptop" | "warn" | "share" | "user" | "layers"
-  | "mouse" | "headset" | "keyboard" | "gamepad" | "battery";
+  | "mouse" | "headset" | "keyboard" | "gamepad" | "battery"
+  | "mic" | "mail" | "calendar" | "phone" | "wifioff" | "key" | "sun" | "film" | "bell" | "trash" | "cart";
 
 const P: Record<IconName, React.ReactNode> = {
   code: <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
@@ -38,6 +39,17 @@ const P: Record<IconName, React.ReactNode> = {
   keyboard: <><rect x="2" y="6" width="20" height="12" rx="2" /><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" /></>,
   gamepad: <><path d="M7 7h10a5 5 0 014.8 6.4l-1 3.4a2.5 2.5 0 01-4.3.8L14.5 16h-5l-2 1.6a2.5 2.5 0 01-4.3-.8l-1-3.4A5 5 0 017 7z" /><path d="M8 10v3M6.5 11.5h3M15.5 11h.01M17.5 12.5h.01" /></>,
   battery: <><rect x="2" y="7" width="17" height="10" rx="2" /><path d="M22 11v2M5 10v4M8 10v4" /></>,
+  mic: <><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0014 0M12 18v4" /></>,
+  mail: <><rect x="2" y="5" width="20" height="14" rx="3" /><path d="M3 7l9 6 9-6" /></>,
+  calendar: <><rect x="3" y="4" width="18" height="17" rx="3" /><path d="M3 10h18M8 2v4M16 2v4" /></>,
+  phone: <><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M11 18h2" /></>,
+  wifioff: <><path d="M2 9a15 15 0 0120 0M5.5 13a10 10 0 0113 0M9 17a5 5 0 016 0M3 3l18 18" /></>,
+  key: <><circle cx="8" cy="15" r="5" /><path d="M11.5 11.5L21 2M17 6l3 3M14 9l2 2" /></>,
+  sun: <><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5" /></>,
+  film: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5" /></>,
+  bell: <path d="M6 17V11a6 6 0 0112 0v6l2 1H4zM10 21h4" />,
+  trash: <path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6" />,
+  cart: <><path d="M2 3h3l3 12h10l3-8H6.5" /><circle cx="9" cy="20" r="1.5" /><circle cx="17" cy="20" r="1.5" /></>,
 };
 
 export const Icon: React.FC<{ name: IconName; size?: number; color?: string; stroke?: number; fill?: string }> = ({ name, size = 40, color = "currentColor", stroke = 2.4, fill = "none" }) => (
