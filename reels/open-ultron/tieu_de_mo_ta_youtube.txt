@@ -1,0 +1,17 @@
+TIÊU ĐỀ
+Gọi một tiếng Ultron là máy tính tự làm việc cho bạn, trợ lý giọng nói miễn phí như trong phim
+
+MÔ TẢ
+Open Ultron là trợ lý giọng nói mã nguồn mở cho Windows, phát triển tiếp từ OpenJarvis của các phòng nghiên cứu tại Stanford.
+
+- Gọi "Ultron" rồi ra lệnh bằng giọng nói
+- Mở ứng dụng, xem thời tiết, nhắc việc, đọc và soạn nháp Gmail
+- Chế độ Pilot tự bấm và gõ trên máy, hỏi lại trước khi gửi, mua hay xóa
+- Chạy không cần mạng được với Ollama, hoặc dùng key miễn phí của NVIDIA cho nhanh
+- Có bản thử nghiệm cho Android
+
+Công cụ có quyền điều khiển máy và đọc thư, bạn nên đọc kỹ phần bảo mật trước khi cài.
+
+Repo: github.com/codeWithNitish01/OpenUltron
+
+#OpenUltron #TroLyAI #MaNguonMo #Windows

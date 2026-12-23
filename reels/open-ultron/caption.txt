@@ -1,0 +1,5 @@
+Gọi một tiếng Ultron là máy tính trả lời, tự mở ứng dụng, đọc thư và nhắc lịch cho bạn.
+Open Ultron miễn phí, mã nguồn mở, phát triển từ OpenJarvis và có thể chạy không cần mạng với mô hình cục bộ.
+Lưu lại, follow để xem thêm, bình luận việc bạn muốn giao cho nó và chia sẻ cho bạn bè nhé.
+
+#OpenUltron #TroLyAI #MaNguonMo #Windows
