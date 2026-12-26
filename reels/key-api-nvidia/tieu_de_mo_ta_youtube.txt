@@ -1,0 +1,19 @@
+TIÊU ĐỀ
+Hết token giữa chừng khi code với AI, một key miễn phí của NVIDIA có thể cứu bạn
+
+MÔ TẢ
+Cách lấy key API miễn phí của NVIDIA và gắn vào công cụ viết code.
+
+1. Tạo tài khoản tại build.nvidia.com
+2. Chọn mô hình như GLM, Kimi hoặc Nemotron
+3. Tạo API key, không cần thẻ tín dụng
+
+Địa chỉ API theo chuẩn OpenAI
+https://integrate.api.nvidia.com/v1
+
+Lưu ý
+- Claude Code cần thêm một lớp trung gian do cộng đồng phát triển
+- Gói miễn phí giới hạn tốc độ, chỉ hợp để học và thử nghiệm
+- Không gửi dữ liệu nhạy cảm, điều kiện sử dụng có thể thay đổi
+
+#NVIDIA #APIMienPhi #ClaudeCode #LapTrinh

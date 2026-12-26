@@ -1,0 +1,5 @@
+Hết token hay ngại hóa đơn API thì thử key miễn phí của NVIDIA, một key gọi được GLM, Kimi, Nemotron.
+Lấy trong 3 bước, không cần thẻ, nhưng có giới hạn tốc độ và chỉ hợp để học, thử nghiệm.
+Lưu lại, follow để xem thêm, bình luận mô hình bạn muốn thử và chia sẻ cho bạn bè nhé.
+
+#NVIDIA #APIMienPhi #ClaudeCode #LapTrinh
