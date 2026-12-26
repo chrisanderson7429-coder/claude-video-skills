@@ -10,6 +10,7 @@ import { Video as SkVideo, DEF as SKILLWEB } from "./videos/skillweb/Video";
 import { Video as UlVideo, DEF as ULTRON } from "./videos/ultron/Video";
 import { Video as GkVideo, DEF as GPUIKIT } from "./videos/gpuikit/Video";
 import { Video as NkVideo, DEF as NVIDIAKEY } from "./videos/nvidiakey/Video";
+import { VideoV2 as Nk2Video, DEF_V2 as NVIDIAKEY2 } from "./videos/nvidiakey/Opening";
 import { themeSchema, VideoDef } from "./components/VideoShell";
 import { msToF } from "./lib";
 import { FPS, W, H } from "./theme";
@@ -31,6 +32,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Ultron" component={UlVideo} durationInFrames={lengthOf(ULTRON)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     <Composition id="GpuiKit" component={GkVideo} durationInFrames={lengthOf(GPUIKIT)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     <Composition id="NvidiaKey" component={NkVideo} durationInFrames={lengthOf(NVIDIAKEY)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
+    <Composition id="NvidiaKeyV2" component={Nk2Video} durationInFrames={lengthOf(NVIDIAKEY2)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     {/* Công cụ canh miệng/mắt cho ảnh pose mới (xem POSES.md) */}
     <Composition id="CanhMieng" component={MouthCalib} durationInFrames={30} fps={FPS} width={IMG_W} height={IMG_H} schema={calibSchema} defaultProps={calibDefaults} />
   </>
