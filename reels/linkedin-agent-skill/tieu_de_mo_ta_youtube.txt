@@ -1,0 +1,24 @@
+TIÊU ĐỀ
+Mở LinkedIn ra là bí ý tưởng, 11 trợ lý trong Claude giúp bạn đăng bài đều mà vẫn ra chất mình
+
+MÔ TẢ
+LinkedIn Agent Skill là bộ 11 skill miễn phí cho Claude, hỗ trợ làm nội dung và xây hồ sơ trên LinkedIn.
+
+1. Post: viết bài từ một ý tưởng
+2. Comment: bình luận bài người khác
+3. Reply: trả lời bình luận dưới bài của bạn
+4. Profile: chấm và viết lại hồ sơ
+5. Plan: lịch cả tuần
+6. Human: bớt mùi AI
+7. Carousel: bài dạng lướt trang
+8. Repurpose: một video thành nhiều bài
+9. DM: lời mời và tin nhắn mở đầu
+10. Inbox: phân loại hộp thư
+11. Audit: xem lại bài đã đăng
+
+Skill không tự đăng, bạn duyệt rồi tự dán lên. Chạy trong Claude Code cần gói Claude trả phí.
+
+GitHub
+github.com/Jakeschincariol/linkedin-agent-skill
+
+#ClaudeSkills #LinkedIn #ThuongHieuCaNhan #LamNoiDung
