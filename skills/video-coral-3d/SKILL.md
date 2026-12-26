@@ -70,6 +70,7 @@ Chủ đề khác máy tính thì vẽ thêm vật thể mới trong `clay/` the
 
 ## Lưu ý kỹ thuật
 
+- **Render bản gửi đi bằng `bash scripts/render-safe.sh <Id> <ra.mp4> <bundle> [trình duyệt]`**, không dùng `remotion render --concurrency=4`: nhiều tab trong một trình duyệt làm vài khung bị chụp lúc vẽ dở (mất vật, bị cắt ngang đúng 1 khung). Script chia phần chạy song song, mỗi trình duyệt một tab. Muốn kiểm: render hai lần cùng một đoạn rồi `node scripts/flicker.mjs a.mp4 b.mp4`, phải ra "SẠCH".
 - `q("cụm từ")` lấy lần xuất hiện đầu tiên, không phân biệt hoa thường: "Đây là" khớp cả trong "ở đây là". Cảnh trống bất thường thì kiểm tra chỗ này trước, dùng `q("Đây là", 1)` cho lần thứ hai.
 - Mọi chuyển động dựa trên `useCurrentFrame()`. Không dùng CSS `transition`/`animation`.
 - Toạ độ tuyệt đối theo khung 1080×1920. Vật thể giữ trong y≈560–1360, x≈60–1020.

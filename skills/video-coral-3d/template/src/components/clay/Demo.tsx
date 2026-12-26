@@ -97,11 +97,11 @@ export const BillOut: React.FC<{ title: string; open: number; rows: [string, num
   return (
     <div style={{ position: "relative", width: 760, height: 800 }}>
       <div style={{ ...abs(20, 470, 720, 330), borderRadius: 34, background: shade(C.accent, -0.3) }} />
-      <div style={{ ...abs(20, 470, 720, 220), transformOrigin: "50% 0", transform: `perspective(1200px) rotateX(${flap}deg)`, clipPath: "polygon(0 0, 100% 0, 50% 100%)", background: shade(C.accent, flap > 90 ? -0.2 : 0.1), zIndex: flap > 90 ? 0 : 4 }} />
-      <div style={{ ...abs(90, 0, 580, 780), clipPath: "inset(-60px -60px 60px -60px)", zIndex: 1 }}>
-        <div style={{ ...abs(0, 480 * (1 - up), 580, 660), ...cream(28), padding: "30px 38px", boxSizing: "border-box" }}>
+      <div style={{ ...abs(20, 470, 720, 220), transformOrigin: "50% 0", transform: `scaleY(${Math.cos((flap * Math.PI) / 180)})`, clipPath: "polygon(0 0, 100% 0, 50% 100%)", background: shade(C.accent, flap > 90 ? -0.2 : 0.1), zIndex: flap > 90 ? 0 : 4 }} />
+      <div style={{ ...abs(30, -60, 700, 780), overflow: "hidden", zIndex: 1 }}>
+        <div style={{ ...abs(60, 60 + 480 * (1 - up), 580, 660), ...cream(28), padding: "30px 38px", boxSizing: "border-box" }}>
           <div style={{ ...row, gap: 18, ...big(48) }}><Icon name="cloud" size={62} color={C.accentDeep} />{title}</div>
-          {rows.map(([t, v], k) => <div key={t} style={{ ...row, justifyContent: "space-between", height: 74, marginTop: k ? 6 : 22, borderRadius: 18, padding: "0 20px", background: C.accentSoft, ...big(36), opacity: f >= at(k) ? 1 : 0, translate: `${(1 - popIn(f, at(k), 12)) * (k % 2 ? 300 : -300)}px 0` }}><span>{t}</span><span>{v}$</span></div>)}
+          {rows.map(([t, v], k) => <div key={t} style={{ ...row, justifyContent: "space-between", height: 74, position: "relative", left: f >= at(k) ? (1 - popIn(f, at(k), 12)) * (k % 2 ? 300 : -300) : 0, visibility: f >= at(k) ? "visible" : "hidden", marginTop: k ? 6 : 22, borderRadius: 18, padding: "0 20px", background: C.accentSoft, ...big(36) }}><span>{t}</span><span>{v}$</span></div>)}
         </div>
       </div>
       <div style={{ ...abs(20, 470, 720, 330), borderRadius: 34, background: `linear-gradient(180deg, ${C.accent}, ${C.accentDeep})`, clipPath: "polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%)", zIndex: 2 }} />
