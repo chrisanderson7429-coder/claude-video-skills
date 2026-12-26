@@ -1,0 +1,17 @@
+TIÊU ĐỀ
+App máy tính nặng nề vì chạy cả một trình duyệt, GPUI Kit giúp bạn làm app Rust nhẹ và mượt
+
+MÔ TẢ
+GPUI Kit là bộ khung mã nguồn mở để làm ứng dụng máy tính bằng Rust, vẽ giao diện bằng GPU.
+
+- Hơn 75 thành phần giao diện dùng ngay
+- Bảng dữ liệu cuộn qua hàng trăm nghìn dòng
+- Bố cục panel kéo thả, chia cửa sổ
+- Trình soạn code ổn định ở 200 nghìn dòng
+- Chạy trên macOS, Windows, Linux và WebAssembly
+- Được dùng để xây ứng dụng thương mại Longbridge Pro
+
+Repo: github.com/longbridge/gpui-kit
+Tài liệu: gpui-kit.com
+
+#GPUIKit #RustLang #LapTrinh #MaNguonMo

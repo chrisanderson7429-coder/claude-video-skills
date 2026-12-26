@@ -1,0 +1,5 @@
+Làm app máy tính bằng Rust mà không phải tự vẽ từng cái nút, đã có GPUI Kit.
+Hơn 75 thành phần, bảng dữ liệu lớn, trình soạn code và chạy được trên macOS, Windows, Linux lẫn web.
+Lưu lại, follow để xem thêm, bình luận app bạn muốn làm và chia sẻ cho bạn đang học Rust nhé.
+
+#GPUIKit #RustLang #LapTrinh #MaNguonMo
