@@ -1,0 +1,9 @@
+Làm YouTube một mình thì việc quay chỉ là một phần. Còn phải nghĩ ý tưởng, viết kịch bản, đặt tiêu đề, trả lời bình luận, rồi nhìn số liệu mà không hiểu vì sao người ta bỏ đi giữa chừng. Nhiều người nói đang để Claude lo kênh YouTube, nhưng ít ai chỉ rõ làm thế nào. Có một bộ skill miễn phí tên YouTube Agent Skill, gồm 11 trợ lý, mỗi trợ lý lo một việc. Cài đặt chỉ cần mở Claude, chọn tab Code, dán link GitHub rồi bảo cài giúp.
+Đầu tiên là Viral, tìm trong ngách của bạn những video vượt xa mức bình thường của chính kênh đó, để bạn chọn đề tài.
+Thứ 2 là Script, gợi ý 5 câu mở đầu, chấm điểm rồi viết luôn kịch bản.
+Thứ 3 là Package, chỉnh tiêu đề và ý tưởng ảnh bìa thành một cặp, không bị lặp ý.
+Thứ 4 là Edit, đọc bản chép lời và chỉ chỗ nào nên cắt. Thứ 5 là Shorts, tìm những đoạn ngắn hay nằm sẵn trong video dài. Thứ 6 là Chapters, chia mốc thời gian cho video.
+Thứ 7 là SEO, viết mô tả và thẻ. Thứ 8 là Comment, phân loại bình luận và soạn câu trả lời theo giọng của bạn. Thứ 9 là Plan, xếp lịch đăng vừa với thời gian bạn có. Thứ 10 là Audit, soi cả kênh rồi chỉ ra một việc cần sửa nhất.
+Cuối cùng, cũng là cái đáng cài nhất, Retention. Bạn vào YouTube Studio, mở phần phân tích của video, tải file giữ chân khán giả về, đưa cho nó kèm bản chép lời. Nó chỉ đúng giây người xem rời đi và lúc đó bạn đang nói gì.
+Có hai việc nó không làm. Nó không tự đăng video, bạn vẫn phải bấm nút. Và nó không dựng video, muốn vậy bạn có thể thử HyperFrames, một công cụ mã nguồn mở giúp Claude biến kịch bản thành video động. Bộ skill thì miễn phí, nhưng bạn vẫn cần gói Claude trả phí.
+Lưu video lại để cài thử, follow để xem thêm công cụ AI cho người làm nội dung, bình luận việc bạn muốn giao cho AI nhất, và chia sẻ cho người bạn đang làm YouTube nhé.

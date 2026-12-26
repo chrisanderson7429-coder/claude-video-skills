@@ -1,0 +1,28 @@
+TIÊU ĐỀ
+Người xem bỏ đi ở giây nào, 11 trợ lý miễn phí trong Claude giúp bạn làm YouTube đỡ cực
+
+MÔ TẢ
+YouTube Agent Skill là bộ 11 skill cho Claude, hỗ trợ làm kênh YouTube.
+
+1. Viral: tìm đề tài đang bật trong ngách
+2. Script: câu mở đầu và kịch bản
+3. Package: tiêu đề và ảnh bìa
+4. Edit: chỗ nên cắt
+5. Shorts: đoạn ngắn từ video dài
+6. Chapters: mốc thời gian
+7. SEO: mô tả và thẻ
+8. Comment: trả lời bình luận
+9. Plan: lịch đăng
+10. Audit: soi cả kênh
+11. Retention: chỉ đúng giây người xem rời đi
+
+Lấy file giữ chân khán giả
+YouTube Studio, chọn video, Phân tích, Mức độ tương tác, biểu đồ giữ chân khán giả, nút tải xuống
+
+Bộ skill miễn phí nhưng cần gói Claude trả phí. Skill không tự đăng và không dựng video.
+
+GitHub
+github.com/Jakeschincariol/youtube-agent-skill
+github.com/heygen-com/hyperframes
+
+#ClaudeSkills #YouTube #LamNoiDung #ClaudeCode
