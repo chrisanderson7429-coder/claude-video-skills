@@ -1,0 +1,11 @@
+Bạn muốn làm một đoạn hoạt hình cho video của mình, nhưng không biết vẽ, chưa từng đụng vào phần mềm dựng chuyển động, còn thuê người làm thì tốn cả tiền lẫn thời gian. Giờ bạn có thể giao việc đó cho Claude. Chỉ cần cài đúng skill, Claude sẽ viết code để vẽ, cho hình chuyển động rồi xuất thành video. Đây là 9 skill làm animation, mỗi cái một phong cách riêng, đều có trên GitHub.
+Đầu tiên là HandDraw, làm video kiểu bàn tay vẽ trên bảng trắng, rất hợp để giải thích kiến thức.
+Thứ 2 là Claude Animation Base, bộ khởi đầu để làm hoạt hình nhân vật. Claude tự phác phân cảnh, dựng từng cảnh rồi xem lại để sửa.
+Thứ 3 là Claude Drawing, cho Claude vẽ bằng code với hơn 80 phong cách, từ tranh thủy mặc đến sơn dầu, không cần mô hình tạo ảnh.
+Thứ 4 là Anidoodle, làm tranh vẽ tay, phim ngắn và video giải thích, cả hình lẫn âm thanh đều viết bằng code.
+Thứ 5 là Motion, biến một tấm ảnh hoặc một câu mô tả thành video kiểu cắt dán báo cũ. Cái này dùng thêm dịch vụ tạo ảnh và video nên có thể tốn phí.
+Thứ 6 là Motion Design Skills, dạy Claude những nền tảng của chuyển động như nhịp, độ nhanh chậm, chữ, màu và bố cục.
+Thứ 7 là Manim Skill, làm hoạt hình toán học theo kiểu kênh 3Blue1Brown, để đồ thị và công thức tự chạy ra trước mắt.
+Thứ 8 là JavaScript Animation, gói cả đoạn phim vào một file HTML, không cần ảnh hay khóa API, nhạc cũng được tạo bằng code.
+Cuối cùng là Huashu Art Motion, biến các phong cách hội họa thành tranh chuyển động, phần hướng dẫn chủ yếu viết bằng tiếng Trung.
+Mẹo là hãy chọn theo nội dung. Giải thích kiến thức thì dùng HandDraw hoặc Manim, kể chuyện thì dùng nhân vật hoạt hình, còn muốn đẹp kiểu nghệ thuật thì thử Claude Drawing hay Huashu. Đa số chạy trên máy bạn, nên cần cài thêm vài công cụ như Node hoặc Python. Lưu video lại, follow để xem thêm công cụ AI hay mỗi ngày, bình luận phong cách bạn thích nhất, và chia sẻ cho người bạn đang làm video nhé.

@@ -1,0 +1,28 @@
+TIÊU ĐỀ
+Không biết vẽ vẫn làm được hoạt hình, 9 skill để Claude tự dựng animation cho video của bạn
+
+MÔ TẢ
+Cài đúng skill, Claude viết code để vẽ, tạo chuyển động và xuất thành video.
+
+1. HandDraw: hoạt hình bảng trắng
+2. Claude Animation Base: hoạt hình nhân vật
+3. Claude Drawing: vẽ bằng code nhiều phong cách
+4. Anidoodle: tranh vẽ tay và phim ngắn
+5. Motion: video kiểu cắt dán báo cũ, có thể tốn phí dịch vụ
+6. Motion Design Skills: nền tảng chuyển động
+7. Manim Skill: hoạt hình toán học
+8. JavaScript Animation: phim trong một file HTML
+9. Huashu Art Motion: hội họa chuyển động
+
+GitHub
+github.com/ToBeWin/HandDraw-Skill
+github.com/JohnHeibel/ClaudeAnimationBase
+github.com/cloveric/claude-drawing-skill
+github.com/alexgreensh/anidoodle
+github.com/LunaAI519/motion-skill
+github.com/iart-ai/motion-design-skills
+github.com/adithya-s-k/manim_skill
+github.com/iart-ai/javascript-animation-skills
+github.com/alchaincyf/huashu-art-motion
+
+#ClaudeSkills #Animation #ClaudeCode #LamVideo
