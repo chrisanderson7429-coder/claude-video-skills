@@ -1,0 +1,5 @@
+Mệt vì ngồi mò từng khách hàng, hãy để AI tìm doanh nghiệp phù hợp và soạn thư riêng cho từng người.
+Sellbird mã nguồn mở, chạy trên máy bạn với gói Claude có sẵn, và không gửi gì khi bạn chưa duyệt.
+Lưu lại, follow để xem thêm, bình luận ngành bạn đang bán và chia sẻ cho bạn đang khởi nghiệp nhé.
+
+#Sellbird #AIAgent #TimKhachHang #ClaudeCode

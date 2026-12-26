@@ -1,0 +1,21 @@
+TIÊU ĐỀ
+Ngồi mò khách hàng đến mệt, công cụ này để Claude tìm khách và soạn thư chào hàng thay bạn
+
+MÔ TẢ
+Sellbird là công cụ mã nguồn mở chạy trên máy của bạn, dùng Claude Code hoặc Codex.
+
+- Tìm doanh nghiệp phù hợp trên OpenStreetMap
+- Đọc website để biết ai đang cần bạn
+- Tìm người quyết định và kiểm tra email
+- Soạn thư riêng cho từng người, bạn duyệt rồi mới gửi
+- Đọc phản hồi, soạn câu trả lời, dừng ngay khi người ta từ chối
+
+Chi phí
+Phần mềm miễn phí, nhưng cần gói Claude Pro, Max hoặc ChatGPT, hộp thư gửi và công cụ kiểm tra email.
+
+Lưu ý pháp lý
+Tại Việt Nam, email quảng cáo gửi khi chưa được người nhận đồng ý bị coi là thư rác theo Nghị định 91/2020. Hãy kiểm tra quy định nơi bạn gửi. Nội dung chỉ để tham khảo, không phải tư vấn pháp lý.
+
+Repo: github.com/ethanplusai/sellbird
+
+#Sellbird #AIAgent #TimKhachHang #ClaudeCode
