@@ -7,6 +7,7 @@ import { Stage, WipeEdge } from "./Stage";
 import { Captions } from "./Captions";
 import { Character, PoseCue } from "./Character";
 import { Handle, Hud, HudItem } from "./Chrome";
+import { HookCam, HookDef } from "./Hook";
 import { IconName } from "./clay/Icon";
 import { modeOf, sceneStart, setModes, SceneProps } from "../scenes/common";
 import { paraEnd, setTimeline, Word } from "../lib";
@@ -43,6 +44,8 @@ export type VideoDef = {
   /** nhạc nền trong public/ (vd "strata/music.mp3"), volume 0..1; để trống = không nhạc */
   music?: { src: string; volume: number } | null;
   tail: number;
+  /** máy quay cho cảnh mở đầu (cảnh 0): bắt buộc với video mới để đoạn đầu không bị tĩnh */
+  hook?: () => HookDef;
 };
 
 /** Nạp mốc thời gian + lịch nền của video trước khi vẽ (gọi ở đầu component và trong calculateMetadata). */
@@ -55,6 +58,7 @@ export const VideoShell: React.FC<ThemeProps & { def: VideoDef }> = ({ mauNhan, 
   const POSES = React.useMemo(def.poses, [def]);
   const HUD = React.useMemo(def.hud, [def]);
   const sfx = React.useMemo(() => def.sfx(HUD), [def, HUD]);
+  const hook = React.useMemo(() => def.hook?.(), [def]);
   const n = def.scenes.length;
   return (
     <AbsoluteFill>
@@ -64,7 +68,7 @@ export const VideoShell: React.FC<ThemeProps & { def: VideoDef }> = ({ mauNhan, 
         const to = p + 1 < n ? sceneStart(p + 1) : paraEnd(p) + def.tail;
         return (
           <Sequence key={p} from={from} durationInFrames={to - from} name={`Cảnh ${p + 1}`}>
-            <SceneFrame dur={to - from}><Scene mode={modeOf(p)} dur={to - from} /></SceneFrame>
+            <SceneFrame dur={to - from}>{p === 0 && hook ? <HookCam def={hook}><Scene mode={modeOf(p)} dur={to - from} /></HookCam> : <Scene mode={modeOf(p)} dur={to - from} />}</SceneFrame>
           </Sequence>
         );
       })}
