@@ -1,0 +1,20 @@
+TIÊU ĐỀ
+Chán thanh taskbar cũ của Windows 11, một file hơn 4 MB giúp máy đẹp hẳn mà vẫn nhẹ
+
+MÔ TẢ
+Smooth là phần mềm mã nguồn mở thay taskbar, Start menu, Alt Tab và cài đặt nhanh trên Windows 11 x64.
+
+Tải tại trang phát hành chính thức
+github.com/fursonek/smooth/releases/latest
+
+Mở PowerShell tại thư mục chứa file
+.\smooth.exe --try        chạy thử cạnh taskbar cũ
+.\smooth.exe --quit       thoát
+.\smooth.exe --install    cài vào máy
+.\smooth.exe --restore    lấy lại taskbar
+.\smooth.exe --uninstall  gỡ bỏ
+
+Lưu ý
+Phần mềm còn ở giai đoạn đầu và file chưa ký số. Đừng tắt trình diệt virus để cài. Số đo RAM khoảng 25 MB là của tác giả với một màn hình, máy bạn có thể khác.
+
+#Windows11 #Smooth #MaNguonMo #MeoMayTinh
