@@ -1,0 +1,8 @@
+Dùng Claude mỗi ngày mà lúc nào cũng phải giải thích lại từ đầu, nhờ làm video thì nó chỉ đưa kịch bản, nhờ vào web lấy thông tin thì nó bảo bạn tự làm đi. Nhiều khi không phải Claude kém, mà là bạn chưa trang bị đồ nghề cho nó. Skill là những thư mục hướng dẫn dạy Claude làm tốt một việc cụ thể. Ngoài kia có hàng nghìn skill, chọn cái nào cho đỡ mất công? Đây là 5 skill được cài nhiều bậc nhất trên bảng xếp hạng Skills.sh, tính chung cho nhiều công cụ AI, và cái đứng đầu có gần 5 triệu lượt cài.
+Đầu tiên là Grill Me, khoảng 1,7 triệu lượt. Bạn đưa ý tưởng kinh doanh hay kế hoạch vào, nó hỏi dồn từng câu, bắt bạn làm rõ khách là ai, vì sao họ trả tiền, để lộ ra lỗ hổng trước khi bạn đổ tiền vào.
+Thứ 2 là HyperFrames của HeyGen, khoảng 2 triệu lượt. Bạn mô tả video muốn làm, Claude viết thành mã rồi xuất ra video chuyển động, từ quảng cáo sản phẩm đến bài giảng giải thích. Máy cần có Node.js và FFmpeg.
+Thứ 3 là Design Mobile Apps, hơn 2 triệu lượt. Bạn kể ý tưởng ứng dụng, nó thiết kế các màn hình điện thoại. Lưu ý skill này chạy qua dịch vụ Sleek, bản miễn phí chỉ thử được khoảng một lần, dùng lâu dài phải trả phí.
+Thứ 4 là Agent Browser của Vercel, hơn 2 triệu lượt. Nó cho Claude tự điều khiển trình duyệt, mở trang, bấm nút, điền biểu mẫu, lấy dữ liệu. Nhớ kiểm tra kỹ trước khi để nó thao tác trên tài khoản thật.
+Cuối cùng, đứng đầu bảng là Find Skills, gần 5 triệu lượt. Bạn chỉ cần nói mình muốn làm gì, nó đi tìm skill phù hợp, gợi ý rồi cài giúp. Cài cái này trước là sau đó đỡ phải tự mò.
+Nhớ rằng skill lấy trên mạng cũng là thứ chạy trên máy bạn, nên xem rõ nguồn rồi hãy cài.
+Lưu video lại để cài dần, follow để xem thêm công cụ AI hay, bình luận skill bạn muốn thử đầu tiên, và chia sẻ cho người bạn đang dùng Claude nhé.

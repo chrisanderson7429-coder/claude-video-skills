@@ -1,0 +1,24 @@
+TIÊU ĐỀ
+Claude làm chưa tới đâu có thể vì thiếu đồ nghề, đây là 5 skill được cài nhiều bậc nhất
+
+MÔ TẢ
+5 skill được cài nhiều trên Skills.sh, số lượt tính chung cho nhiều công cụ AI.
+
+1. Grill Me: chất vấn ý tưởng và kế hoạch
+github.com/mattpocock/skills
+
+2. HyperFrames: làm video từ mô tả
+github.com/heygen-com/hyperframes
+
+3. Design Mobile Apps: thiết kế màn hình ứng dụng, cần tài khoản Sleek
+github.com/sleekdotdesign/agent-skills
+
+4. Agent Browser: cho AI điều khiển trình duyệt
+github.com/vercel-labs/agent-browser
+
+5. Find Skills: tìm và cài skill theo nhu cầu
+github.com/vercel-labs/skills
+
+Số lượt cài thay đổi theo thời gian. Xem kỹ nguồn trước khi cài bất kỳ skill nào.
+
+#ClaudeSkills #ClaudeCode #AIAgent #CongCuAI
