@@ -1,0 +1,19 @@
+TIÊU ĐỀ
+Đừng vội xuống tiền theo cảm tính, hãy để AI thử chiến lược giao dịch bằng tiền giả trước
+
+MÔ TẢ
+Cách dùng Codex với GPT-6.3 Astra để nghiên cứu cổ phiếu và kiểm tra chiến lược.
+
+1. Bật chế độ Persistent
+2. Phân tích biến động 24 giờ của một mã
+3. Tạo 5 chiến lược và chạy thử trên dữ liệu cũ
+4. Dùng cuộc trò chuyện thứ hai để soi lỗi
+5. Chạy 2 chiến lược tốt nhất trên tài khoản giả lập Alpaca
+
+Câu lệnh cho người kiểm tra
+Bạn là người kiểm tra. Không sửa bất cứ thứ gì và không tin kết quả cũ. Hãy chạy lại từng chiến lược, loại cái nào dùng dữ liệu tương lai, bỏ qua phí và trượt giá, hoặc có quá ít lệnh.
+
+Lưu ý
+Nội dung chỉ để học tập, không phải lời khuyên đầu tư. Kết quả chạy thử không đảm bảo lợi nhuận. Người ở Việt Nam cần tìm hiểu quy định ngoại hối trước khi nghĩ đến tiền thật.
+
+#ChatGPT #Codex #BacktestChungKhoan #AIAgent
