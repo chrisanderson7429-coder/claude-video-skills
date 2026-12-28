@@ -13,6 +13,7 @@ import { Video as NkVideo, DEF as NVIDIAKEY } from "./videos/nvidiakey/Video";
 import { VideoV2 as Nk2Video, DEF_V2 as NVIDIAKEY2 } from "./videos/nvidiakey/Opening";
 import { Video as SbVideo, DEF as SELLBIRD } from "./videos/sellbird/Video";
 import { Video as SmVideo, DEF as SMOOTH } from "./videos/smooth/Video";
+import { Video as StVideo, DEF as STOCKTEST } from "./videos/stocktest/Video";
 import { themeSchema, VideoDef } from "./components/VideoShell";
 import { msToF } from "./lib";
 import { FPS, W, H } from "./theme";
@@ -37,6 +38,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="NvidiaKeyV2" component={Nk2Video} durationInFrames={lengthOf(NVIDIAKEY2)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     <Composition id="Sellbird" component={SbVideo} durationInFrames={lengthOf(SELLBIRD)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     <Composition id="Smooth" component={SmVideo} durationInFrames={lengthOf(SMOOTH)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
+    <Composition id="StockTest" component={StVideo} durationInFrames={lengthOf(STOCKTEST)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     {/* Công cụ canh miệng/mắt cho ảnh pose mới (xem POSES.md) */}
     <Composition id="CanhMieng" component={MouthCalib} durationInFrames={30} fps={FPS} width={IMG_W} height={IMG_H} schema={calibSchema} defaultProps={calibDefaults} />
   </>
