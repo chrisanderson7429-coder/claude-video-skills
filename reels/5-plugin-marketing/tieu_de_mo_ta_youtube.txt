@@ -1,0 +1,25 @@
+TIÊU ĐỀ
+Bán hàng một mình mà ôm cả marketing đến đuối, 5 plugin Claude miễn phí này đỡ bạn phần nặng nhất
+
+MÔ TẢ
+5 plugin cho Claude hỗ trợ tìm khách, làm nội dung, SEO và quảng cáo.
+
+1. Sellbird: tìm khách và soạn thư chào hàng
+github.com/ethanplusai/sellbird
+
+2. LinkedIn Skills: viết bài và lên lịch
+github.com/sergebulaev/linkedin-skills
+
+3. GEO SEO: tối ưu cho tìm kiếm bằng AI
+github.com/zubair-trabzada/geo-seo-claude
+
+4. Claude Ads (Paid Ads): soi tài khoản quảng cáo
+github.com/AgriciDaniel/claude-ads
+
+5. Claude SEO: kiểm tra website và ưu tiên việc cần sửa
+github.com/AgriciDaniel/claude-seo
+
+Lưu ý
+Plugin miễn phí nhưng cần gói Claude trả phí, một số tính năng cần dịch vụ ngoài. Tại Việt Nam, hãy xin phép người nhận trước khi gửi email quảng cáo.
+
+#ClaudeAI #Marketing #KinhDoanhNho #SEO

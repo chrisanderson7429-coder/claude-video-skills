@@ -1,0 +1,8 @@
+Bán hàng một mình hay đội chỉ vài người thì marketing là việc bị bỏ dở nhiều nhất. Muốn có khách phải đi tìm, muốn có người biết phải đăng bài, website thì không ai tìm thấy, còn tiền quảng cáo cứ trôi đi mà chẳng rõ lãng phí ở đâu. Thuê đủ người thì không kham nổi. Có 5 plugin miễn phí cho Claude đỡ được phần lớn việc tay chân đó, còn quyết định vẫn là bạn.
+Đầu tiên là Sellbird, chuyên tìm khách. Bạn chọn thành phố và ngành, nó tìm doanh nghiệp, đọc website rồi soạn thư riêng cho từng nơi, bạn duyệt mới gửi. Ở Việt Nam nhớ xin phép người nhận trước, vì gửi thư quảng cáo khi chưa được đồng ý bị coi là thư rác.
+Thứ 2 là LinkedIn Skills, gồm 12 skill viết bài, bình luận, trả lời theo giọng của bạn và lên kế hoạch cả tuần. Mọi thứ chờ bạn đồng ý rồi mới đăng.
+Thứ 3 là GEO SEO, lo cho tìm kiếm bằng AI. Nó kiểm tra bot của AI có đọc được website không và nên sửa gì để dễ được trích dẫn. Không ai dám chắc ChatGPT sẽ giới thiệu bạn, nhưng web không đọc được thì chắc chắn mất cơ hội.
+Thứ 4 là Claude Ads, nay đổi tên thành Paid Ads. Bạn đưa file xuất từ tài khoản quảng cáo, nó chỉ ra chỗ đang chạy tốt, chỗ hỏng, chỗ đốt tiền, sâu nhất là Google và Meta. Mặc định nó không tự sửa gì trên tài khoản.
+Thứ 5 là Claude SEO, với 30 skill con, quét toàn bộ website rồi đưa danh sách việc cần làm theo thứ tự ưu tiên để lên hạng Google.
+Plugin miễn phí nhưng bạn vẫn cần gói Claude trả phí, và nên cài từng cái theo đúng chỗ mình đang yếu.
+Lưu video lại để cài dần, follow để xem thêm cách dùng AI cho kinh doanh nhỏ, bình luận việc marketing bạn đang ngại nhất, và chia sẻ cho người bạn đang tự bán hàng nhé.
