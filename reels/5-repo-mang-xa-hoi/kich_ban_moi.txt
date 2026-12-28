@@ -1,0 +1,8 @@
+Làm nội dung mạng xã hội mệt nhất không phải lúc quay, mà là ngồi nghĩ hôm nay đăng gì, viết xong thì đọc như máy, dựng video mất cả buổi, rồi lại mở từng ứng dụng để đăng, đến tối chẳng biết bài nào hiệu quả. Một người ôm hết từng đó việc thì sớm muộn cũng đuối. Trên GitHub có 5 repo miễn phí ghép lại thành một dây chuyền cùng Claude, từ tìm ý tưởng đến rút kinh nghiệm, còn bạn là người duyệt cuối.
+Đầu tiên là Last30Days. Bạn gõ một chủ đề, nó lục xem 30 ngày qua người ta đang bàn gì trên Reddit, YouTube, TikTok và nhiều nơi khác, rồi xếp theo mức tương tác thật. Một số nguồn như X hay TikTok cần đăng nhập hoặc khóa riêng.
+Thứ 2 là Humanizer, gọt những cụm từ máy móc trong bài và bắt chước giọng từ đoạn văn mẫu của bạn. Lưu ý nó được làm cho tiếng Anh, viết tiếng Việt thì bạn phải đọc soát lại.
+Thứ 3 là HyperFrames của HeyGen. Bạn đưa đoạn quay sẵn hoặc chỉ mô tả ý tưởng, nó dựng video, thêm đồ họa chuyển động, âm thanh và phụ đề.
+Thứ 4 là Postiz, công cụ lên lịch đăng cho Instagram, YouTube, TikTok, LinkedIn, X và nhiều kênh khác. Tự cài thì không mất phí bản quyền, nhưng cần máy chủ và phải tự xin quyền với từng nền tảng. Ngại thì dùng bản trả phí của họ.
+Thứ 5 là Instagram Agent Skill, gồm 13 skill. Bạn chụp số liệu bài đã đăng đưa vào, nó chỉ ra bài nào ăn, bài nào hụt, vì sao, rồi xếp kế hoạch tuần sau.
+Đừng cài cả 5 một lúc. Kẹt ở khâu nào thì cài công cụ cho khâu đó trước, và muốn chạy cùng Claude Code thì bạn vẫn cần gói trả phí.
+Lưu video lại để cài dần, follow để xem thêm công cụ AI cho người làm nội dung, bình luận khâu bạn đang đuối nhất, và chia sẻ cho người bạn đang một mình làm kênh nhé.

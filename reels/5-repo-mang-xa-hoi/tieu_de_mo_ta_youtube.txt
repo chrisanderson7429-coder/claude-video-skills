@@ -1,0 +1,25 @@
+TIÊU ĐỀ
+Một mình làm kênh đến đuối, 5 repo miễn phí này cùng Claude đỡ bạn từ ý tưởng đến đăng bài
+
+MÔ TẢ
+5 repo ghép thành quy trình làm nội dung mạng xã hội cùng Claude.
+
+1. Last30Days: tìm chủ đề đang được bàn
+github.com/mvanhorn/last30days-skill
+
+2. Humanizer: bớt giọng máy móc, chủ yếu cho tiếng Anh
+github.com/blader/humanizer
+
+3. HyperFrames: dựng video
+github.com/heygen-com/hyperframes
+
+4. Postiz: lên lịch đăng bài
+github.com/gitroomhq/postiz-app
+
+5. Instagram Agent Skill: đọc số liệu và lên kế hoạch
+github.com/Jakeschincariol/instagram-agent-skill
+
+Lưu ý
+Mã nguồn miễn phí nhưng có thể tốn tiền gói Claude, khóa API hoặc máy chủ.
+
+#ClaudeAI #LamNoiDung #MangXaHoi #MaNguonMo
