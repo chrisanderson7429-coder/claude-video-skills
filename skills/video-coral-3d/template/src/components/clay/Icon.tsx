@@ -7,9 +7,17 @@ export type IconName =
   | "laptop" | "warn" | "share" | "user" | "layers"
   | "mouse" | "headset" | "keyboard" | "gamepad" | "battery"
   | "mic" | "mail" | "calendar" | "phone" | "wifioff" | "key" | "sun" | "film" | "bell" | "trash" | "cart"
-  | "music" | "clock" | "disk" | "moon" | "eye" | "link" | "pause";
+  | "music" | "clock" | "disk" | "moon" | "eye" | "link" | "pause"
+  | "wifi" | "home" | "tv" | "printer" | "bulb" | "speaker" | "camera";
 
 const P: Record<IconName, React.ReactNode> = {
+  wifi: <><path d="M2 9a15 15 0 0120 0M5.5 13a10 10 0 0113 0M9 16.8a5 5 0 016 0" /><circle cx="12" cy="20" r="0.8" /></>,
+  home: <><path d="M3 11l9-8 9 8" /><path d="M5.5 9.5V20h13V9.5M10 20v-6h4v6" /></>,
+  tv: <><rect x="2.5" y="4.5" width="19" height="12.5" rx="2" /><path d="M8 21h8M12 17v4" /></>,
+  printer: <><path d="M7 8V3h10v5M7 17H4V9h16v8h-3" /><path d="M7 14h10v7H7z" /></>,
+  bulb: <><path d="M9 17h6M10 21h4" /><path d="M8.5 14.5a6 6 0 117 0c-.6.6-.8 1.4-.8 2.5H9.3c0-1.1-.2-1.9-.8-2.5z" /></>,
+  speaker: <><rect x="5.5" y="2.5" width="13" height="19" rx="3" /><circle cx="12" cy="14.5" r="3.4" /><path d="M12 6.8v.1" /></>,
+  camera: <><circle cx="12" cy="9.5" r="6.5" /><circle cx="12" cy="9.5" r="2.4" /><path d="M8 21h8M12 16v5" /></>,
   code: <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
   cube: <><path d="M12 2l9 5v10l-9 5-9-5V7z" /><path d="M3 7l9 5 9-5M12 12v10" /></>,
   lock: <><rect x="4" y="10" width="16" height="11" rx="3" /><path d="M8 10V7a4 4 0 018 0v3" /></>,

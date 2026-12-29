@@ -277,7 +277,7 @@ export const QuotaDrain: React.FC<{ at: number; dur: number }> = ({ at, dur }) =
 };
 
 /** Cổng gói trả phí: thẻ Free bị chặn, thẻ trả phí đi qua. 940×700. */
-export const PaidGate: React.FC<{ at: number; ok: number }> = ({ at, ok }) => {
+export const PaidGate: React.FC<{ at: number; ok: number; name?: string }> = ({ at, ok, name = "ChatGPT" }) => {
   const f = useCurrentFrame(), go = f >= ok, fx = track(f, [[at, -120], [at + 9, 250], [at + 12, 190]]), px = track(f, [[ok - 8, -500], [ok + 4, 500]]);
   return (
     <div style={{ position: "relative", width: 940, height: 700 }}>
@@ -285,7 +285,7 @@ export const PaidGate: React.FC<{ at: number; ok: number }> = ({ at, ok }) => {
       {f >= at + 9 && <div style={{ ...abs(fx + 130, 30, 110, 110), borderRadius: 55, background: LOW, ...mid, scale: String(popIn(f, at + 9, 8)) }}><svg width={64} height={64} viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#fff" strokeWidth={4.4} strokeLinecap="round" /></svg></div>}
       <div style={{ ...abs(500, 20, 60, 660), ...metal(30), height: go ? 330 : 660 }} />
       <div style={{ ...abs(520, 40, 20, 270), borderRadius: 10, background: LOW }} />{!go && <div style={{ ...abs(520, 390, 20, 270), borderRadius: 10, background: LOW }} />}
-      <div style={{ ...abs(px - 80, 390, 500, 260), ...clay(C.accent, 48), ...mid, flexDirection: "column", gap: 4, ...big(72, "#fff") }}>ChatGPT<div style={{ ...row, gap: 16, ...big(58, "#fff") }}><Ico i="check" s={62} w={3.8} />trả phí</div></div>
+      <div style={{ ...abs(px - 80, 390, 500, 260), ...clay(C.accent, 48), ...mid, flexDirection: "column", gap: 4, ...big(name.length > 8 ? 66 : 72, "#fff") }}>{name}<div style={{ ...row, gap: 16, ...big(58, "#fff") }}><Ico i="check" s={62} w={3.8} />trả phí</div></div>
     </div>
   );
 };
