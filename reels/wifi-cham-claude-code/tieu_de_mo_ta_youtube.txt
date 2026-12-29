@@ -1,0 +1,19 @@
+TIÊU ĐỀ
+Mạng nhà chậm đến phát bực, đừng vội mua router mà hãy để Claude Code tìm thủ phạm trước
+
+MÔ TẢ
+Cách dùng Claude Code kiểm tra Wi-Fi ở nhà.
+
+Câu lệnh 1
+Chỉ kiểm tra, chưa thay đổi gì. Đo tốc độ, tìm router của tôi và liệt kê những thứ đang làm Wi-Fi chậm theo mức ảnh hưởng.
+
+Câu lệnh 2
+Lưu lại cấu hình cũ. Giải thích từng thay đổi, hỏi tôi trước khi làm từng bước, xong thì đo lại tốc độ.
+
+Câu lệnh 3
+Liệt kê mọi thiết bị đang kết nối Wi-Fi nhà tôi và đánh dấu thiết bị lạ.
+
+Lưu ý
+Chỉ thực hiện trên mạng của bạn. Kết quả tùy loại router và gói mạng. Claude Code cần gói trả phí.
+
+#ClaudeCode #WiFiCham #MeoCongNghe #AIAgent
