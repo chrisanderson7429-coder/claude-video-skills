@@ -111,7 +111,7 @@ const S7: React.FC<SceneProps> = () => {
       <Flash at={bl} color="#E5484D" />
       <Shot y={950} at={ba - 3} out={gi - 5} to="down"><SaveOld at={ba + 1} lock={q("cũ") - 2} /></Shot>
       <Shot y={960} at={gi - 3} from="left"><StepMeasure meas={q("đo lại") + 2} steps={[{ at: gi + 6, text: "Đổi kênh", v: 74, good: true }, { at: q("làm từng"), text: "Cập nhật", v: 26, good: false }, { at: q("bước") + 3, text: "Dừng đồng bộ", v: 90, good: true }]} /></Shot>
-      <Mascot keys={[{ at: 0, x: 860, y: 692 }, { at: ba, x: 200, y: 782 }, { at: gi + 6, x: 900, y: 562 }]} />
+      <Mascot keys={[{ at: 0, x: 860, y: 692 }, { at: ba + 8, x: 200, y: 782 }, { at: gi + 6, x: 900, y: 562 }]} />
     </>
   );
 };
