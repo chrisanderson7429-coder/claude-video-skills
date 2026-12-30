@@ -115,13 +115,15 @@ export const LyricWall: React.FC<{ at: number; per: number }> = ({ at, per }) =>
 };
 /** Máy tính xám ngắt bên phải, điện thoại rực rỡ bên trái. 960×780. */
 export const DullPc: React.FC<{ at: number; split: number }> = ({ at, split }) => {
-  const f = useCurrentFrame(), S = pop(f, split, 12);
+  const f = useCurrentFrame(), S = pop(f, split, 12), sc = Math.max(0, f - at) * 17, sel = Math.max(0, Math.floor((f - at) / 9)) % 5;
   return (
     <div style={{ position: "relative", width: 960, height: 780 }}>
       <div style={{ position: "absolute", left: 60 + S * 250, top: 60 + S * 40, scale: String(1 - S * 0.24), transformOrigin: "0 0" }}><Lap w={840} h={540} bg="#C9C4C0">
         <div style={{ ...abs(0, 0, 200, 504), background: "#B5AFAB" }} />{[0, 1, 2, 3, 4].map((k) => <div key={k} style={{ ...abs(24, 30 + k * 70, 150, 40), borderRadius: 12, background: "#9F9995" }} />)}
-        {[0, 1, 2, 3, 4, 5].map((k) => <div key={k} style={{ ...abs(230, 26 + k * 78, 540, 58), borderRadius: 14, background: "#B9B3AF", opacity: f > at + 6 + k * 3 ? 1 : 0 }}><div style={{ ...abs(12, 9, 40, 40), borderRadius: 8, background: "#99938F" }} /><div style={{ ...abs(70, 20, 200 + (k % 3) * 70, 18), borderRadius: 9, background: "#99938F" }} /></div>)}
-        <div style={{ ...abs(410, 170, 170, 170), borderRadius: 85, background: "rgba(80,74,70,0.8)", ...mid }}><svg width={110} height={110} viewBox="-50 -50 100 100" style={{ rotate: `${f * 11}deg` }}><circle r={38} fill="none" stroke="#8F8985" strokeWidth={13} /><path d="M0 -38A38 38 0 0 1 38 0" fill="none" stroke="#fff" strokeWidth={13} strokeLinecap="round" /></svg></div>
+        <div style={{ ...abs(0, 26 + sel * 70, 200, 48), background: "#8C8681", opacity: 0.6 }} />
+        <div style={{ ...abs(220, 0, 584, 504), overflow: "hidden" }}>{Array.from({ length: 9 }, (_, k) => { const i = Math.floor(sc / 96) + k; return <div key={i} style={{ ...abs(14, 20 + k * 96 - (sc % 96), 550, 78), borderRadius: 16, background: i % 2 ? "#B9B3AF" : "#A8A29D" }}><div style={{ ...abs(12, 10, 58, 58), borderRadius: 10, background: "#8C8681" }} /><div style={{ ...abs(90, 20, 190 + ((i * 53) % 200), 16), borderRadius: 8, background: "#85807B" }} /><div style={{ ...abs(90, 46, 120 + ((i * 37) % 120), 12), borderRadius: 6, background: "#918B86" }} /></div>; })}</div>
+        <div style={{ ...abs(420, 160, 180, 180), borderRadius: 90, background: "rgba(80,74,70,0.85)", ...mid }}><svg width={120} height={120} viewBox="-50 -50 100 100" style={{ rotate: `${f * 14}deg` }}><circle r={38} fill="none" stroke="#8F8985" strokeWidth={13} /><path d="M0 -38A38 38 0 0 1 38 0" fill="none" stroke="#fff" strokeWidth={13} strokeLinecap="round" /></svg></div>
+        <div style={{ position: "absolute", left: 90 + Math.sin(f / 5) * 60 + (sel % 2) * 330, top: 40 + sel * 70 + Math.cos(f / 4) * 20, scale: String(1 - 0.18 * Math.max(0, 1 - ((f - at) % 9) / 3)) }}><Cursor size={110} /></div>
       </Lap></div>
       {f >= split && <div style={{ ...abs(-10 - (1 - S) * 500, 60, 300, 530) }}><Cell w={300} h={530} bg={tint(0)}><div style={abs(28, 70, 220, 220)}><Cover i={0} s={220} t={f * 2} /></div><div style={{ ...abs(28, 320, 220, 100) }}><Bars f={f} n={6} w={220} h={100} c="#fff" /></div></Cell></div>}
       {f >= split && <><Bar x={-10} y={620} w={320} h={110} f={f} at={split + 4} size={56} c={CHARGE}>iPhone</Bar><Bar x={350} y={620} w={590} h={110} f={f} at={split + 8} size={56} c="#77706B">Máy tính</Bar></>}
