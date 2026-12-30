@@ -1,0 +1,18 @@
+TIÊU ĐỀ
+Nghe Apple Music trên máy tính cứ thấy thiếu gì đó, có người viết lại cả app bằng Rust
+
+MÔ TẢ
+apple-music-rust là trình phát không chính thức cho gói Apple Music của bạn, viết bằng Rust.
+
+- Giao diện đổi màu theo bài hát, lời chạy từng từ
+- Lossless tới 24-bit 192 kHz trên Windows và Linux
+- Equalizer, sped up, slowed, reverb
+- Đồng bộ thư viện với các thiết bị Apple
+
+Lưu ý
+Không phải sản phẩm của Apple và không được Apple hỗ trợ. Việc sử dụng có thể trái điều khoản dịch vụ và ảnh hưởng tài khoản. Phiên đăng nhập lưu không mã hóa. Phần mềm đang ở bản alpha.
+
+GitHub
+github.com/cheditx/apple-music-rust
+
+#AppleMusic #Rust #Linux #MaNguonMo
