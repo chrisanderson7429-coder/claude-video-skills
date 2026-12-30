@@ -8,9 +8,16 @@ export type IconName =
   | "mouse" | "headset" | "keyboard" | "gamepad" | "battery"
   | "mic" | "mail" | "calendar" | "phone" | "wifioff" | "key" | "sun" | "film" | "bell" | "trash" | "cart"
   | "music" | "clock" | "disk" | "moon" | "eye" | "link" | "pause"
-  | "wifi" | "home" | "tv" | "printer" | "bulb" | "speaker" | "camera";
+  | "wifi" | "home" | "tv" | "printer" | "bulb" | "speaker" | "camera"
+  | "scissors" | "image" | "folder" | "wrench" | "copy" | "file";
 
 const P: Record<IconName, React.ReactNode> = {
+  scissors: <><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M8.5 7.800L21 17M8.500 16.200L21 7" /></>,
+  image: <><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="8.500" cy="9.500" r="1.800" /><path d="M4 18l5.500-5 3.500 3 3-2.500 4.500 4" /></>,
+  folder: <path d="M3 6.500A1.500 1.500 0 014.500 5H10l2 2.500h7.500A1.500 1.500 0 0121 9v9a1.500 1.500 0 01-1.500 1.500h-15A1.500 1.500 0 013 18z" />,
+  wrench: <path d="M15 3.500a5.500 5.500 0 00-4.800 8L3.500 18.200a1.600 1.600 0 002.300 2.300l6.700-6.700a5.500 5.500 0 007.500-6.800l-3.300 3.200-2.900-2.900L17 4a5.500 5.500 0 00-2-.5z" />,
+  copy: <><rect x="8" y="8" width="12.500" height="12.500" rx="2.500" /><path d="M16 8V5.500A2 2 0 0014 3.500H5.500a2 2 0 00-2 2V14a2 2 0 002 2H8" /></>,
+  file: <><path d="M6 3h8l5 5v13H6z" /><path d="M14 3v5h5" /></>,
   wifi: <><path d="M2 9a15 15 0 0120 0M5.5 13a10 10 0 0113 0M9 16.8a5 5 0 016 0" /><circle cx="12" cy="20" r="0.8" /></>,
   home: <><path d="M3 11l9-8 9 8" /><path d="M5.5 9.5V20h13V9.5M10 20v-6h4v6" /></>,
   tv: <><rect x="2.5" y="4.5" width="19" height="12.5" rx="2" /><path d="M8 21h8M12 17v4" /></>,
