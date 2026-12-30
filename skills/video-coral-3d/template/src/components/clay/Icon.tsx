@@ -9,9 +9,11 @@ export type IconName =
   | "mic" | "mail" | "calendar" | "phone" | "wifioff" | "key" | "sun" | "film" | "bell" | "trash" | "cart"
   | "music" | "clock" | "disk" | "moon" | "eye" | "link" | "pause"
   | "wifi" | "home" | "tv" | "printer" | "bulb" | "speaker" | "camera"
-  | "scissors" | "image" | "folder" | "wrench" | "copy" | "file";
+  | "heart" | "pin" | "scissors" | "image" | "folder" | "wrench" | "copy" | "file";
 
 const P: Record<IconName, React.ReactNode> = {
+  heart: <path d="M12 20.5C5 15.5 2.5 12 2.5 8.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.5 1.8c0 3.6-2.5 7.1-9.5 12.1z" />,
+  pin: <path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8" />,
   scissors: <><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M8.5 7.800L21 17M8.500 16.200L21 7" /></>,
   image: <><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="8.500" cy="9.500" r="1.800" /><path d="M4 18l5.500-5 3.500 3 3-2.500 4.500 4" /></>,
   folder: <path d="M3 6.500A1.500 1.500 0 014.500 5H10l2 2.500h7.500A1.500 1.500 0 0121 9v9a1.500 1.500 0 01-1.500 1.500h-15A1.500 1.500 0 013 18z" />,
