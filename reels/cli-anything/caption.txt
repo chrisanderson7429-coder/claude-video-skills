@@ -1,0 +1,5 @@
+Claude không chỉ hướng dẫn bạn bấm nút, CLI-Anything giúp nó tự thao tác trên phần mềm trong máy.
+Có sẵn công cụ cho Blender, GIMP, Shotcut, chưa có thì nó tự viết từ mã nguồn.
+Lưu lại, follow để xem thêm, bình luận phần mềm bạn muốn giao cho Claude và chia sẻ cho bạn đang bấm chuột cả ngày nhé.
+
+#ClaudeCode #CLIAnything #AIAgent #TuDongHoa

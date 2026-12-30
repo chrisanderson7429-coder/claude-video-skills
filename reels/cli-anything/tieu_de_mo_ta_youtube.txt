@@ -1,0 +1,20 @@
+TIÊU ĐỀ
+Hết cảnh AI chỉ đứng hướng dẫn, CLI-Anything giúp Claude tự làm việc trên phần mềm của bạn
+
+MÔ TẢ
+CLI-Anything là dự án mã nguồn mở biến phần mềm thành công cụ dòng lệnh để AI thao tác.
+
+Cài trong Claude Code
+/plugin marketplace add HKUDS/CLI-Anything
+/plugin install cli-anything
+
+Tạo công cụ cho phần mềm chưa có
+/cli-anything <đường dẫn mã nguồn>
+
+Cần có
+Python 3.10 trở lên, phần mềm đích đã cài trên máy, gói Claude trả phí. Tạo công cụ mới cần mã nguồn. Hãy thử trên bản sao của file.
+
+GitHub
+github.com/HKUDS/CLI-Anything
+
+#ClaudeCode #CLIAnything #AIAgent #TuDongHoa
