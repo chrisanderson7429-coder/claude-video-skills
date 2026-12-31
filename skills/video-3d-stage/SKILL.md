@@ -31,6 +31,8 @@ Video 1080×1920, 30 fps. Đọc `PHAN-TICH.md` trước khi dựng: đó là b�
 
 `src/videos/5-repo` (90 giây, 5 món, 31 cảnh) là mẫu cho chủ đề học tập, xin việc, hệ thống. Khối dựng riêng nằm ở `src/three/KitWork.tsx`: `Panel` (bảng/màn hình/tờ giấy vẽ canvas), cửa có biển, sách, máy bay giấy, khối băng vỡ được, mũ cử nhân, mũ bảo hộ, tủ máy chủ, đám đông, lưới đóng góp GitHub. Cảnh kêu gọi 4 phím dùng lại được: `components/KeysCTA.tsx`. Video giới thiệu repo thì để địa chỉ repo ở thanh `url` của cửa sổ.
 
+`src/videos/6-tro-ly` (93 giây, 6 món, 29 cảnh) là mẫu cho chủ đề làm nội dung, đội trợ lý AI. Khối dựng riêng ở `src/three/KitStudio.tsx`: `Bot` (linh vật 6 màu kèm đồ nghề theo khâu), kính lúp, ống nhòm, bút chì, tai nghe, máy quay, con dấu, bóng đèn, kéo, thẻ video, dây cáp mọc dần, khối trung tâm, bánh xe chạy, dấu đúng/sai. Nội dung nhắc tới avatar AI thì dùng linh vật tự vẽ, không dùng mặt người thật.
+
 Giọng thu nhỏ hơn khoảng −17 LUFS thì tăng âm lượng trước (`volume` + `alimiter`), không đổi tốc độ.
 
 **Căn chữ không cần Whisper:** giọng đọc đúng nguyên văn và ngắt nghỉ rõ thì chạy `node scripts/align-pauses.mjs <giọng> <script.ts> <words.json>`. Đọc bảng in ra: mỗi cụm nên khoảng 155–230 ms/âm; cụm lệch hẳn là ghép sai.

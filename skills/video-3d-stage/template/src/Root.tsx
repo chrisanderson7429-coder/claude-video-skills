@@ -4,6 +4,7 @@ import { FPS, W, H } from "./theme";
 import { ExampleVideo, DURATION } from "./videos/example/Video";
 import { TinAiT12, DURATION as TIN_AI_T12 } from "./videos/tin-ai-t12/Video";
 import { NamRepo, DURATION as NAM_REPO } from "./videos/5-repo/Video";
+import { SauTroLy, DURATION as SAU_TRO_LY } from "./videos/6-tro-ly/Video";
 
 // Phong cách đã chốt của kênh.
 const STYLE = { palette: "bien" as const, skin: { bg: "dots" as const, mark: "fill" as const, wipe: "dot" as const, slot: "socket" as const } };
@@ -14,5 +15,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="StageExample" component={ExampleVideo} durationInFrames={DURATION} fps={FPS} width={W} height={H} defaultProps={STYLE} />
     <Composition id="TinAiT12" component={TinAiT12} durationInFrames={TIN_AI_T12} fps={FPS} width={W} height={H} defaultProps={STYLE} />
     <Composition id="NamRepo" component={NamRepo} durationInFrames={NAM_REPO} fps={FPS} width={W} height={H} defaultProps={STYLE} />
+    <Composition id="SauTroLy" component={SauTroLy} durationInFrames={SAU_TRO_LY} fps={FPS} width={W} height={H} defaultProps={STYLE} />
   </>
 );
