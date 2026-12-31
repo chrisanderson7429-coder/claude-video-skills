@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { AbsoluteFill, Sequence, staticFile, useCurrentFrame, useDelayRender } from "remotion";
 import { Audio } from "@remotion/media";
-import { fontsReady, Mode, P, PaletteId, setPalette, T } from "../../theme";
+import { fontsReady, Mode, P, PaletteId, setPalette, setSkin, Skin, T } from "../../theme";
 import { at, paraEnd, setTimeline, Word } from "../../lib";
 import { Backdrop } from "../../components/Backdrop";
 import { Headline } from "../../components/Headline";
@@ -84,8 +84,9 @@ const Visual: React.FC = () => {
   );
 };
 
-export const ExampleVideo: React.FC<{ palette: PaletteId }> = ({ palette }) => {
+export const ExampleVideo: React.FC<{ palette: PaletteId; skin?: Partial<Skin> }> = ({ palette, skin }) => {
   setPalette(palette);
+  setSkin(skin);
   load(); // nhiều video chung dự án: mỗi video nạp lại mốc của mình
   // chờ font: chữ được đo và vẽ vào texture 3D nên phải có font trước
   const [ready, setReady] = useState(false);

@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { useCurrentFrame } from "remotion";
 import { measureText } from "@remotion/layout-utils";
-import { blend, L, Mode, SANS, T, W } from "../theme";
+import { blend, inkOn, L, Mode, SANS, SK, T, W } from "../theme";
 import { go, mix, msToF, norm, Word, WORDS } from "../lib";
 
 export type HeadlineOpts = {
@@ -103,8 +103,12 @@ export const Headline: React.FC<{ mode: Mode; opts?: HeadlineOpts }> = ({ mode, 
           const dim = u.key || u.sel ? 0 : go(seen, 4, 8);
           const box = go(f, start(u.words[0]), 5);
           return (
-            <div key={`${l}-${k}`} style={{ position: "absolute", left: left + (1 - inn[k]) * 16, top: -height / 2 + l * LINE, width: u.w, textAlign: "center", opacity: Math.min(1, inn[k] * 1.1), filter: inn[k] < 0.98 ? `blur(${mix(14, 0, inn[k])}px)` : undefined, color: u.sel ? c.selInk : c.ink }}>
-              {u.sel && (
+            <div key={`${l}-${k}`} style={{ position: "absolute", left: left + (1 - inn[k]) * 16, top: -height / 2 + l * LINE, width: u.w, textAlign: "center", opacity: Math.min(1, inn[k] * 1.1), filter: inn[k] < 0.98 ? `blur(${mix(14, 0, inn[k])}px)` : undefined, color: u.sel ? (SK.mark === "fill" ? inkOn(c.selLine) : SK.mark === "bracket" ? c.selLine : c.selInk) : c.ink }}>
+              {u.sel && SK.mark === "fill" && <div style={{ position: "absolute", inset: "8px -4px 4px -4px", background: c.selLine, borderRadius: 16, rotate: "-1.2deg", clipPath: `inset(0 ${(1 - box) * 100}% 0 0 round 16px)` }} />}
+              {u.sel && SK.mark === "bracket" && (
+                <svg style={{ position: "absolute", left: -6, top: 4, overflow: "visible", opacity: box }} width={u.w + 12} height={LINE - 6} fill="none" stroke={c.selLine} strokeWidth={5} strokeLinecap="round"><path d={`M20 2H2V${LINE - 8}H20M${u.w - 8} 2h18V${LINE - 8}h-18`} /></svg>
+              )}
+              {u.sel && SK.mark === "select" && (
                 <div style={{ position: "absolute", inset: "7px 0 5px 0", background: c.selBg, border: `3px solid ${c.selLine}`, borderRadius: 4, opacity: box }}>
                   {[{ left: -10, top: -10 }, { right: -10, bottom: -10 }].map((s, i) => (
                     <div key={i} style={{ position: "absolute", ...s, width: 17, height: 17, boxSizing: "border-box", borderRadius: 9, background: c.selLine, border: `2px solid ${blend(c.selLine, mode === "dark" ? "#FFFFFF" : "#000000", mode === "dark" ? 0.6 : 0.2)}` }} />

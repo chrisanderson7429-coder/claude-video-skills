@@ -23,6 +23,17 @@ Video 1080×1920, 30 fps. Đọc `PHAN-TICH.md` trước khi dựng: đó là b�
 
 Chọn bằng `palette` trong `defaultProps` ở `src/Root.tsx`, hoặc lúc render: `--props='{"palette":"tim"}'`. Có sẵn: `cam` (gần clip mẫu), `tim`, `bien`, `hong`, `gold`, `duong`; thêm bộ mới trong `PALETTES` (`src/theme.ts`). Trong cảnh, lấy màu từ `P` và `T`, không gõ mã màu nhấn trực tiếp. Xanh lá = xong và đỏ = lỗi không đổi theo bộ màu.
 
+## Chi tiết nhận diện (`skin`)
+
+Truyền cạnh `palette`: `{"palette":"tim","skin":{"bg":"dots","mark":"fill","wipe":"dot","slot":"socket"}}`. Bỏ trống thì giống clip mẫu.
+
+- `bg` (nền ngoài cửa sổ): `grid`, `glow` quầng màu, `dots` chấm in lưới, `echo` sóng khung, `contour` địa hình, `blueprint` bản vẽ kỹ thuật.
+- `mark` (cụm chữ nhấn): `select`, `fill` nhãn tô đặc, `bracket` ngoặc góc.
+- `wipe` (đổi nền tối ↔ sáng): `square`, `dot`, `slat` nan dọc.
+- `slot` (ô tiến độ): `tile`, `socket` ổ cắm tròn.
+
+Khi trộn, giữ một họ hình: đã dùng `dots` thì đi với `dot` và `socket`. Mỗi nền phải kiểm ở cả màn tối lẫn màn sáng.
+
 ## Khung kịch bản
 
 Khoe thành quả (4–5s) → "chỉ cần lắp thêm N món" (2s) → N lần "Để [việc], lắp [tên]. Nó làm A, B, C." → bình luận từ khoá (4s) → giữ khung 2,5s. Nên có 3–5 món, 150–190 tiếng cho 45–50 giây.

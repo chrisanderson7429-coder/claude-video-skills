@@ -1,6 +1,6 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { L, Mode, MONO, SANS, T, W } from "../theme";
+import { blend, L, Mode, MONO, SANS, SK, T, W } from "../theme";
 import { EASE_IO, go, mix, pop } from "../lib";
 import { CheckDot } from "./Window";
 
@@ -16,7 +16,7 @@ export type SlotDef = {
 export const FLY = 15;
 
 const Tile: React.FC<{ size: number; mode: Mode; children: React.ReactNode; style?: React.CSSProperties }> = ({ size, mode, children, style }) => (
-  <div style={{ position: "absolute", width: size, height: size, borderRadius: size * 0.235, background: T[mode].slot, border: `2px solid ${T[mode].slotLine}`, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: SANS, fontWeight: 600, fontSize: size * 0.33, color: T[mode].slotInk, ...style }}>{children}</div>
+  <div style={{ position: "absolute", width: size, height: size, borderRadius: SK.slot === "socket" ? size / 2 : size * 0.235, background: T[mode].slot, border: `2px solid ${T[mode].slotLine}`, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: SANS, fontWeight: 600, fontSize: size * 0.33, color: T[mode].slotInk, ...style }}>{children}</div>
 );
 
 /** Thanh tiến độ: 3–5 ô "?" được lấp dần. Đây là sợi chỉ giữ người xem tới món cuối. */
@@ -44,7 +44,7 @@ export const Slots: React.FC<{ mode: Mode; slots: SlotDef[]; intro: number; outr
         const hop = landed ? -18 * Math.sin(Math.PI * go(f, s.fly + FLY + 1, 11, (t) => t)) : 0;
         return (
           <React.Fragment key={i}>
-            <Tile size={size} mode={mode} style={{ left: x, top: y + hop, opacity: inn, ...(focus ? { border: `4px solid ${c.selLine}`, color: c.ink, boxShadow: `0 0 34px ${c.selLine}77` } : {}) }}>
+            <Tile size={size} mode={mode} style={{ left: x, top: y + hop, opacity: inn, ...(SK.slot === "socket" && !landed ? { border: `3px dashed ${blend(c.slotLine, c.ink, 0.3)}` } : {}), ...(focus ? { border: `4px solid ${c.selLine}`, color: c.ink, boxShadow: `0 0 34px ${c.selLine}77` } : {}) }}>
               {landed ? <div style={{ width: size * 0.58, height: size * 0.58 }}>{s.icon}</div> : "?"}
             </Tile>
             {landed && <div style={{ position: "absolute", left: x + size - 27, top: y - 13 + hop, scale: String(pop(f, s.fly + FLY + 4)) }}><CheckDot size={38} /></div>}

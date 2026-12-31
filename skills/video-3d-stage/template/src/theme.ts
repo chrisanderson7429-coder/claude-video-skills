@@ -77,4 +77,21 @@ export let T = build(P);
 /** Gọi trước khi vẽ (component gốc của video gọi sẵn). */
 export const setPalette = (id: PaletteId) => { if (P !== PALETTES[id]) { P = PALETTES[id]; T = build(P); } };
 
+/** Các chi tiết nhận diện, đổi độc lập với màu. */
+export type Skin = {
+  /** Nền ngoài cửa sổ. */
+  bg: "grid" | "glow" | "dots" | "echo" | "contour" | "blueprint";
+  /** Cụm nhấn: khung chọn hai chấm / nhãn tô đặc / ngoặc góc. */
+  mark: "select" | "fill" | "bracket";
+  /** Hình của hiệu ứng đổi nền: ô vuông / chấm tròn / nan dọc. */
+  wipe: "square" | "dot" | "slat";
+  /** Ô tiến độ: gạch bo góc / ổ cắm tròn viền đứt. */
+  slot: "tile" | "socket";
+};
+export const SKIN_BASE: Skin = { bg: "grid", mark: "select", wipe: "square", slot: "tile" };
+export let SK: Skin = SKIN_BASE;
+export const setSkin = (s: Partial<Skin> = {}) => { SK = { ...SKIN_BASE, ...s }; };
+/** Màu chữ đọc được trên nền `bg`. */
+export const inkOn = (bg: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(bg.slice(i, i + 2), 16)); return r * 0.299 + g * 0.587 + b * 0.114 > 150 ? "#0B0B0C" : "#FFFFFF"; };
+
 export const C = { ok: "#33C75A", bad: "#FF5A62" };
