@@ -6,6 +6,7 @@ import { at, paraEnd, setTimeline, Word } from "../../lib";
 import { Backdrop } from "../../components/Backdrop";
 import { Headline } from "../../components/Headline";
 import { FLY, HookLabel, SlotDef, Slots } from "../../components/Slots";
+import { RobotIcon } from "../../three/Robot";
 import { PixelRing, PixelWipe, WIPE } from "../../components/Pixel";
 import { BREAKS, HERO, KEEP } from "./script";
 import * as Sc from "./Scenes";
@@ -77,7 +78,7 @@ const Visual: React.FC = () => {
           <>
             <Backdrop mode={a.mode} />
             {i === 6 && <PixelRing at={Sc.meterHit() + 1} color={P.hero} />}
-            {i === 0 && <HookLabel mode="dark" until={p.intro - 4}><div style={{ width: 46, height: 46, borderRadius: 14, background: P.hero }} />6 tin AI đầu tháng 12</HookLabel>}
+            {i === 0 && <HookLabel mode="dark" until={p.intro - 4}><RobotIcon size={64} />6 tin AI đầu tháng 12</HookLabel>}
             {cur[2]}
             {i === 7 ? <Sc.Recap from={p.recap} /> : <Slots mode={a.mode} slots={p.slots} intro={p.intro} outro={p.outro} unit="món" />}
             <Headline mode={a.mode} opts={OPTS} />
