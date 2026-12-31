@@ -19,6 +19,10 @@ Video 1080×1920, 30 fps. Đọc `PHAN-TICH.md` trước khi dựng: đó là b�
 8. **Khung 0 phải có vật thể đang chuyển động**: đó là ảnh bìa.
 9. Không dùng linh vật của Claude, nhân vật, tên hay ảnh đại diện của kênh khác. Nhân vật mặc định là `Mascot` trong template; hỏi người dùng tên kênh và màu thương hiệu nếu chưa có.
 
+## Bảng màu
+
+Chọn bằng `palette` trong `defaultProps` ở `src/Root.tsx`, hoặc lúc render: `--props='{"palette":"tim"}'`. Có sẵn: `cam` (gần clip mẫu), `tim`, `bien`, `hong`, `gold`, `duong`; thêm bộ mới trong `PALETTES` (`src/theme.ts`). Trong cảnh, lấy màu từ `P` và `T`, không gõ mã màu nhấn trực tiếp. Xanh lá = xong và đỏ = lỗi không đổi theo bộ màu.
+
 ## Khung kịch bản
 
 Khoe thành quả (4–5s) → "chỉ cần lắp thêm N món" (2s) → N lần "Để [việc], lắp [tên]. Nó làm A, B, C." → bình luận từ khoá (4s) → giữ khung 2,5s. Nên có 3–5 món, 150–190 tiếng cho 45–50 giây.

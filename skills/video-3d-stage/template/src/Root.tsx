@@ -6,6 +6,6 @@ import { ExampleVideo, DURATION } from "./videos/example/Video";
 // Video mới: chép src/videos/example thành src/videos/<ten>, rồi thêm một <Composition> ở đây.
 export const RemotionRoot: React.FC = () => (
   <>
-    <Composition id="StageExample" component={ExampleVideo} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="StageExample" component={ExampleVideo} durationInFrames={DURATION} fps={FPS} width={W} height={H} defaultProps={{ palette: "cam" as const }} />
   </>
 );

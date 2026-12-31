@@ -1,6 +1,6 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { C, L, Mode, MONO, SANS, T, W } from "../theme";
+import { L, Mode, MONO, SANS, T, W } from "../theme";
 import { EASE_IO, go, mix, pop } from "../lib";
 import { CheckDot } from "./Window";
 
@@ -44,7 +44,7 @@ export const Slots: React.FC<{ mode: Mode; slots: SlotDef[]; intro: number; outr
         const hop = landed ? -18 * Math.sin(Math.PI * go(f, s.fly + FLY + 1, 11, (t) => t)) : 0;
         return (
           <React.Fragment key={i}>
-            <Tile size={size} mode={mode} style={{ left: x, top: y + hop, opacity: inn, ...(focus ? { border: `4px solid ${C.blue}`, color: c.ink, boxShadow: `0 0 34px ${C.blue}77` } : {}) }}>
+            <Tile size={size} mode={mode} style={{ left: x, top: y + hop, opacity: inn, ...(focus ? { border: `4px solid ${c.selLine}`, color: c.ink, boxShadow: `0 0 34px ${c.selLine}77` } : {}) }}>
               {landed ? <div style={{ width: size * 0.58, height: size * 0.58 }}>{s.icon}</div> : "?"}
             </Tile>
             {landed && <div style={{ position: "absolute", left: x + size - 27, top: y - 13 + hop, scale: String(pop(f, s.fly + FLY + 4)) }}><CheckDot size={38} /></div>}

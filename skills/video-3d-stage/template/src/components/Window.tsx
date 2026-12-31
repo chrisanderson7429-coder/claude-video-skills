@@ -1,6 +1,6 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { C, L, Mode, SANS, T } from "../theme";
+import { blend, C, L, Mode, P, SANS, T } from "../theme";
 import { go, pop } from "../lib";
 
 /** Cửa sổ ứng dụng / trình duyệt: khung cố định suốt video, chỉ ruột thay đổi. */
@@ -52,9 +52,9 @@ export const Detect: React.FC<{ at: number; until: number; x: number; y: number;
   if (f < at || f > until + 5) return null;
   const k = go(f, at, 7), blink = f - at < 8 && f % 4 < 2 ? 0.35 : 1, o = (1 - go(f, until, 5)) * blink, m = (1 - k) * 40;
   return (
-    <div style={{ position: "absolute", left: x - m, top: y - m, width: w + 2 * m, height: h + 2 * m, border: `3px solid ${C.blue}`, borderRadius: 4, opacity: o, boxSizing: "border-box" }}>
+    <div style={{ position: "absolute", left: x - m, top: y - m, width: w + 2 * m, height: h + 2 * m, border: `3px solid ${P.accent}`, borderRadius: 4, opacity: o, boxSizing: "border-box" }}>
       <div style={{ position: "absolute", left: -3, top: -54, padding: "6px 16px", borderRadius: 7, background: "#4A1219", color: "#FF8B93", fontFamily: SANS, fontWeight: 600, fontSize: 24, whiteSpace: "nowrap" }}>{label}</div>
-      {[{ left: -9, top: -9 }, { right: -9, bottom: -9 }].map((s, i) => <div key={i} style={{ position: "absolute", ...s, width: 15, height: 15, borderRadius: 8, background: "#C9D5FF" }} />)}
+      {[{ left: -9, top: -9 }, { right: -9, bottom: -9 }].map((s, i) => <div key={i} style={{ position: "absolute", ...s, width: 15, height: 15, borderRadius: 8, background: blend(P.accent, "#FFFFFF", 0.6) }} />)}
     </div>
   );
 };

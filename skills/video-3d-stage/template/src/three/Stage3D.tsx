@@ -5,7 +5,7 @@ import { useCurrentFrame } from "remotion";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { L } from "../theme";
+import { blend, L, P } from "../theme";
 import { rnd, track } from "../lib";
 
 /** Mốc máy quay: [frame, [x, y, z, nhìn-x, nhìn-y, nhìn-z]]. Hai mốc cùng frame = cắt cứng sang góc mới. */
@@ -46,17 +46,17 @@ const Rig: React.FC<{ keys: CamKeys; shakes?: number[]; env: number }> = ({ keys
 /** Cảnh 3D vừa khít ruột cửa sổ: phông tối, sàn nhám, đèn spot trên, ám xanh bên trái, ám ấm bên phải (tint = độ đậm hai màu ám). */
 export const Stage3D: React.FC<{ cam: CamKeys; shakes?: number[]; fov?: number; floor?: boolean; env?: number; tint?: number; children: React.ReactNode }> = ({ cam, shakes, fov = 32, floor = true, env = 0.42, tint = 1, children }) => (
   <ThreeCanvas width={L.win.w} height={L.win.h - L.bar} camera={{ fov, near: 0.1, far: 80 }} shadows="percentage" gl={{ antialias: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.12 }}>
-    <color attach="background" args={["#0B0B0F"]} />
-    <fog attach="fog" args={["#0B0B0F", 13, 26]} />
+    <color attach="background" args={[blend(P.dark, "#FFFFFF", 0.018)]} />
+    <fog attach="fog" args={[blend(P.dark, "#FFFFFF", 0.018), 13, 26]} />
     <Rig keys={cam} shakes={shakes} env={env} />
     <hemisphereLight args={["#C9D3FF", "#1A1410", 0.42]} />
     <spotLight castShadow position={[1.6, 9, 6.5]} angle={0.5} penumbra={0.9} intensity={190} color="#FFF0E0" shadow-mapSize={[1024, 1024]} shadow-bias={-0.0006} shadow-radius={6} />
-    <pointLight position={[-6, 2.2, 1.5]} intensity={46 * tint} color="#4C6BFF" />
-    <pointLight position={[6, 2.6, -1]} intensity={38 * tint} color="#FFA060" />
+    <pointLight position={[-6, 2.2, 1.5]} intensity={46 * tint} color={P.lampL} />
+    <pointLight position={[6, 2.6, -1]} intensity={38 * tint} color={P.lampR} />
     {floor && (
       <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.32, 0]}>
         <planeGeometry args={[60, 60]} />
-        <meshStandardMaterial color="#26262B" roughness={0.82} metalness={0.1} envMapIntensity={0.25} />
+        <meshStandardMaterial color={blend(P.dark, "#FFFFFF", 0.13)} roughness={0.82} metalness={0.1} envMapIntensity={0.25} />
       </mesh>
     )}
     {children}
@@ -71,7 +71,7 @@ export const Hologram: React.FC<{ amount: number; children: React.ReactNode }> =
 export const Mat: React.FC<{ color: string; metal?: number; rough?: number; glow?: number; opacity?: number }> = ({ color, metal = 0, rough = 0.55, glow = 0, opacity = 1 }) => {
   const h = useContext(Holo);
   return h > 0.5
-    ? <meshBasicMaterial key="holo" color="#4F74FF" wireframe transparent opacity={0.42} toneMapped={false} depthWrite={false} />
+    ? <meshBasicMaterial key="holo" color={P.accent} wireframe transparent opacity={0.42} toneMapped={false} depthWrite={false} />
     : <meshStandardMaterial key="solid" color={color} metalness={metal} roughness={rough} emissive={color} emissiveIntensity={glow} transparent={opacity < 1} opacity={opacity} />;
 };
 
@@ -81,7 +81,7 @@ export const RBox: React.FC<{ size: [number, number, number]; r?: number; positi
 };
 
 /** Bục tròn có vòng đèn. */
-export const Podium: React.FC<{ ring?: string; pulseAt?: number }> = ({ ring = "#A9C4FF", pulseAt }) => {
+export const Podium: React.FC<{ ring?: string; pulseAt?: number }> = ({ ring = blend(P.accent, "#FFFFFF", 0.5), pulseAt }) => {
   const f = useCurrentFrame();
   const k = pulseAt === undefined || f < pulseAt ? 0 : Math.exp(-(f - pulseAt) / 6);
   return (

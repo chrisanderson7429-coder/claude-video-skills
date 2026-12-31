@@ -33,19 +33,48 @@ export const L = {
 };
 
 export type Mode = "dark" | "light";
-export const T = {
+type Palette = {
+  name: string;
+  /** Thân nhân vật (khối màu bão hoà nhất khung hình) và phụ kiện. */
+  hero: string; gear: string;
+  /** Màu "đang chọn": khung chữ, ô sắp lắp, bản vẽ khung dây. Nền sáng cần tông đậm hơn. */
+  accent: string; accentLight: string;
+  /** Nền tối, nền sáng; đèn ám hai bên sân khấu. */
+  dark: string; light: string; lampL: string; lampR: string;
+};
+/** Xanh lá = xong và đỏ = lỗi giữ nguyên ở mọi bộ màu, nên màu nhấn tránh hai tông này. */
+export const PALETTES = {
+  cam: { name: "Cam gốc", hero: "#FFA91F", gear: "#1FD6C4", accent: "#6183F2", accentLight: "#6183F2", dark: "#080808", light: "#EBECE4", lampL: "#4C6BFF", lampR: "#FFA060" },
+  tim: { name: "Tím điện", hero: "#7C4DFF", gear: "#D8F545", accent: "#D8F545", accentLight: "#6B3DF0", dark: "#0A0711", light: "#EEEAF7", lampL: "#6A3DFF", lampR: "#FF6FC8" },
+  bien: { name: "Xanh biển", hero: "#0FB9D1", gear: "#FFC542", accent: "#FF8A4C", accentLight: "#E8642A", dark: "#050B0E", light: "#E5EFEE", lampL: "#0E8CFF", lampR: "#FF9A5C" },
+  hong: { name: "Hồng san hô", hero: "#FF5E8E", gear: "#FFC24A", accent: "#63CBFF", accentLight: "#1E8FD6", dark: "#0E070B", light: "#F7ECEB", lampL: "#5A6BFF", lampR: "#FF7A6B" },
+  gold: { name: "Vàng gold", hero: "#E9AE2B", gear: "#0E8F72", accent: "#E8BC5A", accentLight: "#A87A1C", dark: "#0C0A07", light: "#F3EDDF", lampL: "#B07A2A", lampR: "#FFB65C" },
+  duong: { name: "Xanh dương", hero: "#2F6BFF", gear: "#FFB52E", accent: "#FFB52E", accentLight: "#2F6BFF", dark: "#060A14", light: "#E8EDF6", lampL: "#2E5BFF", lampR: "#FFB060" },
+} satisfies Record<string, Palette>;
+export type PaletteId = keyof typeof PALETTES;
+
+/** Trộn hai màu hex, t = phần của b. */
+export const blend = (a: string, b: string, t: number) => {
+  const n = (h: string, i: number) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
+  return "#" + [0, 1, 2].map((i) => Math.round(n(a, i) * (1 - t) + n(b, i) * t).toString(16).padStart(2, "0")).join("");
+};
+const build = (p: Palette) => ({
   dark: {
-    bg: "#080808", grid: "#121212", ink: "#FFFFFF", dim: "#8A8A8A",
-    selBg: "#171D32", selLine: "#6183F2", selInk: "#E6EBFF",
-    win: "#1A1A1C", bar: "#242326", barLine: "#38383B", pill: "#37363A", barInk: "#B9B9BE",
-    slot: "#131314", slotLine: "#2B2B2E", slotInk: "#6D6D72", shadow: "0 30px 90px rgba(0,0,0,.65)",
+    bg: p.dark, grid: blend(p.dark, "#FFFFFF", 0.04), ink: "#FFFFFF", dim: blend("#8A8A8A", p.dark, 0.05),
+    selBg: blend(p.dark, p.accent, 0.17), selLine: p.accent, selInk: blend("#FFFFFF", p.accent, 0.12),
+    win: blend(p.dark, "#FFFFFF", 0.07), bar: blend(p.dark, "#FFFFFF", 0.115), barLine: blend(p.dark, "#FFFFFF", 0.19), pill: blend(p.dark, "#FFFFFF", 0.19), barInk: "#B9B9BE",
+    slot: blend(p.dark, "#FFFFFF", 0.045), slotLine: blend(p.dark, "#FFFFFF", 0.14), slotInk: "#75757B", shadow: "0 30px 90px rgba(0,0,0,.65)",
   },
   light: {
-    bg: "#EBECE4", grid: "#E1E2D9", ink: "#0B0B0C", dim: "#8B8C86",
-    selBg: "#CFDAF9", selLine: "#6183F2", selInk: "#0B1026",
+    bg: p.light, grid: blend(p.light, "#000000", 0.045), ink: "#0B0B0C", dim: blend(p.light, "#000000", 0.42),
+    selBg: blend(p.light, p.accentLight, 0.22), selLine: p.accentLight, selInk: blend("#0B0B0C", p.accentLight, 0.12),
     win: "#FFFFFF", bar: "#F5F5F5", barLine: "#E3E3E0", pill: "#E6E6E4", barInk: "#55555A",
-    slot: "#FFFFFF", slotLine: "#E6E6E0", slotInk: "#8B8C86", shadow: "0 30px 80px rgba(60,60,40,.18)",
+    slot: "#FFFFFF", slotLine: blend(p.light, "#000000", 0.04), slotInk: "#8B8C86", shadow: "0 30px 80px rgba(60,60,40,.18)",
   },
-} as const;
+});
+export let P: Palette = PALETTES.cam;
+export let T = build(P);
+/** Gọi trước khi vẽ (component gốc của video gọi sẵn). */
+export const setPalette = (id: PaletteId) => { if (P !== PALETTES[id]) { P = PALETTES[id]; T = build(P); } };
 
-export const C = { blue: "#6183F2", ok: "#33C75A", bad: "#FF5A62", amber: "#F5A623" };
+export const C = { ok: "#33C75A", bad: "#FF5A62" };

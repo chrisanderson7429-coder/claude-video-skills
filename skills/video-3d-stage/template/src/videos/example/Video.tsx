@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { AbsoluteFill, Sequence, staticFile, useCurrentFrame, useDelayRender } from "remotion";
 import { Audio } from "@remotion/media";
-import { fontsReady, Mode } from "../../theme";
+import { fontsReady, Mode, P, PaletteId, setPalette, T } from "../../theme";
 import { at, paraEnd, setTimeline, Word } from "../../lib";
 import { Backdrop } from "../../components/Backdrop";
 import { Headline } from "../../components/Headline";
@@ -72,7 +72,7 @@ const Visual: React.FC = () => {
           <>
             <Backdrop mode={a.mode} />
             {i === 2 && <PixelRing at={Sc.runFix() + 1} color="#33C75A" />}
-            {i === 0 && <HookLabel mode="dark" until={at(1, "Bạn chỉ") + 4}><div style={{ width: 46, height: 46, borderRadius: 14, background: "#FFB52E" }} />3 món AI cho cửa hàng</HookLabel>}
+            {i === 0 && <HookLabel mode="dark" until={at(1, "Bạn chỉ") + 4}><div style={{ width: 46, height: 46, borderRadius: 14, background: P.hero }} />3 món AI cho cửa hàng</HookLabel>}
             {cur[2]}
             <Slots mode={a.mode} slots={p.slots} intro={p.intro} outro={p.outro} unit="đã lắp" />
             <Headline mode={a.mode} opts={OPTS} />
@@ -84,7 +84,8 @@ const Visual: React.FC = () => {
   );
 };
 
-export const ExampleVideo: React.FC = () => {
+export const ExampleVideo: React.FC<{ palette: PaletteId }> = ({ palette }) => {
+  setPalette(palette);
   load(); // nhiều video chung dự án: mỗi video nạp lại mốc của mình
   // chờ font: chữ được đo và vẽ vào texture 3D nên phải có font trước
   const [ready, setReady] = useState(false);
@@ -94,7 +95,7 @@ export const ExampleVideo: React.FC = () => {
   useEffect(() => { if (ready) continueRender(handle); }, [ready, handle, continueRender]);
   const sfx = useMemo(() => buildSfx(plan()), []);
   return (
-    <AbsoluteFill style={{ backgroundColor: "#080808" }}>
+    <AbsoluteFill style={{ backgroundColor: T.dark.bg }}>
       {ready && <Visual />}
       {HAS_VOICE && <Audio src={staticFile("example/voice.mp3")} />}
       {sfx.map(([t, name, v], k) => (

@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
 import { useCurrentFrame } from "remotion";
 import * as THREE from "three";
+import { blend, P } from "../theme";
 import { EASE_IO, go, mix, rnd } from "../lib";
 import { Mat, RBox } from "./Stage3D";
 import { canvasTex, pageTex, textTex } from "./textures";
@@ -11,7 +12,7 @@ type V3 = [number, number, number];
 /** Khối vuông tí hon có màn hình làm mặt. Đỉnh đầu ở y = MASCOT_TOP để gắn phụ kiện. `hits` = các frame bị vật rơi trúng (bẹp rồi nảy). */
 export const MASCOT_TOP = 1.62;
 export const squash = (f: number, hits: number[]) => hits.reduce((a, h) => (f >= h && f < h + 24 ? a - 0.24 * Math.exp(-(f - h) / 5) * Math.cos((f - h) * 0.75) : a), 1);
-export const Mascot: React.FC<{ color?: string; hits?: number[]; blinks?: number[]; turn?: number; armLift?: number; happy?: boolean; children?: React.ReactNode }> = ({ color = "#FFA91F", hits = [], blinks = [], turn = 0, armLift = 0, happy, children }) => {
+export const Mascot: React.FC<{ color?: string; hits?: number[]; blinks?: number[]; turn?: number; armLift?: number; happy?: boolean; children?: React.ReactNode }> = ({ color = P.hero, hits = [], blinks = [], turn = 0, armLift = 0, happy, children }) => {
   const f = useCurrentFrame();
   const sy = squash(f, hits), sx = 1 + (1 - sy) * 0.6;
   const breathe = Math.sin(f / 11) * 0.012;
@@ -54,7 +55,7 @@ const Flame: React.FC<{ seed: number; power: number }> = ({ seed, power }) => {
   );
 };
 /** power 0..1 = lửa ống xả + tốc độ quay. icon = chữ/ký hiệu trên mặt đồng hồ. */
-export const BrainEngine: React.FC<{ power?: number; accent?: string; icon?: string }> = ({ power = 0, accent = "#1FD6C4", icon = "AI" }) => {
+export const BrainEngine: React.FC<{ power?: number; accent?: string; icon?: string }> = ({ power = 0, accent = P.gear, icon = "AI" }) => {
   const f = useCurrentFrame();
   const pipes = useMemo(() => [-1, 1].flatMap((s) => [0, 1, 2].map((i) => {
     const z = 0.3 - i * 0.3;
@@ -154,7 +155,7 @@ export const OrbitTiles: React.FC<{ tiles: TileDef[]; from: number; fallAt?: num
     const yy = Math.max(-0.2, y + 0.05 * g - 0.022 * g * g);
     return (
       <group key={i}>
-        {ghost && g > 0 && <mesh position={[x, y, z]} rotation={[0, 0, (rnd(i) - 0.5) * 0.4]}><boxGeometry args={[0.42, 0.42, 0.1]} /><meshBasicMaterial color="#4F74FF" wireframe transparent opacity={0.6} toneMapped={false} /></mesh>}
+        {ghost && g > 0 && <mesh position={[x, y, z]} rotation={[0, 0, (rnd(i) - 0.5) * 0.4]}><boxGeometry args={[0.42, 0.42, 0.1]} /><meshBasicMaterial color={P.accent} wireframe transparent opacity={0.6} toneMapped={false} /></mesh>}
         <group position={[x + (yy > -0.2 ? 0.03 * g * (rnd(i + 8) - 0.5) : 0.4 * (rnd(i + 8) - 0.5)), yy, z]} rotation={[yy > -0.2 ? g * 0.14 * (rnd(i) - 0.5) : -Math.PI / 2 + 0.1, 0, (rnd(i) - 0.5) * 0.4 + (yy > -0.2 ? g * 0.1 * (rnd(i + 4) - 0.5) : 0)]} scale={inn}>
           <RBox size={[0.44, 0.44, 0.1]} r={0.045}><meshStandardMaterial color={d.bg} roughness={0.4} /></RBox>
           <mesh position={[0, 0, 0.056]}><planeGeometry args={[0.34, 0.34]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
@@ -233,7 +234,7 @@ export const MarbleRun: React.FC<{ from: number; fixAt: number; steps: string[];
         <mesh position={[0, -0.34, 0]}><cylinderGeometry args={[0.345, 0.345, 0.04, 40]} /><meshBasicMaterial color="#4BE07A" toneMapped={false} /></mesh>
         <mesh position={[0.98, -0.22, 0.2]}><planeGeometry args={[1.3, 0.33]} /><meshBasicMaterial map={textTex(goal, "#4BE07A")} transparent toneMapped={false} /></mesh>
       </group>
-      <mesh position={[0, 2, -0.35]} receiveShadow><planeGeometry args={[30, 30]} /><meshStandardMaterial color="#34343A" roughness={0.9} envMapIntensity={0.2} /></mesh>
+      <mesh position={[0, 2, -0.35]} receiveShadow><planeGeometry args={[30, 30]} /><meshStandardMaterial color={blend(P.dark, "#FFFFFF", 0.17)} roughness={0.9} envMapIntensity={0.2} /></mesh>
       {balls}
     </group>
   );

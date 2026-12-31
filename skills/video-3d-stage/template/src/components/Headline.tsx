@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { useCurrentFrame } from "remotion";
 import { measureText } from "@remotion/layout-utils";
-import { L, Mode, SANS, T, W } from "../theme";
+import { blend, L, Mode, SANS, T, W } from "../theme";
 import { go, mix, msToF, norm, Word, WORDS } from "../lib";
 
 export type HeadlineOpts = {
@@ -107,7 +107,7 @@ export const Headline: React.FC<{ mode: Mode; opts?: HeadlineOpts }> = ({ mode, 
               {u.sel && (
                 <div style={{ position: "absolute", inset: "7px 0 5px 0", background: c.selBg, border: `3px solid ${c.selLine}`, borderRadius: 4, opacity: box }}>
                   {[{ left: -10, top: -10 }, { right: -10, bottom: -10 }].map((s, i) => (
-                    <div key={i} style={{ position: "absolute", ...s, width: 17, height: 17, boxSizing: "border-box", borderRadius: 9, background: C_HANDLE, border: `2px solid ${mode === "dark" ? "#C9D5FF" : "#4467DD"}` }} />
+                    <div key={i} style={{ position: "absolute", ...s, width: 17, height: 17, boxSizing: "border-box", borderRadius: 9, background: c.selLine, border: `2px solid ${blend(c.selLine, mode === "dark" ? "#FFFFFF" : "#000000", mode === "dark" ? 0.6 : 0.2)}` }} />
                   ))}
                 </div>
               )}
@@ -119,4 +119,3 @@ export const Headline: React.FC<{ mode: Mode; opts?: HeadlineOpts }> = ({ mode, 
     </div>
   );
 };
-const C_HANDLE = "#6183F2";
