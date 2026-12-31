@@ -1,0 +1,10 @@
+Làm kênh một mình thì ngày nào cũng quay cuồng, sáng nghĩ đề tài, trưa ngó đối thủ, chiều viết kịch bản, tối quay, khuya ngồi dựng, xong còn phải đăng lên từng nền tảng. Được vài tuần là đuối rồi bỏ kênh. Bạn có thể chia việc đó cho 6 trợ lý AI xoay quanh Claude, mỗi trợ lý một khâu, còn bạn đóng vai người duyệt.
+Đầu tiên là trợ lý nghiên cứu, đi tìm những chủ đề đang được bàn nhiều trong ngách của bạn. Có thể dùng skill Last30Days.
+Thứ 2 là trợ lý soi đối thủ, mỗi ngày xem các kênh cùng ngách, bài nào đang vượt mức bình thường và vì sao. Chỉ lấy ý tưởng và cách làm, đừng chép nội dung.
+Thứ 3 là trợ lý viết kịch bản. Đưa cho nó vài bài cũ của bạn để nó học giọng, rồi nó viết nháp từ những đề tài đã chọn.
+Thứ 4 là trợ lý tạo video bằng avatar AI. Phần này Claude không tự làm được, bạn cần dịch vụ tạo avatar riêng, thường là trả phí.
+Thứ 5 là trợ lý dựng, cắt đoạn thừa, thêm phụ đề và đồ họa, ví dụ bằng HyperFrames.
+Cuối cùng là trợ lý đăng bài. Bạn xem, bấm đồng ý, nó mới lên lịch đăng, chẳng hạn qua Postiz.
+Nghe thì như chạy tự động, nhưng lúc đầu bạn phải mất công kết nối từng công cụ, và chất lượng vẫn phụ thuộc vào người duyệt. Ngoài ra, ở Việt Nam, video AI mô phỏng người thật phải được gắn nhãn, nên nhớ ghi rõ và chỉ dùng mặt, giọng của chính mình.
+Đừng dựng cả 6 cùng lúc. Kẹt khâu nào thì làm khâu đó trước.
+Lưu video lại để dựng dần, follow để xem thêm cách dùng AI làm nội dung, bình luận trợ lý bạn muốn thuê đầu tiên, và chia sẻ cho người bạn đang một mình làm kênh nhé.
