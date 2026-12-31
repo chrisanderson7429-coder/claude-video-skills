@@ -31,6 +31,8 @@ Video 1080×1920, 30 fps. Đọc `PHAN-TICH.md` trước khi dựng: đó là b�
 
 **Căn chữ không cần Whisper:** giọng đọc đúng nguyên văn và ngắt nghỉ rõ thì chạy `node scripts/align-pauses.mjs <giọng> <script.ts> <words.json>`. Đọc bảng in ra: mỗi cụm nên khoảng 155–230 ms/âm; cụm lệch hẳn là ghép sai.
 
+**Nhạc nền:** `node scripts/mix-music.mjs <video> <nhạc> <giọng> <ra.mp4>` lót nhạc vào video đã render, không render lại hình. Mức chuẩn: nhạc thấp hơn giọng khoảng 18–21 dB khi đang nói. Nguồn: incompetech.com (CC BY 4.0, phải ghi nguồn trong bài đăng; FreePD đã đóng cửa).
+
 **Con số ghi thêm trên hình** (giá, dung lượng, cấu hình, nước được dùng) phải tra nguồn trước; không có nguồn thì bỏ.
 
 ## Bảng màu
