@@ -43,11 +43,11 @@ const Rig: React.FC<{ keys: CamKeys; shakes?: number[]; env: number }> = ({ keys
   return null;
 };
 
-/** Cảnh 3D vừa khít ruột cửa sổ: phông tối, sàn nhám, đèn spot trên, ám xanh bên trái, ám ấm bên phải (tint = độ đậm hai màu ám). */
-export const Stage3D: React.FC<{ cam: CamKeys; shakes?: number[]; fov?: number; floor?: boolean; env?: number; tint?: number; children: React.ReactNode }> = ({ cam, shakes, fov = 32, floor = true, env = 0.42, tint = 1, children }) => (
+/** Cảnh 3D vừa khít ruột cửa sổ: phông tối, sàn nhám, đèn spot trên, ám xanh bên trái, ám ấm bên phải (tint = độ đậm hai màu ám; bg/ground = màu phông và sàn khi cần cảnh sáng). */
+export const Stage3D: React.FC<{ cam: CamKeys; shakes?: number[]; fov?: number; floor?: boolean; env?: number; tint?: number; bg?: string; ground?: string; children: React.ReactNode }> = ({ cam, shakes, fov = 32, floor = true, env = 0.42, tint = 1, bg = blend(P.dark, "#FFFFFF", 0.018), ground = blend(P.dark, "#FFFFFF", 0.13), children }) => (
   <ThreeCanvas width={L.win.w} height={L.win.h - L.bar} camera={{ fov, near: 0.1, far: 80 }} shadows="percentage" gl={{ antialias: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.12 }}>
-    <color attach="background" args={[blend(P.dark, "#FFFFFF", 0.018)]} />
-    <fog attach="fog" args={[blend(P.dark, "#FFFFFF", 0.018), 13, 26]} />
+    <color attach="background" args={[bg]} />
+    <fog attach="fog" args={[bg, 13, 26]} />
     <Rig keys={cam} shakes={shakes} env={env} />
     <hemisphereLight args={["#C9D3FF", "#1A1410", 0.42]} />
     <spotLight castShadow position={[1.6, 9, 6.5]} angle={0.5} penumbra={0.9} intensity={190} color="#FFF0E0" shadow-mapSize={[1024, 1024]} shadow-bias={-0.0006} shadow-radius={6} />
@@ -56,7 +56,7 @@ export const Stage3D: React.FC<{ cam: CamKeys; shakes?: number[]; fov?: number; 
     {floor && (
       <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.32, 0]}>
         <planeGeometry args={[60, 60]} />
-        <meshStandardMaterial color={blend(P.dark, "#FFFFFF", 0.13)} roughness={0.82} metalness={0.1} envMapIntensity={0.25} />
+        <meshStandardMaterial color={ground} roughness={0.82} metalness={0.1} envMapIntensity={0.25} />
       </mesh>
     )}
     {children}

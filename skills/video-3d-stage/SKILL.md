@@ -25,6 +25,14 @@ Video 1080×1920, 30 fps. Đọc `PHAN-TICH.md` trước khi dựng: đó là b�
 
 Động cơ phun lửa (`BrainEngine`) và đường bi (`MarbleRun`) giống clip mẫu nhất: chỉ là ví dụ trong template. Với kịch bản thật, nghĩ vật thể mới theo nội dung.
 
+## Video mẫu có giọng thật
+
+`src/videos/tin-ai-t12` (89 giây, 6 món, 28 cảnh) là mẫu tốt nhất để chép cho video tin tức hoặc giới thiệu công cụ. Khối dựng dùng lại nằm ở `src/three/Kit.tsx`: chữ và khối chữ, thanh nối, hộp bao, phễu lọc, thẻ giá, bộ máy tính, laptop, micro, rào chắn, phím bấm, biển token, dòng chữ/ảnh/video.
+
+**Căn chữ không cần Whisper:** giọng đọc đúng nguyên văn và ngắt nghỉ rõ thì chạy `node scripts/align-pauses.mjs <giọng> <script.ts> <words.json>`. Đọc bảng in ra: mỗi cụm nên khoảng 155–230 ms/âm; cụm lệch hẳn là ghép sai.
+
+**Con số ghi thêm trên hình** (giá, dung lượng, cấu hình, nước được dùng) phải tra nguồn trước; không có nguồn thì bỏ.
+
 ## Bảng màu
 
 Chọn bằng `palette` trong `defaultProps` ở `src/Root.tsx`, hoặc lúc render: `--props='{"palette":"tim"}'`. Có sẵn: `cam` (gần clip mẫu), `tim`, `bien`, `hong`, `gold`, `duong`; thêm bộ mới trong `PALETTES` (`src/theme.ts`). Trong cảnh, lấy màu từ `P` và `T`, không gõ mã màu nhấn trực tiếp. Xanh lá = xong và đỏ = lỗi không đổi theo bộ màu.

@@ -12,7 +12,7 @@ type V3 = [number, number, number];
 /** Khối vuông tí hon có màn hình làm mặt. Đỉnh đầu ở y = MASCOT_TOP để gắn phụ kiện. `hits` = các frame bị vật rơi trúng (bẹp rồi nảy). */
 export const MASCOT_TOP = 1.62;
 export const squash = (f: number, hits: number[]) => hits.reduce((a, h) => (f >= h && f < h + 24 ? a - 0.24 * Math.exp(-(f - h) / 5) * Math.cos((f - h) * 0.75) : a), 1);
-export const Mascot: React.FC<{ color?: string; hits?: number[]; blinks?: number[]; turn?: number; armLift?: number; happy?: boolean; children?: React.ReactNode }> = ({ color = P.hero, hits = [], blinks = [], turn = 0, armLift = 0, happy, children }) => {
+export const Mascot: React.FC<{ color?: string; hits?: number[]; blinks?: number[]; turn?: number; armLift?: number; happy?: boolean; run?: number; children?: React.ReactNode }> = ({ color = P.hero, hits = [], blinks = [], turn = 0, armLift = 0, happy, run = 0, children }) => {
   const f = useCurrentFrame();
   const sy = squash(f, hits), sx = 1 + (1 - sy) * 0.6;
   const breathe = Math.sin(f / 11) * 0.012;
@@ -20,7 +20,7 @@ export const Mascot: React.FC<{ color?: string; hits?: number[]; blinks?: number
   return (
     <group rotation={[0, turn, 0]}>
       <group scale={[sx, sy + breathe, sx]}>
-        {[-0.42, 0.42].map((x) => <RBox key={x} size={[0.34, 0.34, 0.42]} r={0.09} position={[x, 0.18, 0.04]}><Mat color={color} rough={0.5} /></RBox>)}
+        {[-0.42, 0.42].map((x) => <RBox key={x} size={[0.34, 0.34, 0.42]} r={0.09} position={[x, 0.18 + run * 0.16 * Math.max(0, Math.sin(f * 0.75 + (x > 0 ? Math.PI : 0))), 0.04 + run * 0.3 * Math.cos(f * 0.75 + (x > 0 ? Math.PI : 0))]}><Mat color={color} rough={0.5} /></RBox>)}
         <RBox size={[1.7, 1.36, 1.15]} r={0.17} position={[0, 0.94, 0]}><Mat color={color} rough={0.48} /></RBox>
         <RBox size={[1.28, 0.66, 0.1]} r={0.045} position={[0, 1.02, 0.56]}><Mat color="#141519" rough={0.22} metal={0.2} /></RBox>
         {[-0.3, 0.3].map((x) => (
