@@ -161,6 +161,7 @@ export const Last30: React.FC = () => {
           {rows.map(([t, v, c], i) => { const k = go(f, r - 14 + i * 5, 14); return <div key={t} style={{ marginTop: 25, opacity: Math.min(1, k * 2) }}><div style={{ fontSize: 33, fontWeight: 600, letterSpacing: "-0.6px", marginBottom: 9 }}>{t}</div><div style={{ height: 24, borderRadius: 12, background: "#EDF2F2" }}><div style={{ height: 24, borderRadius: 12, width: `${v * k * 100}%`, background: c }} /></div></div>; })}
         </div>
       </div>
+    <Toast at={r + 13} tone="ok" y={690}>Đã có danh sách đề tài</Toast>
     </Win>
   );
 };
@@ -196,12 +197,12 @@ export const Outlier: React.FC = () => {
   const f = useCurrentFrame(), a = at(2, "bài nào") - 5, h = overAt(), why = at(2, "và vì sao."), Y = 1.3, line = go(f, a + 6, 12);
   return (
     <Win i={1}>
-      <Stage3D shakes={[h]} cam={[[a, [1.5, 2.1, 8.2, 0, 1.3, 0]], [h, [0.4, 2.3, 8.9, 0, 1.55, 0]], [why + 30, [-0.7, 2.2, 7.8, 0.25, 1.6, 0]]]}>
+      <Stage3D shakes={[h]} cam={[[a, [1.5, 2.1, 8.2, 0, 1.3, 0]], [h, [0.4, 2.3, 8.9, 0, 1.55, 0]], [why + 30, [-0.4, 2.2, 8.8, 0.05, 1.6, 0]]]}>
         {VIEWS.map((v, i) => { const big = i === 4, k = big ? mix(0.35, 1, go(f, h - 5, 10)) : 1, y = v * k * go(f, a + i * 2, 10), x = (i - 3) * 0.72; return <group key={i} position={[x, -0.3, -0.3]}><RBox size={[0.54, Math.max(0.1, y), 0.54]} r={0.045} position={[0, y / 2, 0]}><Mat color={big && f > h - 3 ? COL[4] : "#6C7C85"} rough={0.35} glow={big && f > h ? 0.3 : 0} /></RBox><PlayCard color={big && f > h - 3 ? COL[4] : "#4A5860"} w={0.56} h={0.42} position={[0, y + 0.32, 0.05]} /></group>; })}
         <mesh position={[0, Y - 0.3, -0.3]} rotation={[-Math.PI / 2, 0, 0]} scale={[line, 1, 1]}><planeGeometry args={[5.4, 1.1]} /><meshBasicMaterial color={P.hero} transparent opacity={0.22} side={2} depthWrite={false} toneMapped={false} /></mesh><Beam a={[-2.7 * line, Y - 0.3, 0.27]} b={[2.7 * line, Y - 0.3, 0.27]} color={P.hero} r={0.025} />
-        <Txt text="mức bình thường" h={0.3} color="#8FE9F5" position={[-1.35, 1.95, 0.45]} />
+        <Txt text="mức bình thường" h={0.3} color="#8FE9F5" position={[-1.2, 1.95, 0.45]} />
         <Bot i={1} position={[-1.45, -0.3, 1.5]} rotation={[0, 0.7, 0]} scale={0.48} armLift={f > h ? 0.8 : 0.3} hits={[h]} /><Sparks at={h} from={[0.72, 2.6, 0]} n={34} />
-        {f > why - 2 && <group position={[1.75, 2.75, 0.4]} scale={pop(f, why - 2)}><Txt text="Vì sao?" h={0.55} color={P.gear} position={[0, 0, 0]} /></group>}
+        {f > why - 2 && <group position={[1.65, 2.75, 0.4]} scale={pop(f, why - 2)}><Txt text="Vì sao?" h={0.55} color={P.gear} position={[0, 0, 0]} /></group>}
       </Stage3D>
     </Win>
   );
@@ -256,11 +257,11 @@ export const Draft: React.FC = () => {
   const f = useCurrentFrame(), a = at(3, "rồi nó") - 5, w = at(3, "viết nháp") - 4, end = at(4, "Thứ 4") - 8, LN = [2.3, 2.5, 1.5, 2.4, 2.1, 1.2], per = (end - w) / LN.length, cur = Math.min(LN.length - 1, Math.max(0, Math.floor((f - w) / per))), u = lerp(f, w + cur * per, w + (cur + 0.9) * per), Y = (i: number) => 0.55 - i * 0.38;
   return (
     <Win i={2}>
-      <Stage3D cam={[[a, [-1.2, 2.2, 7.8, 0.1, 1.75, 0]], [end, [0.8, 2.1, 7.0, 0.15, 1.7, 0]]]}>
+      <Stage3D cam={[[a, [-1.2, 2.2, 7.8, 0.1, 1.75, 0]], [end, [0.6, 2.1, 7.9, 0.1, 1.7, 0]]]}>
         <group position={[0.45, 1.75, -0.4]} rotation={[-0.08, -0.08, 0]}><Panel k="draft" w={3.1} h={3.2} draw={(c, W, H) => { c.fillStyle = "#FBFBF8"; c.fillRect(0, 0, W, H); put(c, "Kịch bản nháp", 46, 82, 62, "#10181B", "left"); c.fillStyle = "#B48CFF"; c.fillRect(46, 134, 190, 8); }} frame="#DDE3E4" />
           {LN.map((l, i) => { const k = i < cur ? 1 : i === cur ? u : 0; return f > w && k > 0 && <mesh key={i} position={[-1.3 + (l * k) / 2, Y(i), 0.075]}><planeGeometry args={[l * k, 0.13]} /><meshBasicMaterial color={i === 0 ? COL[4] : "#5D6C73"} toneMapped={false} /></mesh>; })}
           <Pencil len={0.95} color={COL[0]} position={[f < w ? -0.8 : -1.3 + LN[cur] * u, f < w ? 0.9 : Y(cur) + Math.sin(f * 1.7) * 0.05, 0.12]} rotation={[0.7, 0, -1.05]} /></group>
-        <Bot i={2} gear={false} position={[-1.3, -0.3, 1.1]} rotation={[0, 0.65, 0]} scale={0.62} armLift={0.45 + 0.25 * Math.sin(f / 2)} happy={f > end - 24} blinks={[w + 10]} />
+        <Bot i={2} gear={false} position={[-1.2, -0.3, 1.1]} rotation={[0, 0.65, 0]} scale={0.6} armLift={0.45 + 0.25 * Math.sin(f / 2)} happy={f > end - 24} blinks={[w + 10]} />
       </Stage3D>
     </Win>
   );
@@ -368,7 +369,7 @@ export const Calendar: React.FC = () => {
         {Array.from({ length: 21 }, (_, i) => <div key={i} style={{ position: "absolute", left: 44 + (i % 7) * (CW + 4), top: 208 + Math.floor(i / 7) * (CH + 6), width: CW, height: CH, borderRadius: 14, background: "#F0F5F4", padding: "8px 12px", boxSizing: "border-box", fontSize: 24, fontWeight: 600, color: "#9AA8AC" }}>{i + 5}</div>)}
         {cell.map(([x, y, t, k], i) => { const s = pop(f, H[i]); return f >= H[i] && <div key={i} style={{ position: "absolute", left: 44 + x * (CW + 4) + 5, top: 208 + y * (CH + 6) + 46, width: CW - 10, height: CH - 54, borderRadius: 12, background: COL[k], scale: String(s), display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8 }}><div style={{ width: 0, height: 0, borderLeft: "26px solid #fff", borderTop: "16px solid transparent", borderBottom: "16px solid transparent" }} /><span style={{ fontSize: 25, fontWeight: 700, color: "#10181B" }}>{t}</span></div>; })}
       </div>
-      <Cursor x={c[0]} y={c[1]} hand press={H.some((h) => f >= h - 1 && f < h + 3)} />
+      <Cursor x={c[0]} y={c[1]} hand press={H.some((h) => f >= h - 1 && f < h + 3)} /><Toast at={H[6] + 5} tone="ok" y={680}>Đã lên lịch 7 bài</Toast>
     </Win>
   );
 };
