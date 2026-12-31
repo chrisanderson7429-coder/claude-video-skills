@@ -15,7 +15,7 @@ export type HeadlineOpts = {
 type Unit = { words: Word[]; key: boolean; sel: boolean; w: number; line: number };
 type Page = { units: Unit[]; from: number; to: number; lines: number; hero: boolean };
 
-const SIZE = 70, LINE = 92, MAX = 890, GAP = 17, TRACK = "-2.6px";
+const SIZE = 70, LINE = 92, WIDE = 890, GAP = 17, TRACK = "-2.6px";
 /** Frame một từ bắt đầu hiện. Từ đầu tiên của video hiện ngay từ frame 0 để ảnh bìa không bị trống. */
 const start = (w: Word) => (w.i === 0 ? -5 : msToF(w.s) - 2);
 const measure = (t: string) => measureText({ text: t, fontFamily: SANS, fontSize: SIZE, fontWeight: "600", letterSpacing: TRACK }).width;
@@ -53,6 +53,7 @@ const paginate = ({ keep = [], breaks = [], hero = [] }: HeadlineOpts): Page[] =
     // mỗi trang chỉ một khung chọn: giữ cụm cuối, các cụm trước chuyển thành chữ trắng đậm
     units.filter((u) => u.sel).slice(0, -1).forEach((u) => { u.sel = false; u.key = true; });
     units.forEach((u) => (u.w = measure(u.words.map((x) => x.t).join(" ")) + (u.sel ? 28 : 0)));
+    const big = starts(HR, ws[0].i), MAX = big ? 600 : WIDE; // chữ phóng to phải chừa mép khung
     const total = units.reduce((a, u) => a + u.w + GAP, -GAP);
     // cân hai dòng cho đều thay vì nhồi đầy dòng đầu
     const target = total <= MAX ? MAX : Math.max(total / Math.ceil(total / MAX) + 70, 0);
@@ -64,7 +65,7 @@ const paginate = ({ keep = [], breaks = [], hero = [] }: HeadlineOpts): Page[] =
     const next = groups[gi + 1];
     const end = msToF(ws[ws.length - 1].e);
     return {
-      units, lines: line + 1, hero: starts(HR, ws[0].i), from: gi === 0 ? 0 : msToF(ws[0].s) - 2,
+      units, lines: line + 1, hero: big, from: gi === 0 ? 0 : msToF(ws[0].s) - 2,
       to: next ? Math.max(msToF(next[0].s) - 5, end - 2) : end + 9999,
     };
   });
@@ -104,7 +105,7 @@ export const Headline: React.FC<{ mode: Mode; opts?: HeadlineOpts }> = ({ mode, 
           const box = go(f, start(u.words[0]), 5);
           return (
             <div key={`${l}-${k}`} style={{ position: "absolute", left: left + (1 - inn[k]) * 16, top: -height / 2 + l * LINE, width: u.w, textAlign: "center", opacity: Math.min(1, inn[k] * 1.1), filter: inn[k] < 0.98 ? `blur(${mix(14, 0, inn[k])}px)` : undefined, color: u.sel ? (SK.mark === "fill" ? inkOn(c.selLine) : SK.mark === "bracket" ? c.selLine : c.selInk) : c.ink }}>
-              {u.sel && SK.mark === "fill" && <div style={{ position: "absolute", inset: "8px -4px 4px -4px", background: c.selLine, borderRadius: 16, rotate: "-1.2deg", clipPath: `inset(0 ${(1 - box) * 100}% 0 0 round 16px)` }} />}
+              {u.sel && SK.mark === "fill" && <div style={{ position: "absolute", inset: "0px -4px 2px -4px", background: c.selLine, borderRadius: 16, rotate: "-1.2deg", clipPath: `inset(0 ${(1 - box) * 100}% 0 0 round 16px)` }} />}
               {u.sel && SK.mark === "bracket" && (
                 <svg style={{ position: "absolute", left: -6, top: 4, overflow: "visible", opacity: box }} width={u.w + 12} height={LINE - 6} fill="none" stroke={c.selLine} strokeWidth={5} strokeLinecap="round"><path d={`M20 2H2V${LINE - 8}H20M${u.w - 8} 2h18V${LINE - 8}h-18`} /></svg>
               )}

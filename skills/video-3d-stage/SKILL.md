@@ -19,6 +19,12 @@ Video 1080×1920, 30 fps. Đọc `PHAN-TICH.md` trước khi dựng: đó là b�
 8. **Khung 0 phải có vật thể đang chuyển động**: đó là ảnh bìa.
 9. Không dùng linh vật của Claude, nhân vật, tên hay ảnh đại diện của kênh khác. Nhân vật mặc định là `Mascot` trong template; hỏi người dùng tên kênh và màu thương hiệu nếu chưa có.
 
+## Phong cách đã chốt
+
+**Mặc định cho mọi video mới, trừ khi người dùng nói khác:** màu `bien` (xanh ngọc + cam) với `skin` = `dots` + `fill` + `dot` + `socket`. Đã đặt sẵn trong `defaultProps` ở `src/Root.tsx`; chép nguyên khi thêm composition.
+
+Động cơ phun lửa (`BrainEngine`) và đường bi (`MarbleRun`) giống clip mẫu nhất: chỉ là ví dụ trong template. Với kịch bản thật, nghĩ vật thể mới theo nội dung.
+
 ## Bảng màu
 
 Chọn bằng `palette` trong `defaultProps` ở `src/Root.tsx`, hoặc lúc render: `--props='{"palette":"tim"}'`. Có sẵn: `cam` (gần clip mẫu), `tim`, `bien`, `hong`, `gold`, `duong`; thêm bộ mới trong `PALETTES` (`src/theme.ts`). Trong cảnh, lấy màu từ `P` và `T`, không gõ mã màu nhấn trực tiếp. Xanh lá = xong và đỏ = lỗi không đổi theo bộ màu.
