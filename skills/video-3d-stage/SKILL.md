@@ -29,6 +29,10 @@ Video 1080×1920, 30 fps. Đọc `PHAN-TICH.md` trước khi dựng: đó là b�
 
 `src/videos/tin-ai-t12` (89 giây, 6 món, 28 cảnh) là mẫu tốt nhất để chép cho video tin tức hoặc giới thiệu công cụ. Khối dựng dùng lại nằm ở `src/three/Kit.tsx`: chữ và khối chữ, thanh nối, hộp bao, phễu lọc, thẻ giá, bộ máy tính, laptop, micro, rào chắn, phím bấm, biển token, dòng chữ/ảnh/video.
 
+`src/videos/5-repo` (90 giây, 5 món, 31 cảnh) là mẫu cho chủ đề học tập, xin việc, hệ thống. Khối dựng riêng nằm ở `src/three/KitWork.tsx`: `Panel` (bảng/màn hình/tờ giấy vẽ canvas), cửa có biển, sách, máy bay giấy, khối băng vỡ được, mũ cử nhân, mũ bảo hộ, tủ máy chủ, đám đông, lưới đóng góp GitHub. Cảnh kêu gọi 4 phím dùng lại được: `components/KeysCTA.tsx`. Video giới thiệu repo thì để địa chỉ repo ở thanh `url` của cửa sổ.
+
+Giọng thu nhỏ hơn khoảng −17 LUFS thì tăng âm lượng trước (`volume` + `alimiter`), không đổi tốc độ.
+
 **Căn chữ không cần Whisper:** giọng đọc đúng nguyên văn và ngắt nghỉ rõ thì chạy `node scripts/align-pauses.mjs <giọng> <script.ts> <words.json>`. Đọc bảng in ra: mỗi cụm nên khoảng 155–230 ms/âm; cụm lệch hẳn là ghép sai.
 
 **Nhạc nền:** `node scripts/mix-music.mjs <video> <nhạc> <giọng> <ra.mp4>` lót nhạc vào video đã render, không render lại hình. Mức chuẩn: nhạc thấp hơn giọng khoảng 18–21 dB khi đang nói. Nguồn: incompetech.com (CC BY 4.0, phải ghi nguồn trong bài đăng; FreePD đã đóng cửa).
