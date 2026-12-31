@@ -4,7 +4,7 @@ import { blend, C, L, MONO, P, SANS, T } from "../../theme";
 import { at, EASE_IO, go, mix, pop, rnd, track } from "../../lib";
 import { CheckDot, Cursor, Toast, Window } from "../../components/Window";
 import { CamKeys, Dust, Podium, project, RBox, Mat, Sparks, Stage3D } from "../../three/Stage3D";
-import { ease, Robot, RobotIcon } from "../../three/Robot";
+import { Mascot } from "../../three/Props";
 import { Beam, Block, Clock, fall, Funnel, Gate, Key3D, Laptop, MediaStream, Mic, PagePile, PcSet, PriceTag, TokenSea, Treadmill, Txt, V3, WireBox } from "../../three/Kit";
 
 // ───────── 6 món: tên, màu, icon ─────────
@@ -19,7 +19,7 @@ export const ITEMS = [
   { name: "Qwen4-35B-A3B", color: "#FF8A4C", d: "M12 6c-2-1.800-5-2-8.500-1.500v13.500C7 17.500 10 17.700 12 19.500c2-1.800 5-2 8.500-1.500V4.500C17 4 14 4.200 12 6zM12 6v13.500" },
 ].map((x) => ({ ...x, icon: ico(x.d, x.color) }));
 const COLORS = ITEMS.map((x) => x.color);
-const Dot: React.FC<{ i?: number }> = ({ i }) => i === undefined ? <RobotIcon size={30} /> : <div style={{ width: 26, height: 26 }}>{ITEMS[i].icon}</div>;
+const Dot: React.FC<{ i?: number }> = ({ i }) => i === undefined ? <div style={{ width: 22, height: 22, borderRadius: 7, background: P.hero }} /> : <div style={{ width: 26, height: 26 }}>{ITEMS[i].icon}</div>;
 const Win: React.FC<{ i?: number; title: string; mode?: "dark" | "light"; bounceAt?: number; children: React.ReactNode }> = ({ i, mode = "dark", ...p }) => <Window mode={mode} icon={<Dot i={i} />} {...p} />;
 
 // ───────── 1. AI đổi nhanh: công cụ mới liên tục hất công cụ cũ ─────────
@@ -32,14 +32,14 @@ export const Hook: React.FC = () => {
       <Stage3D shakes={[D[0], D[1], D[2], D[3], D[4], big]} cam={[
         [0, [1.6, 2.2, 5.6, 0, 1.9, 0]], [34, [0.5, 2.4, 7.4, 0, 1.75, 0]], [D[4] + 6, [-0.6, 2.3, 7.2, 0, 1.75, 0]], [big - 8, [-0.3, 2.2, 6.6, 0, 1.7, 0]], [big + 10, [0.4, 2.7, 9.0, 0, 2.0, 0]], [big + 50, [0.2, 2.7, 8.6, 0, 1.95, 0]]]}>
         <Podium pulseAt={big} /><Dust at={big} n={20} /><Sparks at={big} from={[0, 1.9, 0.5]} n={34} />{D.slice(0, 5).map((d) => <Sparks key={d} at={d} from={[0, 1.8, 0.5]} n={10} speed={0.8} />)}
-        <Robot hits={D} blinks={[D[4] + 14, big + 8, big + 20]} happy={f > love && f < big - 5} thumb={ease(f, love) - ease(f, big - 6, 0, 1, 6)} armLift={0.1 + ease(f, big, 0, 0.75, 5) - ease(f, big + 16, 0, 0.6, 12)} turn={0.12 * Math.sin(f / 14)}>
+        <Mascot hits={D} blinks={[D[4] + 14, big + 8, big + 20]} happy={f > love && f < big - 5} armLift={f > love && f < big ? 0.55 : 0.1} turn={0.12 * Math.sin(f / 14)}>
           {D.map((d, i) => {
             const next = D[i + 1] ?? 1e6, g = Math.max(0, f - next + 1), s = i % 2 ? -1 : 1, last = i === 5;
             if (f < d - 8 || g > 26) return null;
             const h = last ? 1.15 : 0.62, w = last ? 2.5 : 1.6;
             return <group key={i} position={[s * g * 0.17, h / 2 + fall(f, d, i ? 3.4 : 1.5) + g * 0.16 - g * g * 0.013, g * 0.05]} rotation={[g * 0.05, 0, -s * g * 0.13]}><Block text={last ? "MỚI" : `AI ${i + 1}.0`} bg={cols[i]} size={[w, h, last ? 1.1 : 0.8]} /></group>;
           })}
-        </Robot>
+        </Mascot>
       </Stage3D>
     </Win>
   );
@@ -52,7 +52,7 @@ export const Busy: React.FC = () => {
     <Win title="Tin AI tháng 12">
       <Stage3D cam={[[a, [-1.3, 2.7, 8.4, 0, 2.2, 0]], [flood + 8, [0.3, 2.5, 8.6, 0, 1.85, 0]], [flood + 62, [0.9, 2.2, 7.4, 0, 1.5, 0]]]}>
         <Clock position={[0, 3.35, -1.1]} speed={0.34} />
-        <Robot blinks={[a + 10, flood + 20, flood + 40, flood + 52]} armLift={ease(f, flood) * (0.75 + 0.3 * Math.sin(f * 0.7))} turn={f > flood ? 0.16 * Math.sin(f * 0.45) : 0.25 * Math.sin(f / 7)} run={f < flood ? 0.8 : 0} />
+        <Mascot blinks={[a + 10, flood + 20, flood + 40, flood + 52]} armLift={f > flood ? 0.75 + 0.35 * Math.sin(f * 0.7) : 0} turn={f > flood ? 0.16 * Math.sin(f * 0.45) : 0.25 * Math.sin(f / 7)} run={f < flood ? 0.8 : 0} />
         <PagePile from={flood - 8} />
       </Stage3D>
     </Win>
@@ -67,7 +67,7 @@ export const Behind: React.FC = () => {
     <Win title="Tin AI tháng 12">
       <Stage3D cam={[[a, [2.5, 2.7, 7.2, 0, 1.0, 0]], [slip, [1.7, 2.6, 7.4, 0, 1.0, -0.4]], [slip + 40, [0.8, 2.3, 7.6, 0, 0.9, -1.2]]]}>
         <Treadmill speed={0.2} />
-        <group position={[0, 0.04 + Math.abs(Math.sin(f * 0.75)) * 0.09, z]}><Robot run={1.2} blinks={[slip + 6, slip + 18]} /></group>
+        <group position={[0, 0.04 + Math.abs(Math.sin(f * 0.75)) * 0.09, z]}><Mascot run={1.2} armLift={0.3 + 0.4 * Math.sin(f * 0.75)} blinks={[slip + 6, slip + 18]} /></group>
         {Array.from({ length: 12 }, (_, i) => {
           const t = (f - a + 14 - i * 6.5) / 34; if (t < 0 || t > 1) return null;
           const s = i % 2 ? 1 : -1;
@@ -85,7 +85,7 @@ export const Filter: React.FC = () => {
     <Win title="Bộ lọc tin">
       <Stage3D cam={[[a, [1.0, 4.4, 8.4, 0, 3.1, 0]], [six + 4, [0.2, 3.0, 9.2, 0, 2.0, 0]], [six + 80, [-0.3, 2.6, 9.6, 0, 1.25, 0.4]]]}>
         <Funnel from={a} outAt={six - 14} colors={COLORS} />
-        <group position={[-2.15, -0.3, -0.7]} scale={0.8} rotation={[0, 0.4, 0]}><Robot armLift={0.15} thumb={ease(f, six + 46)} happy={f > six + 60} blinks={[six]} /></group>
+        <group position={[-2.15, -0.3, -0.7]} scale={0.8} rotation={[0, 0.4, 0]}><Mascot armLift={0.5} happy={f > six + 20} blinks={[six]} /></group>
       </Stage3D>
       <div style={{ position: "absolute", inset: 0, background: P.dark, opacity: 0.62 * go(f, six, 6) * (1 - go(f, six + 44, 8)) }} />
     </Win>
@@ -98,7 +98,7 @@ export const Free: React.FC = () => {
     <Win title="Bộ lọc tin">
       <Stage3D cam={[[a, [-1.2, 2.1, 7.6, 0, 1.9, 0]], [open + 34, [0.9, 2.2, 7.0, 0, 1.95, 0]]]}>
         <Podium />
-        <group scale={0.92}><Robot armLift={0.1} thumb={ease(f, a + 10)} happy={f > open + 4} blinks={[a + 24]} /></group>
+        <group scale={0.92}><Mascot armLift={0.65} happy blinks={[]} /></group>
         <group position={[0, fall(f, a + 8, 2.6, 8), 0.2]}><PriceTag front="0đ" back="</>" flip={go(f, open - 4, 16, EASE_IO)} position={[0, 2.72, 0]} /></group>
         <Sparks at={open + 6} from={[0, 2.7, 0.6]} n={20} color="#fff" />
       </Stage3D>
@@ -114,7 +114,7 @@ export const Home: React.FC<{ from: number; plug: number; i?: number; title: str
       <Stage3D shakes={[plug]} env={0.5} cam={[[from, [-1.6, 2.7, 8.6, 0.15, 1.3, 0]], [plug, [-0.5, 2.4, 8.8, 0.15, 1.3, 0]], [plug + 60, [0.9, 2.2, 8.0, 0.1, 1.3, 0]]]}>
         <PcSet on={on} rows={rows}>
           <group position={[1.75, 2.1 + y, -0.1]} rotation={[0, (1 - go(f, plug - 10, 14)) * 4 - 0.22, 0]}><RBox size={[0.62, 0.62, 0.62]} r={0.14}><Mat color={i === undefined ? P.accent : ITEMS[i].color} rough={0.3} glow={0.35} /></RBox></group>
-          <group position={[-1.8, 0, 0.85]} scale={0.54} rotation={[0, 0.35, 0]}><Robot happy={f > plug + 14} thumb={ease(f, plug + 3)} blinks={[plug - 12]} /></group>
+          <group position={[-1.8, 0, 0.85]} scale={0.46} rotation={[0, 0.35, 0]}><Mascot happy={f > plug + 4} armLift={f > plug ? 0.6 : 0.1} blinks={[plug - 12]} /></group>
         </PcSet>
         <Sparks at={plug} from={[1.75, 1.9, 0.6]} n={24} />
       </Stage3D>
@@ -131,9 +131,9 @@ export const MicDrop: React.FC = () => {
     <Win i={0} title="Microsoft">
       <Stage3D shakes={[m]} cam={[[a, [0, 2.3, 8.2, 0, 1.5, 0]], [m, [0.3, 2.3, 7.8, 0, 1.45, 0]], [n + 4, [1.5, 1.9, 5.6, 0.35, 1.45, 0]], [n + 60, [0.7, 1.9, 5.2, 0.3, 1.4, 0]]]}>
         <Podium pulseAt={m} /><Dust at={m} /><Sparks at={m} from={[0.9, 0.4, 0.8]} n={22} />
-        <group position={[-0.65, 0, -0.1]} rotation={[0, 0.3, 0]} scale={0.92}><Robot hits={[m]} blinks={[a + 8, m + 14]} armLift={0.1 + ease(f, m, 0, 0.2)} happy={f > n + 26} /></group>
+        <group position={[-0.65, 0, -0.1]} rotation={[0, 0.3, 0]} scale={0.92}><Mascot hits={[m]} blinks={[a + 8, m + 14]} armLift={0.25 + 0.2 * Math.sin(f / 5)} happy={f > n + 12} /></group>
         <group position={[1.0, 0.03 + fall(f, m, 4.5), 0.75]}><Mic glow={f > n ? 0.5 + 0.5 * Math.sin(f / 2.5) : 0} /></group>
-        {f > n - 2 && [0, 1, 2].map((k) => { const t = ((f - n) / 24 + k / 3) % 1; return <mesh key={k} position={[0.55 - t * 0.5, 1.6, -0.75]} rotation={[0, 0.9, 0]}><ringGeometry args={[0.45 + t * 0.32, 0.48 + t * 0.32, 48, 1, 2.1, 2.1]} /><meshBasicMaterial color={P.gear} transparent opacity={(1 - t) * 0.8} toneMapped={false} /></mesh>; })}
+        {f > n - 2 && [0, 1, 2].map((k) => { const t = ((f - n) / 24 + k / 3) % 1; return <mesh key={k} position={[0.55 - t * 0.5, 1.52, 0.8]} rotation={[0, 0.9, 0]}><ringGeometry args={[0.45 + t * 0.32, 0.48 + t * 0.32, 48, 1, 2.1, 2.1]} /><meshBasicMaterial color={P.gear} transparent opacity={(1 - t) * 0.8} toneMapped={false} /></mesh>; })}
       </Stage3D>
     </Win>
   );
@@ -198,14 +198,14 @@ export const Visor: React.FC = () => {
     <Win i={1} title="Ai2">
       <Stage3D shakes={[v]} cam={[[a, [-1.7, 2.0, 7.6, 0, 1.4, 0]], [v, [-0.9, 1.8, 6.0, 0, 1.25, 0]], [v + 30, [1.1, 1.7, 5.0, 0, 1.15, 0]]]}>
         <Podium pulseAt={v} />
-        <Robot hits={[v]} blinks={[a + 12]} armLift={0.2} turn={track(f, [[a, [0.5]], [v - 4, [0]], [v + 30, [0.25]]])[0]}>
-          <group position={[0, -0.54, 0.86 + z]} rotation={[0, z * 0.5, 0]} scale={0.8}>
+        <Mascot hits={[v]} blinks={[a + 12]} armLift={0.2} turn={track(f, [[a, [0.5]], [v - 4, [0]], [v + 30, [0.25]]])[0]}>
+          <group position={[0, -0.6, 0.78 + z]} rotation={[0, z * 0.5, 0]}>
             <RBox size={[1.5, 0.66, 0.36]} r={0.14}><Mat color="#F1F3F5" rough={0.35} /></RBox>
             <RBox size={[1.26, 0.46, 0.1]} r={0.045} position={[0, 0, 0.17]}><Mat color="#11151B" rough={0.15} metal={0.4} /></RBox>
             {[-0.33, 0.33].map((x) => <group key={x} position={[x, 0, 0.23]}><mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.18, 0.18, 0.09, 40]} /><Mat color="#2B3038" metal={0.8} rough={0.25} /></mesh><mesh position={[0, 0, 0.05]}><circleGeometry args={[0.12, 32]} /><meshBasicMaterial color={ITEMS[1].color} toneMapped={false} /></mesh>
               {beam > 0 && <mesh position={[0, 0, 0.05 + beam * 1.6]} rotation={[-Math.PI / 2, 0, 0]}><coneGeometry args={[0.55 * beam, 3.2 * beam, 32, 1, true]} /><meshBasicMaterial color={ITEMS[1].color} transparent opacity={0.13} side={2} depthWrite={false} toneMapped={false} /></mesh>}</group>)}
           </group>
-        </Robot>
+        </Mascot>
         <Sparks at={v} from={[0, 1.05, 0.9]} n={22} color="#BFE0FF" />
       </Stage3D>
     </Win>
@@ -232,7 +232,7 @@ export const Room: React.FC = () => {
           <mesh castShadow position={[0, 0.32, 0]}><cylinderGeometry args={[0.38, 0.28, 0.64, 32]} /><Mat color="#F4F1EA" rough={0.6} /></mesh>
           {Array.from({ length: 9 }, (_, i) => <mesh key={i} castShadow position={[Math.cos(i * 2.4) * 0.3, 1.0 + (i % 5) * 0.2, Math.sin(i * 2.4) * 0.3]} rotation={[Math.sin(i) * 0.6, i, Math.cos(i * 2.4) * -0.7]} scale={[0.16, 0.46, 0.07]}><sphereGeometry args={[1, 20, 14]} /><Mat color={i % 2 ? "#3FA873" : "#2F8F60"} rough={0.6} /></mesh>)}
         </group>
-        <group position={[EYE[0], -0.32, EYE[2]]} scale={0.55} rotation={[0, 2.5, 0]}><Robot blinks={[a + 20]} /></group>
+        <group position={[EYE[0], -0.32, EYE[2]]} scale={0.55} rotation={[0, 2.5, 0]}><Mascot blinks={[a + 20]} /></group>
         {THINGS.map((t, i) => <WireBox key={t.name} center={t.c} size={t.s} color={ITEMS[1].color} grow={go(f, sp + 4 + i * 6, 10)} />)}
         {THINGS.map((t, i) => { const k = go(f, far - 6 + i * 6, 9), b: V3 = [t.c[0], -0.24, t.c[2]], o: V3 = [EYE[0], -0.24, EYE[2]]; return k > 0 && <Beam key={t.name} a={o} b={o.map((v, q) => mix(v, b[q], k)) as V3} color={P.gear} r={0.026} />; })}
       </Stage3D>
@@ -276,7 +276,7 @@ export const Small: React.FC = () => {
   return (
     <Win i={2} title="CrowdGPT">
       <Stage3D shakes={[small + 14]} cam={[[a, [-0.8, 1.4, 6.3, -0.15, 0.8, 0]], [small - 4, [-0.4, 1.4, 5.8, -0.1, 0.8, 0]], [small + 18, [-0.6, 2.0, 9.8, 0.3, 2.0, 0]], [low + 44, [0.2, 1.8, 9.4, 0.3, 2.1, 0]]]}>
-        <group position={[-1.0, -0.3, 0]} rotation={[0, 0.55, 0]} scale={0.9}><Robot happy={f > a + 12 && f < small} blinks={[small + 6, low + 8]} thumb={ease(f, a + 4) - ease(f, small)} /></group>
+        <group position={[-1.0, -0.3, 0]} rotation={[0, 0.55, 0]} scale={0.9}><Mascot happy={f < small} blinks={[small + 6, low + 8]} armLift={f < small ? 0.7 : 0} /></group>
         <group position={[0.75, -0.02 + (f < small ? Math.abs(Math.sin(f / 6)) * 0.14 : 0), 0.5]} rotation={[0, f * 0.03, 0]}><RBox size={[0.56, 0.56, 0.56]} r={0.12}><Mat color={col} glow={0.4} rough={0.3} /></RBox></group>
         <Txt text="CrowdGPT" h={0.3} color={col} position={[0.75, 0.52, 0.55]} />
         {rise > 0 && <group position={[2.35, -0.32 - (1 - rise) * 5.4, -1.1]}><RBox size={[1.9, 5.2, 1.9]} r={0.16} position={[0, 2.6, 0]}><Mat color="#8A929E" rough={0.4} metal={0.3} /></RBox><Txt text="Mô hình lớn" h={0.36} position={[-0.02, 3.5, 0.97]} />
@@ -295,7 +295,7 @@ export const Fort: React.FC = () => {
   return (
     <Win i={3} title="Google Labs · Pillowfort">
       <Stage3D env={0.55} cam={[[a, [-1.6, 1.6, 7.4, 0, 1.1, 0]], [a + 40, [0.4, 1.9, 7.8, 0, 1.4, 0]], [a + 72, [0.7, 1.7, 7.0, 0, 1.3, 0]]]}>
-        <group position={[0, -0.32, -0.2]} scale={0.82}><Robot happy={f > a + 44} armLift={0.1} blinks={[a + 20, a + 34]} /></group>
+        <group position={[0, -0.32, -0.2]} scale={0.82}><Mascot happy={f > a + 44} armLift={0.4} blinks={[a + 20, a + 34]} /></group>
         {PILLOWS.map((q, i) => { const t = a + 4 + i * 5, sq = f < t ? 0 : 0.3 * Math.exp(-(f - t) / 4) * Math.cos((f - t) * 0.8); return f > t - 8 && <group key={i} position={[q.p[0], q.p[1] - 0.26 + fall(f, t, 4), q.p[2]]} rotation={[0, 0, q.r]} scale={[1 + sq * 0.4, 1 - sq, 1 + sq * 0.4]}><RBox size={q.s} r={0.27}><Mat color={q.c} rough={0.85} /></RBox></group>; })}
         <Beam a={[0, 2.7, 0]} b={[0, 2.7 + 0.95 * go(f, a + 46, 8), 0]} color="#fff" r={0.025} />
         {f > a + 46 && <mesh position={[0.32, 3.42, 0]} rotation={[0, 0, Math.sin(f / 5) * 0.06]} scale={pop(f, a + 48)}><planeGeometry args={[0.6, 0.38]} /><meshBasicMaterial color={P.accent} side={2} toneMapped={false} /></mesh>}
@@ -308,7 +308,7 @@ export const Fort: React.FC = () => {
 const LV: [number, number, number][] = [[-2.15, 0.1, 1.5], [-0.35, 0.85, 1.2], [1.35, 1.6, 1.3]];
 const COINS: [number, number][] = [[-1.25, 1.75], [-0.35, 1.75], [0.55, 2.5]];
 export const Sketch: React.FC = () => {
-  const f = useCurrentFrame(), a = at(4, "bạn tả") - 7, d = at(4, "hoặc") - 6, tx = "Game nhảy nhặt xu, có chú robot";
+  const f = useCurrentFrame(), a = at(4, "bạn tả") - 7, d = at(4, "hoặc") - 6, tx = "Game nhảy nhặt xu, có robot xanh";
   const X = (x: number) => 452 + x * 150, Y = (y: number) => 700 - y * 150, n = Math.floor(Math.max(0, f - a - 2) * 2.2);
   const line = (k: string, p: string, t: number, c = "#1B1D21", w = 7) => <path key={k} d={p} pathLength={1} stroke={c} strokeWidth={w} strokeDasharray={1} strokeDashoffset={1 - go(f, d + t, 8, (u) => u)} opacity={f > d + t ? 1 : 0} />;
   const wob = (x: number, y: number, w: number) => `M${X(x - w / 2)} ${Y(y)} q${w * 38} -9 ${w * 75} 2 t${w * 75} -3 l3 44 q${-w * 60} 9 ${-w * 150} -2 z`;
@@ -318,7 +318,7 @@ export const Sketch: React.FC = () => {
       <svg width={904} height={822} style={{ position: "absolute", inset: 0 }} fill="none" strokeLinecap="round" strokeLinejoin="round">
         {Array.from({ length: 12 }, (_, i) => Array.from({ length: 9 }, (_, j) => <circle key={`${i}-${j}`} cx={60 + i * 71} cy={175 + j * 74} r={2.5} fill="#D3DBDA" />))}
         {LV.map(([x, y, w], i) => line(`l${i}`, wob(x, y, w), i * 4))}
-        {line("body", `M${X(-2.5) + 22} ${Y(1.02)} h62 q24 0 24 24 v36 q0 24 -24 24 h-62 q-24 0 -24 -24 v-36 q0 -24 24 -24 z M${X(-2.5) - 2} ${Y(1.02) + 26} q-16 0 -16 16 t16 16 M${X(-2.5) + 108} ${Y(1.02) + 26} q16 0 16 16 t-16 16 M${X(-2.5) + 36} ${Y(1.02) + 34} v16 M${X(-2.5) + 70} ${Y(1.02) + 34} v16`, 5, T.light.selLine, 8)}
+        {line("body", `M${X(-2.5)} ${Y(0.95)} h95 v88 h-95 z M${X(-2.5) + 26} ${Y(0.95) + 34} v18 M${X(-2.5) + 68} ${Y(0.95) + 34} v18`, 5, T.light.selLine, 8)}
         {COINS.map(([x, y], i) => line(`c${i}`, `M${X(x) + 24} ${Y(y)} a24 24 0 1 1 -48 0 a24 24 0 1 1 48 0`, 12 + i * 3, "#D9960A"))}
         {line("flag", `M${X(1.7)} ${Y(1.65)} v-150 l74 32 l-74 32`, 20, T.light.selLine, 8)}
       </svg>
@@ -340,7 +340,7 @@ export const Game: React.FC = () => {
         {COINS.map(([x, y], k) => k >= got && <mesh key={k} position={[x, y + Math.sin(f / 7 + k) * 0.06, 0]} rotation={[Math.PI / 2, 0, f * 0.1 * deep + 0.0]} scale={pop(f, a + 8 + k * 2)}><cylinderGeometry args={[0.2, 0.2, 0.07, 32]} /><Mat color="#FFC93C" metal={0.5} rough={0.25} glow={0.4} /></mesh>)}
         <group position={[1.72, 1.8, -0.3 * deep]}><Beam a={[0, 0, 0]} b={[0, 1.3, 0]} color="#fff" r={0.035} /><mesh position={[0.3, 1.1, 0]}><planeGeometry args={[0.6, 0.38]} /><meshBasicMaterial color={P.accent} side={2} toneMapped={false} /></mesh></group>
         {Array.from({ length: 6 }, (_, k) => <group key={k} position={[-4.5 + k * 1.8 - ((f * 0.008) % 1.8), 3.3 + rnd(k) * 0.9, -4]} scale={0.5 + rnd(k + 2) * 0.3}>{[-0.6, 0, 0.6].map((x) => <mesh key={x} position={[x, x === 0 ? 0.22 : 0, 0]} scale={x === 0 ? 0.62 : 0.45}><sphereGeometry args={[1, 24, 18]} /><Mat color="#DCEBFA" rough={1} glow={0.25} /></mesh>)}</group>)}
-        <group position={[pos[0], pos[1] - 0.12, 0]} scale={0.56}><Robot turn={move ? 0.7 : 0.35} armLift={move ? 0.9 : 0.2} happy={f > end} run={0} hits={[H[2][0], end]} /></group>
+        <group position={[pos[0], pos[1] - 0.12, 0]} scale={0.46}><Mascot turn={move ? 0.7 : 0.35} armLift={move ? 0.9 : 0.2} happy={f > end} run={0} hits={[H[2][0], end]} /></group>
         <Sparks at={end} from={[1.2, 2, 0.3]} n={26} color="#FFE08A" />
       </Stage3D>
       <div style={{ position: "absolute", left: 32, top: 28, padding: "10px 24px", borderRadius: 40, background: "rgba(5,11,14,.72)", color: "#FFD35C", fontFamily: MONO, fontWeight: 700, fontSize: 32 }}>● {got}/3</div>
@@ -356,7 +356,7 @@ export const Limits: React.FC = () => {
     <Win i={3} title="Pillowfort">
       <Stage3D shakes={[g]} env={0.5} cam={[[a, [-0.5, 1.9, 7.0, -0.3, 1.35, 0]], [vn - 4, [-0.2, 1.9, 6.7, -0.2, 1.3, 0]], [g + 4, [0.6, 2.0, 8.7, -0.1, 1.25, 0]], [g + 60, [0.2, 1.9, 8.2, -0.1, 1.25, 0]]]}>
         <Podium />
-        <group position={[x, 0.02, walk ? 0.4 : 0.1]}><Robot happy={f < lim} run={walk ? 1 : 0} blinks={[lim + 12, g + 3, g + 14]} hits={[g + 1]} thumb={1 - ease(f, lim)} /></group>
+        <group position={[x, 0.02, walk ? 0.4 : 0.1]}><Mascot happy={f < lim} run={walk ? 1 : 0} blinks={[lim + 12, g + 3, g + 14]} hits={[g + 1]} armLift={f < lim ? 0.7 : 0} /></group>
         {f > vn - 8 && <group position={[0.1, -0.3 + fall(f, vn, 5, 8), 1.5]} scale={0.92}><Gate down={down} /></group>}
       </Stage3D>
       {f < vn + 4 && <div style={{ position: "absolute", left: 60, right: 60, bottom: 40, padding: "24px 32px", borderRadius: 22, background: "rgba(8,14,17,.92)", border: "2px solid #24343A", fontFamily: SANS, color: "#fff", scale: String(0.9 + 0.1 * pop(f, a + 6)), opacity: go(f, a + 6, 5) * (1 - go(f, vn - 3, 6)) }}>
@@ -375,7 +375,7 @@ export const Rename: React.FC = () => {
   return (
     <Win i={4} title="Forma → Sculta">
       <Stage3D shakes={[a + 14]} cam={[[a, [-1.3, 2.1, 9.7, 0, 1.1, 0]], [turn, [-0.3, 1.9, 9.5, 0, 1.1, 0]], [turn + 48, [0.8, 2.0, 9.1, 0, 1.1, 0]]]}>
-        <group position={[0, 0.12, -1.15]}><Robot blinks={[a + 20, turn + 6]} happy={f > turn + 26} armLift={0.25 + ease(f, turn + 22, 0, 0.6)} /></group>
+        <group position={[0, 0.12, -1.15]}><Mascot blinks={[a + 20, turn + 6]} happy={f > turn + 26} armLift={0.5} /></group>
         <RBox size={[5.3, 0.14, 1.1]} r={0.05} position={[0, -0.24, 0.4]}><Mat color="#30353D" metal={0.4} rough={0.4} /></RBox>
         {A.split("").map((ch, i) => {
           const k = go(f, turn + 2 + i * 3, 11, EASE_IO), y = fall(f, a + 6 + i * 2, 4);
@@ -458,7 +458,7 @@ export const Unbox: React.FC = () => {
         </group>
         {g > 0 && <group position={[0, mix(0.8, 2.45, up) + Math.sin(f / 10) * 0.06, 0]}><Core s={0.55 + up * 0.6} /></group>}
         {g > 0 && <mesh position={[0, 1.9, -0.6]}><circleGeometry args={[2.1 * up, 48]} /><meshBasicMaterial color={ITEMS[5].color} transparent opacity={0.13} depthWrite={false} toneMapped={false} /></mesh>}
-        <group position={[-2.35, -0.3, 0.7]} scale={0.6} rotation={[0, 0.5, 0]}><Robot happy={g > 4} armLift={0.1 + ease(f, o + 2, 0, 0.75)} blinks={[a + 20]} hits={[land]} /></group>
+        <group position={[-2.35, -0.3, 0.7]} scale={0.6} rotation={[0, 0.5, 0]}><Mascot happy={g > 4} armLift={g > 4 ? 0.8 : 0.1} blinks={[a + 20]} hits={[land]} /></group>
       </Stage3D>
     </Win>
   );
@@ -470,7 +470,7 @@ export const Reads: React.FC = () => {
     <Win i={5} title="Qwen4-35B-A3B">
       <Stage3D cam={[[a, [0.8, 2.3, 6.4, 0, 1.7, 0]], [t1, [0.2, 2.3, 7.8, 0, 1.8, 0]], [end + 6, [-0.6, 2.4, 8.3, 0, 1.85, 0]]]}>
         <Podium />
-        <group position={[0, 0, -0.05]} scale={0.72}><Robot armLift={0.8} happy={f > t2} blinks={[a + 12]} /></group>
+        <group position={[0, 0, -0.05]} scale={0.72}><Mascot armLift={0.85} happy blinks={[]} /></group>
         <group position={[0, 2.0 + Math.sin(f / 9) * 0.05, 0.1]}><Core s={0.95 + 0.05 * Math.sin(f * 0.9) * (f > t1 + 18 ? 1 : 0)} /></group>
         <MediaStream kind="text" from={t1} until={end} start={[-4, 2.6, 2]} to={to} every={5} /><MediaStream kind="photo" from={t2} until={end} start={[4, 3.0, 2]} to={to} every={7} /><MediaStream kind="film" from={t3} until={end} start={[0.3, 5.0, 2.4]} to={to} every={7} />
       </Stage3D>
@@ -485,7 +485,7 @@ export const Million: React.FC = () => {
     <Win i={5} title="Ngữ cảnh">
       <Stage3D floor={false} cam={[[a, [0, 1.7, 3.6, 0, 0, -0.5]], [a + 34, [0.6, 5.0, 10.5, 0, -0.6, -2.0]], [a + 56, [1.0, 5.6, 11.4, 0, -0.4, -2.2]]]}>
         <TokenSea k={k} />
-        <group position={[0, -0.02, 0]} scale={0.34}><Robot armLift={0.2 + k * 0.6} happy={k > 0.6} /></group>
+        <group position={[0, -0.02, 0]} scale={0.34}><Mascot armLift={0.7} happy={k > 0.6} /></group>
       </Stage3D>
       <div style={{ position: "absolute", left: 0, right: 0, top: 0, paddingTop: 58, height: 330, boxSizing: "border-box", background: `linear-gradient(${P.dark} 45%, ${P.dark}00)`, textAlign: "center", fontFamily: SANS, color: "#fff" }}><div style={{ fontSize: 118, fontWeight: 700, letterSpacing: "-6px", fontVariantNumeric: "tabular-nums", lineHeight: 1, textShadow: "0 6px 40px rgba(0,0,0,.7)", scale: String(1 + (k >= 1 ? 0.08 * Math.exp(-(f - at(6, "triệu") - 6) / 5) : 0)) }}>{n.toLocaleString("vi-VN")}</div><div style={{ fontSize: 38, fontWeight: 600, color: P.gear, marginTop: 12 }}>token</div></div>
     </Win>
@@ -496,7 +496,7 @@ export const NoMeter: React.FC = () => {
   const f = useCurrentFrame(), a = at(6, "khỏi trả") - 5, h = meterHit(), val = f < h ? `${(Math.floor((f - a + 1) / 2) + 3) * 5}.000đ` : "0đ";
   return (
     <Win i={5} title="Chi phí mỗi lượt">
-      <Stage3D shakes={[h]} cam={[[a, [-1.2, 1.9, 6.2, 0, 1.2, 0]], [h, [-0.5, 1.9, 6.2, 0, 1.35, 0]], [h + 40, [0.7, 1.9, 6.8, 0, 1.5, 0]]]}>
+      <Stage3D shakes={[h]} cam={[[a, [-1.2, 1.9, 6.2, 0, 1.2, 0]], [h, [-0.5, 1.8, 5.6, 0, 1.2, 0]], [h + 40, [0.7, 1.8, 6.2, 0, 1.25, 0]]]}>
         <Podium pulseAt={h} /><Sparks at={h} from={[0, 1.9, 0.6]} n={30} />
         <group position={[0, 0.03, 0]} scale={[1 + (f >= h ? 0.12 * Math.exp(-(f - h) / 4) : 0), 1 - (f >= h ? 0.2 * Math.exp(-(f - h) / 4) : 0), 1]}>
           <RBox size={[2.9, 1.75, 1.1]} r={0.16} position={[0, 0.9, 0]}><Mat color={P.gear} rough={0.4} /></RBox>
@@ -504,7 +504,7 @@ export const NoMeter: React.FC = () => {
           <Txt text={val} h={f < h ? 0.62 : 0.86} color={f < h ? "#FF7C85" : "#5CF08C"} mono position={[0, 1.04, 0.592]} />
           <Txt text="PHÍ THEO LƯỢT" h={0.23} color="#3A2C05" position={[0, 0.32, 0.56]} />
         </group>
-        <group position={[0, 1.8 + fall(f, h, 3.2, 7) + (f > h ? Math.sin(Math.PI * go(f, h, 14, (t) => t)) * 0.5 : 0), 0]} scale={0.62}><Robot hits={[h, h + 14]} happy={f > h} armLift={0.9 - ease(f, h + 10, 0, 0.8)} thumb={ease(f, h + 14)} /></group>
+        <group position={[0, 1.8 + fall(f, h, 3.2, 7) + (f > h ? Math.sin(Math.PI * go(f, h, 14, (t) => t)) * 0.5 : 0), 0]} scale={0.62}><Mascot hits={[h, h + 14]} happy={f > h} armLift={f > h ? 0.7 : 0.9} /></group>
       </Stage3D>
     </Win>
   );
@@ -516,22 +516,20 @@ const KEYS = [
   { label: "Bình luận", d: "M4 5h16v11.500h-8.500L7 20.500v-4H4z", c: "#FF8A4C" }, { label: "Chia sẻ", d: "M13 5l7 6.500-7 6.500v-4c-5 0-8 1.500-9.500 4.500C4 13 7 9 13 9z", c: "#B48CFF" }];
 export const keyHits = () => [at(7, "Lưu video") + 3, at(7, "follow") + 3, at(7, "bình luận") + 3, at(7, "và chia") + 5];
 export const CTA: React.FC = () => {
-  const f = useCurrentFrame(), H = keyHits(), a = H[0] - 14, X = [-2.13, -0.71, 0.71, 2.13];
+  const f = useCurrentFrame(), H = keyHits(), a = H[0] - 14, X = [-2.13, -0.71, 0.71, 2.13], end = H[3] + 60;
   const top = 0.24; let x = X[0], y = top + fall(f, H[0], 3.4, 8);
   for (let i = 0; i < 4; i++) if (f >= H[i]) {
     const press = 0.24 * Math.exp(-(f - H[i]) / 9);
     x = X[i]; y = top - press;
     const n = H[i + 1]; if (n && f > n - 13) { const t = (f - n + 13) / 13; x = mix(X[i], X[i + 1], t); y = top + Math.sin(Math.PI * t) * 1.25; }
   }
-  // kết: nhảy về giữa, phóng to phía sau dãy phím
-  const J = H[3] + 20, j = go(f, J, 15, EASE_IO);
-  x = mix(x, 0, j); y = mix(y, -0.3, j) + Math.sin(Math.PI * j) * 1.1; const big = mix(0.72, 1.42, j), z = mix(-0.05, -1.5, j);
+  if (f > end - 26) y += Math.abs(Math.sin((f - end + 26) / 7)) * 0.35;
   return (
     <Win title="Tin AI mỗi tuần" mode="light">
       <Stage3D env={0.75} tint={0.35} bg="#DDEBEA" ground="#CFE0DF" shakes={H} cam={[[a, [-1.2, 4.0, 9.7, -0.2, 0.75, 0]], [H[1], [-0.5, 4.0, 9.9, 0, 0.75, 0]], [H[3], [0.6, 4.0, 9.9, 0.05, 0.75, 0]], [H[3] + 30, [0, 3.9, 9.8, 0, 0.75, 0]]]}>
         {KEYS.map((k, i) => <Key3D key={k.label} path={k.d} label={k.label} color={k.c} position={[X[i], -0.32, 0.4]} press={f < H[i] ? 0 : Math.exp(-(f - H[i]) / 9)} lit={f >= H[i] ? 1 : 0} />)}
         {H.map((h, i) => <Sparks key={h} at={h} from={[X[i], 0.4, 0.9]} n={18} color={KEYS[i].c} />)}
-        <group position={[x, y, z]} scale={big}><Robot hits={[...H, J + 14]} happy={f > J && f < J + 34} armLift={0.75 - ease(f, J + 8, 0, 0.6)} thumb={ease(f, J + 14)} blinks={[J + 52, H[0] + 16, H[1] + 40, H[2] + 24]} /></group>
+        <group position={[x, y, -0.05]} scale={0.62}><Mascot hits={H} happy={f > H[3]} armLift={f > H[0] ? 0.55 : 0.9} blinks={[H[0] + 16, H[1] + 40, H[2] + 24]} /></group>
       </Stage3D>
       {H.map((h, i) => <Toast key={h} at={h + 3} until={(H[i + 1] ?? 1e6) - 6} tone={i === 2 ? "plain" : "ok"} y={40}>{["Đã lưu video", "Đang theo dõi", "Bạn muốn thử cái nào?", "Đã gửi cho bạn bè"][i]}</Toast>)}
     </Win>

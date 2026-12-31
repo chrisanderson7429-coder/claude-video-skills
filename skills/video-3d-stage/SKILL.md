@@ -25,15 +25,6 @@ Video 1080×1920, 30 fps. Đọc `PHAN-TICH.md` trước khi dựng: đó là b�
 
 Động cơ phun lửa (`BrainEngine`) và đường bi (`MarbleRun`) giống clip mẫu nhất: chỉ là ví dụ trong template. Với kịch bản thật, nghĩ vật thể mới theo nội dung.
 
-## Linh vật của kênh
-
-Mọi video mới dùng `Robot` trong `src/three/Robot.tsx` (robot giáp navy viền vàng, tai nghe sáng, đồng xu biểu đồ trên ngực), **không dùng `Mascot`** hộp vuông cũ.
-
-- `thumb` 0..1: giơ ngón cái, dáng đặc trưng; dùng ở nhịp "được việc" và cảnh kết. `armLift` 0..1: giơ hai tay. `happy`, `blinks`, `run`, `hits`, `turn` như cũ.
-- Tay dài nên đổi dáng phải mượt: dùng `ease(f, mốc)`, đừng bật tắt bằng `f > mốc ? a : b`.
-- Vật đặt lên đầu để trong children (gốc ở đỉnh đầu, `ROBOT_TOP` = 1,9). Nhãn và tiêu đề dùng `RobotIcon`.
-- Xem thử nhân vật: composition `RobotPreview`.
-
 ## Video mẫu có giọng thật
 
 `src/videos/tin-ai-t12` (89 giây, 6 món, 28 cảnh) là mẫu tốt nhất để chép cho video tin tức hoặc giới thiệu công cụ. Khối dựng dùng lại nằm ở `src/three/Kit.tsx`: chữ và khối chữ, thanh nối, hộp bao, phễu lọc, thẻ giá, bộ máy tính, laptop, micro, rào chắn, phím bấm, biển token, dòng chữ/ảnh/video.
