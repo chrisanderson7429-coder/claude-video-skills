@@ -1,0 +1,32 @@
+{
+  "name": "video-3d-stage",
+  "version": "1.0.0",
+  "description": "Video dọc 9:16 kiểu sân khấu 3D trong cửa sổ ứng dụng (Remotion + Three.js)",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "typecheck": "tsc",
+    "render": "remotion render"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.546",
+    "@remotion/install-whisper-cpp": "4.0.546",
+    "@remotion/layout-utils": "4.0.546",
+    "@remotion/media": "4.0.546",
+    "@remotion/three": "4.0.546",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.546",
+    "three": "0.184.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/three": "0.184.0",
+    "typescript": "5.9.3"
+  }
+}

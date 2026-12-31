@@ -1,0 +1,65 @@
+---
+name: video-3d-stage
+description: Dựng video dọc 9:16 (Reels/TikTok/Shorts) kiểu sân khấu 3D trong cửa sổ ứng dụng, bằng Remotion + Three.js, từ một kịch bản và (nếu có) file giọng đọc. Nhân vật 3D được lắp thêm từng món đồ, hàng ô "?" lấp dần, chữ hiện từng từ trong khung chọn kiểu Figma, chuyển cảnh ô vuông pixel. Dùng khi người dùng muốn "video 3D", "kiểu 5 connectors", "nhân vật lắp đồ", "sân khấu 3D", hoặc đưa kịch bản dạng danh sách và muốn dựng theo phong cách này.
+---
+
+# Video sân khấu 3D trong cửa sổ
+
+Video 1080×1920, 30 fps. Đọc `PHAN-TICH.md` trước khi dựng: đó là bản bóc tách clip mẫu (nhịp, bố cục, màu, ẩn dụ, âm thanh). `template/` là dự án Remotion chạy được ngay, có video ví dụ 36 giây đi qua đủ các thủ pháp.
+
+## Luật phong cách (bắt buộc giữ)
+
+1. **Khung cửa sổ và nền không di chuyển.** Toạ độ nằm trong `L` (`src/theme.ts`), không đổi theo cảnh. Chỉ ruột cửa sổ thay đổi.
+2. **Mỗi ý là một vật thể có thật đang làm việc**, không phải thẻ chữ hay icon phóng to. Trước khi viết code, lập bảng "ý → vật thể → chuyển động" cho từng câu.
+3. **Mỗi món một thế giới hình khác nhau**: đừng lắp ba món liên tiếp lên đầu nhân vật. Xen kẽ 3D, giao diện giả và cỗ máy ẩn dụ.
+4. **Cứ 1,5–3 giây có một thay đổi lớn**, bám vào từ khoá trong lời đọc. Không cảnh nào đứng yên quá 3 giây, trừ khung kêu gọi cuối.
+5. **Cú chạm phải có chuỗi phản ứng**: `hits` (bẹp) + `shakes` (rung) + `Dust` + `Sparks` + `pulseAt` + tiếng `thud`, rồi thẻ icon bay xuống ô.
+6. **Đổi nền tối ↔ sáng 2–4 lần** bằng `PixelWipe`, chỉ ở chỗ đổi chủ đề. Kêu gọi luôn ở nền sáng.
+7. **Mỗi trang chữ tối đa một khung chọn**, thường là cụm cuối. `HERO` (chữ phóng to giữa khung) dùng đúng một lần.
+8. **Khung 0 phải có vật thể đang chuyển động**: đó là ảnh bìa.
+9. Không dùng linh vật của Claude, nhân vật, tên hay ảnh đại diện của kênh khác. Nhân vật mặc định là `Mascot` trong template; hỏi người dùng tên kênh và màu thương hiệu nếu chưa có.
+
+## Khung kịch bản
+
+Khoe thành quả (4–5s) → "chỉ cần lắp thêm N món" (2s) → N lần "Để [việc], lắp [tên]. Nó làm A, B, C." → bình luận từ khoá (4s) → giữ khung 2,5s. Nên có 3–5 món, 150–190 tiếng cho 45–50 giây.
+
+Nếu kịch bản người dùng đưa chưa theo khung này: giữ nguyên lời, chỉ báo ngắn gọn chỗ nào nên đổi để hợp nhịp. Không tự sửa lời đọc.
+
+## Bộ thành phần
+
+| Thành phần | File | Dùng để |
+|---|---|---|
+| `Window` | `components/Window.tsx` | Cửa sổ: `title`+`icon` (app) hoặc `url` (trình duyệt); `bounceAt` = bung ra |
+| `Headline` | `components/Headline.tsx` | Chữ dẫn, tự chia trang và tự căn giữa. Điều khiển bằng `KEEP`, `BREAKS`, `HERO` trong `script.ts` |
+| `Slots`, `HookLabel` | `components/Slots.tsx` | Hàng ô tiến độ (`focus`, `fly`, `from` cho từng ô), nhãn chủ đề đoạn đầu |
+| `PixelWipe`, `PixelRing` | `components/Pixel.tsx` | Chuyển nền, vòng sóng ăn mừng |
+| `Toast`, `Detect`, `Cursor`, `CheckDot` | `components/Window.tsx` | Nhãn trạng thái, khung khoanh lỗi, con trỏ |
+| `Stage3D` | `three/Stage3D.tsx` | Sân khấu + đèn + máy quay. `cam` = mốc `[frame, [x,y,z, nhìn-x,y,z]]`; hai mốc cùng frame = cắt cứng |
+| `project` | `three/Stage3D.tsx` | Đổi điểm 3D ra toạ độ 2D để nhãn bám đúng vật |
+| `Podium`, `Dust`, `Sparks`, `RBox`, `Mat`, `Hologram` | `three/Stage3D.tsx` | Bục, bụi, tia, khối bo góc, vật liệu, bản vẽ khung dây |
+| `Mascot`, `BrainEngine`, `Glove`, `Crane` | `three/Props.tsx` | Nhân vật và phụ kiện |
+| `PageStorm`, `OrbitTiles`, `MarbleRun` | `three/Props.tsx` | Bão trang giấy, icon bay quanh, phễu bán hàng kiểu đường bi |
+| `canvasTex`, `textTex`, `pageTex` | `three/textures.ts` | Dán chữ, hình lên vật 3D |
+
+Phụ kiện mới: ghép từ `RBox`, `cylinder`, `torus`, `tube` với `Mat` (nhờ vậy `Hologram` dùng được ngay). Gốc toạ độ của đồ đội đầu là đáy vật, đặt làm con của `Mascot`.
+
+Trong clip mẫu còn các ẩn dụ **chưa có sẵn** trong template, cần thì dựng thêm: bàn phím 20 nút có đèn LED, đồng xu cào lộ lớp dưới, các trang web xếp hàng trước thước đo.
+
+## Quy trình
+
+1. Chép `src/videos/example` thành `src/videos/<ten>`, thêm `<Composition>` trong `src/Root.tsx`, đổi đường dẫn `example/voice.mp3` trong `Video.tsx`.
+2. Điền `script.ts` đúng nguyên văn lời đọc. Cụm viết hoa toàn bộ (từ khoá bình luận) chỉ khớp với chữ hoa.
+3. Chưa có giọng: `node scripts/fake-timeline.mjs src/videos/<ten>/script.ts src/videos/<ten>/words.json src/videos/<ten>/loudness.json`.
+4. Lập bảng ẩn dụ cho từng câu, rồi dựng `Scenes.tsx`. Mọi mốc là **frame tuyệt đối**, lấy bằng `at(đoạn, "cụm từ", lệch)`. Không gõ số frame tay, để khi nạp giọng thật mọi thứ tự khớp lại.
+5. Khai báo màn (tối/sáng), cảnh, ô và tiếng động trong `plan()` và `buildSfx()` ở `Video.tsx`.
+6. Có giọng: `.\nap-giong.ps1 -Video <ten> -Giong <file>` (Windows), hoặc chạy lần lượt các lệnh `node scripts/...` trong file đó. Bước nhận dạng cần tải model từ `huggingface.co`.
+7. **Tự soát**: dựng khung tĩnh ở mọi chỗ chuyển cảnh và giữa cảnh (`npx remotion still ... --scale=0.5`), rồi `node scripts/contact-sheet.mjs`. Kiểm: chữ tràn, nhãn lệch vật, vật che mặt nhân vật, cảnh trống, chữ dẫn trùng nội dung cảnh. Sửa xong mới render cả video.
+8. Xuất: `npx remotion render <Id> out/<Id>.mp4 --crf=18`.
+
+## Lưu ý kỹ thuật
+
+- Máy không có card đồ hoạ (kể cả phiên Claude trên cloud): đặt `REMOTION_GL=swangle`. Không tải được Chrome của Remotion: đặt `REMOTION_CHROME=<đường dẫn chrome-headless-shell>`.
+- Không dùng `useFrame` hay CSS animation. Ngẫu nhiên phải qua `rnd(hạt giống)`, nếu không hình sẽ nháy.
+- Mỗi lúc chỉ nên có một `Stage3D` hiển thị (hai khi đang chuyển cảnh).
+- Font và tiếng động nằm sẵn trong `public/`, render không cần mạng. Tạo lại tiếng động: `node scripts/make-sfx.mjs`.
+- `HAS_VOICE = true` thì tiếng động tự giảm còn 55% để không lấn giọng.
