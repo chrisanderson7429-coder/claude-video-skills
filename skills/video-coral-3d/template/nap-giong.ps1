@@ -2,7 +2,7 @@
 # đo độ lớn giọng, rồi bật âm thanh trong video.
 # Ví dụ:
 #   .\nap-giong.ps1 -Giong "C:\voice\giong.mp3"                 (video ví dụ: src\Video.tsx + src\data)
-#   .\nap-giong.ps1 -Video strata -Giong "C:\voice\giong.mp3" -TocDo 1.1   (video src\videos\strata, đọc nhanh 1.1x)
+#   .\nap-giong.ps1 -Video strata -Giong "C:\voice\giong.mp3"   (video src\videos\strata, giữ tốc độ gốc; chỉ thêm -TocDo 1.1 khi được yêu cầu)
 #   thêm -KhoangLang để căn chữ theo khoảng lặng (không cần Whisper, hợp với giọng TTS)
 param(
   [string]$Video = "",
