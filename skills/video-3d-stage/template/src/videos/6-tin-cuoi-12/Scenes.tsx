@@ -216,8 +216,8 @@ export const Cinema: React.FC = () => {
       <Stage3D shakes={[fr]} cam={[[a, [0, 1.8, 8.6, 0, 1.6, 0]], [h, [0, 1.8, 8.2, 0, 1.6, 0]], [fr + 26, [0.5, 1.8, 7.3, 0, 1.55, 0]]]}>
         <Curtain open={k} color="#C2315C" z={-0.2} /><RBox size={[5.6, 0.3, 1.6]} r={0.05} position={[0, -0.18, 0.2]}><Mat color="#8D5F39" rough={0.7} /></RBox>
         {[-1, 1].map((s) => <mesh key={s} position={[s * 0.9, 1.9, -0.6]} rotation={[0, 0, s * 0.35]}><coneGeometry args={[0.95, 4.2, 40, 1, true]} /><meshBasicMaterial color="#FFF0C0" transparent opacity={0.12 * k} side={2} depthWrite={false} toneMapped={false} /></mesh>)}
-        <group position={[0, 2.25, -0.75]} scale={k}><Block text="Cinetic v3" bg={COL[2]} size={[2.7, 0.8, 0.24]} h={0.55} glow={0.2} /></group><group position={[0, -0.03, -0.5]} scale={0.72}><Mascot color={COL[2]} happy={f > h + 8} armLift={0.9} hits={[fr]} /></group>
-        {f > fr && <group position={[1.35, 0.55, 0.9]} rotation={[0, 0, -0.1]} scale={pop(f, fr)}><Block text="MIỄN PHÍ" bg={C.ok} size={[1.55, 0.5, 0.14]} h={0.33} /></group>}<Sparks at={h + 12} from={[0, 1.8, 0.3]} n={40} />
+        <group position={[0, 2.25, -0.75]} scale={k}><Block text="Cinetic v3" bg={COL[2]} size={[2.7, 0.8, 0.24]} h={0.55} glow={0.2} /></group><group position={[-0.55, -0.03, -0.5]} scale={0.72}><Mascot color={COL[2]} happy={f > h + 8} armLift={0.9} hits={[fr]} /></group>
+        {f > fr && <group position={[0.85, 0.5, 0.6]} rotation={[0, 0, -0.06]} scale={pop(f, fr)}><Block text="MIỄN PHÍ" bg={C.ok} size={[1.55, 0.5, 0.14]} h={0.33} /></group>}<Sparks at={h + 12} from={[0, 1.8, 0.3]} n={40} />
       </Stage3D>
     </Win>
   );
