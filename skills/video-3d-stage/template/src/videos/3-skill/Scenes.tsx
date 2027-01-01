@@ -25,7 +25,7 @@ const lerp = (f: number, a: number, b: number) => Math.max(0, Math.min(1, (f - a
 type Ctx = CanvasRenderingContext2D;
 
 // ───────── 0. Mở đầu ─────────
-const TYPED = "viết bài đi", KEYS = "QWERTYASDFGHZXCVBN", HITK = [7, 16, 4, 12, 9, 2];
+const TYPED = "viết bài đi", KEYS = "QWERTYASDFGHZXCVBN", HITK = [7, 16, 4, 13, 9, 2];
 export const stepHits = () => HITK.map((_, i) => 3 + i * 8);
 export const Typing: React.FC = () => {
   const f = useCurrentFrame(), H = stepHits(), kp = (i: number): V3 => [((HITK[i] % 6) - 2.5) * 0.78, 0.42, (Math.floor(HITK[i] / 6) - 1) * 0.82], c = Math.max(0, H.filter((h) => f >= h).length - 1), nx = Math.min(HITK.length - 1, c + 1), t = f < H[0] ? 1 : lerp(f, H[c] + 2, H[nx]), q = hop(kp(c), kp(nx), t, c === nx ? 0 : 0.8), n = Math.min(TYPED.length, Math.floor(f / 4) + 1);
@@ -263,7 +263,7 @@ export const AskSend: React.FC = () => {
       <Stage3D shakes={[st, h]} cam={[[a, [-1.2, 1.9, 8.2, 0, 1.3, 0]], [st, [-0.3, 2.0, 8.4, 0, 1.45, 0]], [h + 30, [0.7, 2.0, 8.0, 0.05, 1.5, 0]]]}>
         <RBox size={[9, 0.16, 1.2]} r={0.05} position={[0, -0.2, 0.3]}><Mat color="#2C363D" /></RBox><group position={[x, 0.55 + Math.abs(Math.sin(f / 4)) * 0.06, 0.4]}><Envelope w={1.35} seal /></group>
         <group position={[0.15, -0.3, 0.35]}><RBox size={[0.3, 1.3, 0.4]} r={0.06} position={[0, 0.65, -0.75]}><Mat color={P.gear} /></RBox><group position={[0, 1.05, -0.6]} rotation={[-up * 1.3, 0, 0]}>{[0, 1, 2, 3].map((i) => <RBox key={i} size={[0.14, 0.2, 0.42]} r={0.02} position={[0, 0, 0.2 + i * 0.42]}><Mat color={i % 2 ? "#FFFFFF" : "#FF5A62"} glow={0.1} /></RBox>)}</group></group>
-        {f > h && <group position={[0.3, 2.45, 0.1]} scale={pop(f, h)}><RBox size={[3.4, 1.55, 0.2]} r={0.1}><Mat color="#FFFFFF" /></RBox><Txt text="Gửi thư này nhé?" h={0.43} color="#10181B" position={[0, 0.36, 0.11]} /><group position={[-0.78, -0.35, 0.14 - (f > y && f < y + 6 ? 0.06 : 0)]}><Block text="Gửi" bg={C.ok} size={[1.35, 0.54, 0.14]} h={0.36} /></group><group position={[0.78, -0.35, 0.14]}><Block text="Khoan đã" bg="#D5DEE0" size={[1.45, 0.54, 0.14]} h={0.32} /></group></group>}
+        {f > h && <group position={[0.25, 2.4, 0.95]} scale={0.88 * pop(f, h)}><RBox size={[3.4, 1.55, 0.2]} r={0.1}><Mat color="#FFFFFF" /></RBox><Txt text="Gửi thư này nhé?" h={0.43} color="#10181B" position={[0, 0.36, 0.11]} /><group position={[-0.78, -0.35, 0.14 - (f > y && f < y + 6 ? 0.06 : 0)]}><Block text="Gửi" bg={C.ok} size={[1.35, 0.54, 0.14]} h={0.36} /></group><group position={[0.78, -0.35, 0.14]}><Block text="Khoan đã" bg="#D5DEE0" size={[1.45, 0.54, 0.14]} h={0.32} /></group></group>}
         <group position={[-1.35, -0.3, 1.35]} rotation={[0, 0.5, 0]} scale={0.5}><Mascot armLift={f > h ? 0.9 : 0.4} hits={[h]} blinks={[a + 14, h + 12]} happy={f > y} /></group><Sparks at={y} from={[-0.45, 2.1, 0.5]} n={18} color="#BFFFD2" />
       </Stage3D>
     </Win>
