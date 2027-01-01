@@ -1,0 +1,8 @@
+Gõ cho Claude một câu cụt ngủn, nhận về cả trang chữ chung chung, đọc phát biết ngay máy viết, thế là lại hì hục sửa tay cả buổi rồi tự hỏi sao người ta dùng AI nhàn thế. Nhiều khi không phải AI dở, mà là mình chưa trang bị gì cho nó. Có 3 skill miễn phí và 1 kết nối rất đáng thêm vào Claude.
+Đầu tiên là Prompt Master. Bạn nhờ nó viết câu lệnh từ một ý còn dang dở, ví dụ bài khai trương tiệm bánh. Thiếu thông tin quan trọng thì nó hỏi lại, tối đa 3 câu, rồi mới viết thành câu lệnh đầy đủ cho đúng công cụ bạn định dùng.
+Thứ 2 là Stop Slop, chuyên soát và cắt những lối viết nghe là biết AI, kiểu mở bài rào đón, câu chữ sáo rỗng. Có điều bộ quy tắc của nó soạn cho tiếng Anh, viết tiếng Việt thì bạn nhớ thêm danh sách những câu mình ghét.
+Thứ 3 là kết nối Gmail và Google Calendar, có sẵn trong Claude. Nó đọc thư, xem lịch, tìm giờ trống rồi soạn thư hẹn khách giúp bạn. Mặc định trước khi gửi nó sẽ hỏi bạn, và phần này đừng bật chế độ tự chạy.
+Cuối cùng là Last30Days. Muốn biết 30 ngày qua người ta bàn gì về một chủ đề, nó lục Reddit, Hacker News, GitHub rồi tóm lại kèm nguồn. Thêm X hay YouTube thì cần chạy bước thiết lập, và nội dung chủ yếu là tiếng Anh.
+Về cách cài, Prompt Master và Stop Slop thì tải file zip, vào Customize, chọn Skills rồi tải lên, nhớ bật quyền chạy code. Last30Days thì nên cài trên Claude Code.
+Skill là do người khác viết, nên đọc qua file SKILL.md rồi hãy cài.
+Lưu video lại để cài dần, follow để xem thêm mẹo dùng Claude, bình luận việc bạn muốn Claude làm hộ nhất, và chia sẻ cho người bạn ngày nào cũng ngồi sửa bài AI viết nhé.
