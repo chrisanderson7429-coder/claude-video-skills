@@ -19,7 +19,7 @@ const Tile: React.FC<{ size: number; mode: Mode; children: React.ReactNode; styl
   <div style={{ position: "absolute", width: size, height: size, borderRadius: SK.slot === "socket" ? size / 2 : size * 0.235, background: T[mode].slot, border: `2px solid ${T[mode].slotLine}`, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: SANS, fontWeight: 600, fontSize: size * 0.33, color: T[mode].slotInk, ...style }}>{children}</div>
 );
 
-/** Thanh tiến độ: 3–5 ô "?" được lấp dần. Đây là sợi chỉ giữ người xem tới món cuối. */
+/** Thanh tiến độ: 3–7 ô "?" được lấp dần. Đây là sợi chỉ giữ người xem tới món cuối. */
 export const Slots: React.FC<{ mode: Mode; slots: SlotDef[]; intro: number; outro?: number; unit: string }> = ({ mode, slots, intro, outro = 1e6, unit }) => {
   const f = useCurrentFrame();
   if (f < intro || f > outro + 12) return null;
@@ -29,7 +29,7 @@ export const Slots: React.FC<{ mode: Mode; slots: SlotDef[]; intro: number; outr
   const deal = 5, big = 330, dealt = intro + n * deal + 6; // chia bài: ô lớn trong suốt lướt ngang, để lại từng ô nhỏ
   const down = go(f, dealt + 6, 10, EASE_IO);
   const out = go(f, outro, 12);
-  const midS = 150, midX0 = (W - (n * midS + (n - 1) * 22)) / 2, midY = 1020;
+  const midS = Math.min(150, (W - 60 - (n - 1) * 22) / n), midX0 = (W - (n * midS + (n - 1) * 22)) / 2, midY = 1020;
   const sweep = go(f, intro, n * deal + 4, (t) => t);
   return (
     <div style={{ position: "absolute", inset: 0, opacity: 1 - out, translate: `0 ${out * 60}px` }}>

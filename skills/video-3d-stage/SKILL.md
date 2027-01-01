@@ -37,6 +37,8 @@ Video 1080×1920, 30 fps. Đọc `PHAN-TICH.md` trước khi dựng: đó là b�
 
 `src/videos/3-skill` (100 giây, 4 món, 26 cảnh) là mẫu cho bài "thêm skill/kết nối vào Claude", kể xuyên suốt bằng một ví dụ (tiệm bánh). Khối dựng riêng ở `src/three/KitDesk.tsx`: bàn phím lớn để linh vật nhảy lên, máy nhả giấy, đèn báo động, ghế bãi biển, tiệm bánh xây dần, mũ đầu bếp, cột tiệm cắt tóc, phong bì mở, lịch tuần có ô trống, công tắc gạt, lịch xé theo ngày, tủ hồ sơ nhiều ngăn có khóa, phích cắm, bảng treo đồ nghề.
 
+`src/videos/7-nac` (97 giây, 7 món, 29 cảnh) là mẫu cho bài "N nấc / N cấp độ": mỗi nấc mở bằng cảnh núm vặn (`Turn`) rồi cắt sang một thế giới riêng. Khối dựng ở `src/three/KitSteps.tsx`: núm vặn nhiều nấc, bể cá vàng, xe cút kít, tách cà phê lớn, xe đua, quả cầu bói, tàu hỏa và toa, bia phi tiêu, đồng hồ báo thức, ly nước nhiều ống hút, máy đóng gói, domino, nút đỏ, vách leo núi. Thanh tiến độ nhận tới 7 ô.
+
 Giọng thu nhỏ hơn khoảng −17 LUFS thì tăng âm lượng trước (`volume` + `alimiter`), không đổi tốc độ.
 
 **Căn chữ không cần Whisper:** giọng đọc đúng nguyên văn và ngắt nghỉ rõ thì chạy `node scripts/align-pauses.mjs <giọng> <script.ts> <words.json>`. Đọc bảng in ra: mỗi cụm nên khoảng 155–230 ms/âm; cụm lệch hẳn là ghép sai.
