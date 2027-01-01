@@ -1,0 +1,10 @@
+Dùng Claude cả năm trời mà hôm nào cũng phải kể lại mình làm nghề gì, bán gì, thích viết kiểu nào, rồi chép câu trả lời ra ngoài sửa cả buổi. Trong khi người ta giao việc xong đã thong thả đi uống cà phê. Chênh nhau không phải ở chỗ ai giỏi hơn, mà ở cách dùng. Có 7 nấc, bạn thử xem mình đang đứng ở đâu.
+Đầu tiên là hỏi đáp. Có gì hỏi nấy như tra Google, và nhận về câu trả lời chung chung.
+Thứ 2 là dặn trước bối cảnh. Tạo một Project trên Claude, ghi rõ bạn bán gì, khách là ai, giọng văn ra sao. Ai dùng Claude Code thì ghi vào file CLAUDE.md.
+Thứ 3 là nối công cụ. Thêm skill và connector như Gmail, Google Drive hay Canva, để Claude làm trên đúng tài liệu của bạn thay vì đoán mò.
+Thứ 4 là hẹn lịch. Ví dụ sáng thứ 2 nào cũng tóm tắt hộp thư và liệt kê việc cần làm. Phần này cần gói trả phí, và chỉ nên để nó soạn nháp, đừng cho tự gửi.
+Thứ 5 là nhờ nó làm công cụ riêng, như bảng theo dõi đơn hàng chạy ngay trên trình duyệt. Không cần biết code, nhưng nhớ chạy thử rồi mới nhập dữ liệu thật.
+Thứ 6 là chia việc cho nhiều agent, một đứa tìm tài liệu, một đứa xử lý số liệu, một đứa soát lại. Nhanh hơn, nhưng cũng tốn hạn mức hơn.
+Cuối cùng là tự đóng gói skill. Đưa cho Claude mẫu báo cáo và cách bạn vẫn làm, nhờ nó viết thành skill, lần sau gọi ra là làm đúng quy trình đó.
+Không cần leo một phát lên đỉnh. Đang ở nấc nào thì tuần này tập đúng nấc kế tiếp.
+Lưu video lại làm lộ trình, follow để xem thêm mẹo dùng Claude, bình luận bạn đang ở nấc mấy, và chia sẻ cho người bạn vẫn chỉ dùng AI để hỏi đáp nhé.
