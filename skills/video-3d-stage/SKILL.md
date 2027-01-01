@@ -33,6 +33,8 @@ Video 1080×1920, 30 fps. Đọc `PHAN-TICH.md` trước khi dựng: đó là b�
 
 `src/videos/6-tro-ly` (93 giây, 6 món, 29 cảnh) là mẫu cho chủ đề làm nội dung, đội trợ lý AI. Khối dựng riêng ở `src/three/KitStudio.tsx`: `Bot` (linh vật 6 màu kèm đồ nghề theo khâu), kính lúp, ống nhòm, bút chì, tai nghe, máy quay, con dấu, bóng đèn, kéo, thẻ video, dây cáp mọc dần, khối trung tâm, bánh xe chạy, dấu đúng/sai. Nội dung nhắc tới avatar AI thì dùng linh vật tự vẽ, không dùng mặt người thật.
 
+`src/videos/6-tin-cuoi-12` (104 giây, 6 món, 27 cảnh) là mẫu cho bản tin công cụ/mô hình AI có kèm lưu ý chi phí, phần cứng. Khối dựng riêng ở `src/three/KitNews.tsx`: hộp quà mở nắp, đài cát-xét, cột sóng âm, lồng kính, con trỏ 3D, bình thí nghiệm, màn nhung, chai sản phẩm, đồng hồ tính cước, dãy núi cắm cờ, cổng soát vé, bánh răng, biển cấm, cửa kho, quả cầu hạt, tạ đòn. Giọng đọc tên viết hoa thành tiếng (không đánh vần) thì khai báo `SPOKEN` trong `script.ts` để căn chữ đúng.
+
 Giọng thu nhỏ hơn khoảng −17 LUFS thì tăng âm lượng trước (`volume` + `alimiter`), không đổi tốc độ.
 
 **Căn chữ không cần Whisper:** giọng đọc đúng nguyên văn và ngắt nghỉ rõ thì chạy `node scripts/align-pauses.mjs <giọng> <script.ts> <words.json>`. Đọc bảng in ra: mỗi cụm nên khoảng 155–230 ms/âm; cụm lệch hẳn là ghép sai.

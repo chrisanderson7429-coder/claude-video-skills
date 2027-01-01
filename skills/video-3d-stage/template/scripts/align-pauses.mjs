@@ -8,6 +8,8 @@ const [, , voice, scriptPath, out, ff = "ffmpeg", thr = "-38"] = process.argv;
 const src = fs.readFileSync(scriptPath, "utf8");
 const grab = (n) => new Function("return " + src.split(`export const ${n}: string[] =`)[1].split("];")[0] + "]")();
 const PAR = grab("PARAGRAPHS"), EMP = grab("EMPHASIS");
+// SPOKEN (tuỳ chọn trong script.ts): tên viết hoa được đọc thành tiếng chứ không đánh vần, vd ["NOCA"]
+const SPOKEN = src.includes("export const SPOKEN: string[] =") ? grab("SPOKEN") : [];
 const norm = (s) => s.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 
 // âm lượng mỗi 10 ms
@@ -21,7 +23,7 @@ const t0 = gaps[0]?.[0] === 0 ? gaps.shift()[1] : 0, tEnd = gaps.length && gaps[
 // số âm tiết khi đọc
 const num = (d) => { const v = +d; return v < 11 ? 1 : v < 20 ? 2 : v < 100 ? (v % 10 ? 3 : 2) : d.length + 1; };
 const syl = (t) => (t.match(/\p{Lu}{2,}|\d+|\p{Lu}(?!\p{L})|\p{L}+|(?<=\d)\.(?=\d)/gu) || [""]).reduce((a, x) => a + (x === "." ? 1 : /^\d/.test(x) ? num(x) : /^\p{Lu}+$/u.test(x) ? x.length : Math.max(1, (x.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().match(/[aeiouy]+/g) || []).length)), 0);
-const S = []; PAR.forEach((p, pi) => p.split(/\s+/).forEach((t, i, a) => S.push({ t, p: pi, w: syl(t), stop: i === a.length - 1 ? 3 : /[.?!:]["”]?$/.test(t) ? 2 : /[,;]["”]?$/.test(t) ? 1 : 0 })));
+const S = []; PAR.forEach((p, pi) => p.split(/\s+/).forEach((t, i, a) => S.push({ t, p: pi, w: syl(SPOKEN.reduce((x, n) => x.replace(n, n.toLowerCase()), t)), stop: i === a.length - 1 ? 3 : /[.?!:]["”]?$/.test(t) ? 2 : /[,;]["”]?$/.test(t) ? 1 : 0 })));
 const N = S.length, G = gaps.length, cum = [0]; S.forEach((s) => cum.push(cum[cum.length - 1] + s.w));
 const speech = tEnd - t0 - gaps.reduce((a, g) => a + g[1] - g[0], 0), rate = speech / cum[N];
 const st = (k) => (k === 0 ? t0 : gaps[k - 1][1]), en = (k) => (k === G ? tEnd : gaps[k][0]);
