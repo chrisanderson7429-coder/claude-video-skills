@@ -97,7 +97,7 @@ export const WhereAmI: React.FC = () => {
   const f = useCurrentFrame(), a = at(0, "Có 7") - 5, H = sweepHits(), q = at(0, "mình đang") - 3, n = f < q ? H.reduce((s, h) => s + go(f, h - 2, 3), 0) : 4 + 2.6 * Math.sin((f - q) / 7) * Math.exp(-(f - q) / 90);
   return (
     <Win title="Núm vặn 7 nấc">
-      <Stage3D shakes={[H[6]]} cam={[[a, [1.6, 1.9, 6.4, 0, 1.6, 0]], [H[6], [0, 1.9, 8.0, 0, 1.55, 0]], [q + 44, [-1.2, 1.9, 7.5, 0, 1.55, 0]]]}>
+      <Stage3D shakes={[H[6]]} cam={[[a, [1.5, 1.9, 7.7, 0, 1.5, 0]], [H[6], [0, 1.9, 8.0, 0, 1.55, 0]], [q + 44, [-1.2, 1.9, 7.5, 0, 1.55, 0]]]}>
         <Dial position={[0.15, 1.65, -0.5]} n={Math.max(1, n)} lit={f < q ? Math.max(1, Math.round(n)) : 7} colors={COL} />
         <Guy x={-1.2} ry={0.4} armLift={f > q ? 0.95 : 0.5} hits={[H[6]]} blinks={[q + 12, q + 30]} turn={f > q ? 0.25 * Math.sin(f / 7) : 0} /><Tag at={q} text="Bạn ở nấc mấy?" bg="#FFFFFF" p={[0.5, 0.05, 1.0]} h={0.36} w={2.45} /><Sparks at={H[6]} from={[0.2, 1.6, 0.4]} n={30} />
       </Stage3D>
@@ -278,13 +278,13 @@ export const Orders: React.FC = () => {
 export const crashAt = () => at(5, "chạy thử") + 7;
 export const realAt = () => at(5, "dữ liệu") - 1;
 export const Crash: React.FC = () => {
-  const f = useCurrentFrame(), a = at(5, "nhưng nhớ") - 6, h = crashAt(), o = at(5, "rồi mới") + 1, r = realAt(), q = lerp(f, a, h), sq = Math.exp(-Math.max(0, f - h) / 3) * (f >= h ? 1 : 0), x = f < h ? mix(-2.9, 0.15, q * q) : f < r + 8 ? 0.15 - 0.55 * go(f, h, 9) : -0.4 + Math.pow(Math.max(0, f - r - 8) / 20, 2) * 2.1, wall = go(f, o + 2, 10, EASE_IO);
+  const f = useCurrentFrame(), a = at(5, "nhưng nhớ") - 6, h = crashAt(), o = at(5, "rồi mới") + 1, r = realAt(), q = lerp(f, a, h), sq = Math.exp(-Math.max(0, f - h) / 3) * (f >= h ? 1 : 0), x = f < h ? mix(-2.9, 0.15, q * q) : f < r + 8 ? 0.15 - 0.55 * go(f, h, 9) : -0.4 + 0.75 * go(f, r + 8, 24, EASE_IO), roll = Math.pow(Math.max(0, f - r - 8), 1.5) * 0.03, wall = go(f, o + 2, 10, EASE_IO);
   return (
     <Win i={4} title="Chạy thử trước đã">
       <Stage3D shakes={[h, r]} tint={1} cam={[[a, [-2.8, 1.8, 7.4, -0.8, 1.0, 0]], [h, [-0.2, 1.9, 7.7, 0.1, 1.25, 0]], [r, [0.4, 2.1, 8.3, 0.1, 1.45, 0]], [r + 44, [1.4, 2.0, 7.9, 0.2, 1.45, 0]]]}>
-        <RBox size={[14, 0.05, 2.2]} r={0.02} position={[0, -0.3, 0]}><Mat color="#3A454C" rough={0.9} /></RBox>{Array.from({ length: 9 }, (_, i) => <RBox key={i} size={[0.6, 0.02, 0.1]} r={0.005} position={[-4.5 + i * 1.1, -0.26, 0.75]}><Mat color="#FFFFFF" glow={0.3} /></RBox>)}
+        <RBox size={[14, 0.05, 2.2]} r={0.02} position={[0, -0.3, 0]}><Mat color="#3A454C" rough={0.9} /></RBox>{Array.from({ length: 9 }, (_, i) => <RBox key={i} size={[0.6, 0.02, 0.1]} r={0.005} position={[-4.5 + ((((i * 1.1 - roll) % 9.9) + 9.9) % 9.9), -0.26, 0.75]}><Mat color="#FFFFFF" glow={0.3} /></RBox>)}{f > r + 10 && Array.from({ length: 7 }, (_, i) => <mesh key={i} position={[x - 1.4 - ((f * 0.3 + i * 0.5) % 2.6), 0 + rnd(i) * 0.9, (rnd(i + 5) - 0.5) * 0.8]}><boxGeometry args={[0.7, 0.025, 0.025]} /><meshBasicMaterial color="#D9C8FF" transparent opacity={0.8} /></mesh>)}
         <group position={[1.75, -0.28 - wall * 2.4, 0]} rotation={[0, 0, sq * 0.1]}>{Array.from({ length: 5 }, (_, j) => <RBox key={j} size={[0.5, 0.4, 1.7]} r={0.05} position={[0, 0.22 + j * 0.42, 0]}><Mat color={j % 2 ? "#FFFFFF" : "#FF5A62"} /></RBox>)}</group>
-        <group position={[x, -0.27, 0]}><Kart color={COL[4]} spin={x * 3.3} squeeze={sq}><group position={[-0.25, 0.42 + (f > o ? 0 : 0), 0]} rotation={[0, 1.0, -sq * 0.5]} scale={0.5}><Mascot color={f < r ? COL[0] : P.hero} happy={f > r} armLift={f >= h ? 0.95 : 0.5} hits={[h, r]} />{f < r && <group position={[0, 1.02, 0.63]}>{[0, 1, 2, 3].map((i) => <mesh key={i} position={[0.52, 0.42, -0.02]} rotation={[0, 0, (i * Math.PI) / 2]}><circleGeometry args={[0.16, 20, 0, Math.PI / 2]} /><meshBasicMaterial color={i % 2 ? "#FFFFFF" : "#10181B"} /></mesh>)}</group>}</group></Kart></group>
+        <group position={[x, -0.27, 0]}><Kart color={COL[4]} spin={x * 3.3 + roll * 3.3} squeeze={sq}><group position={[-0.25, 0.42 + (f > o ? 0 : 0), 0]} rotation={[0, 1.0, -sq * 0.5]} scale={0.5}><Mascot color={f < r ? COL[0] : P.hero} happy={f > r} armLift={f >= h ? 0.95 : 0.5} hits={[h, r]} />{f < r && <group position={[0, 1.02, 0.63]}>{[0, 1, 2, 3].map((i) => <mesh key={i} position={[0.52, 0.42, -0.02]} rotation={[0, 0, (i * Math.PI) / 2]}><circleGeometry args={[0.16, 20, 0, Math.PI / 2]} /><meshBasicMaterial color={i % 2 ? "#FFFFFF" : "#10181B"} /></mesh>)}</group>}</group></Kart></group>
         {f < r && <Tag at={a + 6} text="Dữ liệu thử" bg={COL[0]} p={[Math.max(-0.9, x) + 0.05, 2.25, 0.2]} h={0.44} w={2.35} />}<Tag at={r} text="Dữ liệu thật" bg={C.ok} p={[0, 2.45, 0.2]} h={0.48} w={2.75} />{f > o && f < r + 30 && <group position={[1.6, 2.7, 0]} scale={pop(f, o)}><Mark ok scale={0.9} r={0.11} /></group>}
         <Sparks at={h} from={[1.4, 0.5, 0.4]} n={44} /><Dust at={h} /><Sparks at={r} from={[0, 2.4, 0.3]} n={22} color="#BFFFD2" />
       </Stage3D>
