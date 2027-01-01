@@ -17,6 +17,7 @@ import { Video as StVideo, DEF as STOCKTEST } from "./videos/stocktest/Video";
 import { Video as WfVideo, DEF as WIFI } from "./videos/wifi/Video";
 import { Video as ClVideo, DEF as CLIANY } from "./videos/clianything/Video";
 import { Video as AmVideo, DEF as APPLEMUSIC } from "./videos/applemusic/Video";
+import { Video as AaVideo, DEF as APIANY } from "./videos/apianything/Video";
 import { themeSchema, VideoDef } from "./components/VideoShell";
 import { msToF } from "./lib";
 import { FPS, W, H } from "./theme";
@@ -45,6 +46,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="WifiCheck" component={WfVideo} durationInFrames={lengthOf(WIFI)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     <Composition id="CliAnything" component={ClVideo} durationInFrames={lengthOf(CLIANY)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     <Composition id="AppleMusicRust" component={AmVideo} durationInFrames={lengthOf(APPLEMUSIC)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
+    <Composition id="ApiAnything" component={AaVideo} durationInFrames={lengthOf(APIANY)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     {/* Công cụ canh miệng/mắt cho ảnh pose mới (xem POSES.md) */}
     <Composition id="CanhMieng" component={MouthCalib} durationInFrames={30} fps={FPS} width={IMG_W} height={IMG_H} schema={calibSchema} defaultProps={calibDefaults} />
   </>

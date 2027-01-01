@@ -12,21 +12,21 @@ import { Cursor, Win } from "./App";
  * đồng bộ điện thoại, so RAM, rủi ro của app không chính thức. Bìa, tên bài, lời hát đều TỰ BỊA, không dùng nhạc hay ảnh của ai.
  * Mốc thời gian là frame tương đối trong cảnh.
  */
-const abs = (l: number, t: number, w: number, h: number): React.CSSProperties => ({ position: "absolute", left: l, top: t, width: w, height: h });
-const row: React.CSSProperties = { display: "flex", alignItems: "center" };
-const mid: React.CSSProperties = { ...row, justifyContent: "center" };
-const col: React.CSSProperties = { ...mid, flexDirection: "column" };
-const INK = "#2A211D", BLUE = "#5B8DB8", GOLD = "#E0A33F", OFF = "#8C7F77";
-const big = (size: number, color = INK): React.CSSProperties => ({ fontFamily: SANS, fontWeight: 900, fontSize: size, letterSpacing: "-0.03em", color, whiteSpace: "nowrap" });
-const mono = (size: number, color = "#F4E9E2"): React.CSSProperties => ({ fontFamily: MONO, fontWeight: 700, fontSize: size, color, whiteSpace: "pre" });
-const typed = (t: string, n: number) => t.slice(0, Math.max(0, Math.floor(n)));
-const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
-const pop = (f: number, at: number, d = 10) => (f < at ? 0 : popIn(f, at, d));
-const Ico: React.FC<{ i: IconName; s: number; c?: string; w?: number; fill?: string }> = ({ i, s, c = "#fff", w = 2.4, fill }) => <div style={{ width: s, height: s, flexShrink: 0 }}><Icon name={i} size={s} color={c} stroke={w} fill={fill ?? "none"} /></div>;
-const X: React.FC<{ s: number }> = ({ s }) => <svg width={s} height={s} viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#fff" strokeWidth={4.4} strokeLinecap="round" /></svg>;
-const Eg: React.FC<{ x: number; y: number }> = ({ x, y }) => <div style={{ ...abs(x, y, 150, 52), borderRadius: 26, background: "#F2C14E", ...mid, ...big(32, "#2A1C08"), letterSpacing: "0", zIndex: 9 }}>VÍ DỤ</div>;
+export const abs = (l: number, t: number, w: number, h: number): React.CSSProperties => ({ position: "absolute", left: l, top: t, width: w, height: h });
+export const row: React.CSSProperties = { display: "flex", alignItems: "center" };
+export const mid: React.CSSProperties = { ...row, justifyContent: "center" };
+export const col: React.CSSProperties = { ...mid, flexDirection: "column" };
+export const INK = "#2A211D", BLUE = "#5B8DB8", GOLD = "#E0A33F", OFF = "#8C7F77";
+export const big = (size: number, color = INK): React.CSSProperties => ({ fontFamily: SANS, fontWeight: 900, fontSize: size, letterSpacing: "-0.03em", color, whiteSpace: "nowrap" });
+export const mono = (size: number, color = "#F4E9E2"): React.CSSProperties => ({ fontFamily: MONO, fontWeight: 700, fontSize: size, color, whiteSpace: "pre" });
+export const typed = (t: string, n: number) => t.slice(0, Math.max(0, Math.floor(n)));
+export const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+export const pop = (f: number, at: number, d = 10) => (f < at ? 0 : popIn(f, at, d));
+export const Ico: React.FC<{ i: IconName; s: number; c?: string; w?: number; fill?: string }> = ({ i, s, c = "#fff", w = 2.4, fill }) => <div style={{ width: s, height: s, flexShrink: 0 }}><Icon name={i} size={s} color={c} stroke={w} fill={fill ?? "none"} /></div>;
+export const X: React.FC<{ s: number }> = ({ s }) => <svg width={s} height={s} viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#fff" strokeWidth={4.4} strokeLinecap="round" /></svg>;
+export const Eg: React.FC<{ x: number; y: number }> = ({ x, y }) => <div style={{ ...abs(x, y, 150, 52), borderRadius: 26, background: "#F2C14E", ...mid, ...big(32, "#2A1C08"), letterSpacing: "0", zIndex: 9 }}>VÍ DỤ</div>;
 /** Dải chữ to: cảnh báo hoặc chốt ý. */
-const Bar: React.FC<{ x?: number; y: number; w?: number; h?: number; f: number; at: number; c?: string; ink?: string; size?: number; tilt?: number; children: React.ReactNode }> = ({ x = 0, y, w = 960, h = 140, f, at, c = LOW, ink = "#fff", size = 70, tilt = 0, children }) => <div style={{ ...abs(x, y, w, h), ...clay(c, 50), ...mid, gap: 24, ...big(size, ink), scale: String(pop(f, at, 9)), rotate: `${tilt}deg` }}>{children}</div>;
+export const Bar: React.FC<{ x?: number; y: number; w?: number; h?: number; f: number; at: number; c?: string; ink?: string; size?: number; tilt?: number; children: React.ReactNode }> = ({ x = 0, y, w = 960, h = 140, f, at, c = LOW, ink = "#fff", size = 70, tilt = 0, children }) => <div style={{ ...abs(x, y, w, h), ...clay(c, 50), ...mid, gap: 24, ...big(size, ink), scale: String(pop(f, at, 9)), rotate: `${tilt}deg` }}>{children}</div>;
 
 // ───────────── bìa album, lời hát tự bịa ─────────────
 export const SONGS = [
@@ -61,9 +61,9 @@ const Bars: React.FC<{ f: number; n: number; w: number; h: number; c: string }> 
 /** Huy hiệu app vẽ tay (không phải logo chính thức của dự án). */
 export const AppBadge: React.FC<{ s: number; spin?: number }> = ({ s, spin = 0 }) => <div style={{ position: "relative", width: s, height: s, ...clay(C.accent, s * 0.26), ...mid }}><svg width={s * 0.84} height={s * 0.84} viewBox="-50 -50 100 100" style={{ position: "absolute", rotate: `${spin}deg` }}>{Array.from({ length: 12 }, (_, k) => <rect key={k} x={-5} y={-49} width={10} height={14} rx={3} fill="#fff" transform={`rotate(${k * 30})`} />)}<circle r={38} fill="#fff" /></svg><div style={{ position: "relative" }}><Ico i="music" s={s * 0.42} c={C.accentDeep} w={3} /></div></div>;
 /** Điện thoại nhỏ tối màu, nội dung tuỳ. */
-const Cell: React.FC<{ w: number; h: number; bg?: string; children?: React.ReactNode }> = ({ w, h, bg = "#15100E", children }) => <div style={{ position: "relative", width: w, height: h, ...metal(w * 0.16) }}><div style={{ ...abs(w * 0.04, w * 0.04, w * 0.92, h - w * 0.08), borderRadius: w * 0.13, background: bg, overflow: "hidden" }}>{children}</div><div style={{ ...abs(w * 0.36, w * 0.075, w * 0.28, w * 0.065), borderRadius: 30, background: "#000" }} /></div>;
+export const Cell: React.FC<{ w: number; h: number; bg?: string; children?: React.ReactNode }> = ({ w, h, bg = "#15100E", children }) => <div style={{ position: "relative", width: w, height: h, ...metal(w * 0.16) }}><div style={{ ...abs(w * 0.04, w * 0.04, w * 0.92, h - w * 0.08), borderRadius: w * 0.13, background: bg, overflow: "hidden" }}>{children}</div><div style={{ ...abs(w * 0.36, w * 0.075, w * 0.28, w * 0.065), borderRadius: 30, background: "#000" }} /></div>;
 /** Laptop: màn hình w×h, đế bên dưới (thêm 50px). */
-const Lap: React.FC<{ w: number; h: number; bg?: string; children?: React.ReactNode }> = ({ w, h, bg = "#F4ECE5", children }) => <div style={{ position: "relative", width: w, height: h + 50 }}><div style={{ ...abs(0, 0, w, h), ...metal(38) }}><div style={{ ...abs(18, 18, w - 36, h - 36), borderRadius: 24, background: bg, overflow: "hidden" }}>{children}</div></div><div style={{ ...abs(-24, h, w + 48, 44), background: "linear-gradient(180deg,#5A4E47,#2A221E)", borderRadius: "8px 8px 30px 30px" }} /></div>;
+export const Lap: React.FC<{ w: number; h: number; bg?: string; children?: React.ReactNode }> = ({ w, h, bg = "#F4ECE5", children }) => <div style={{ position: "relative", width: w, height: h + 50 }}><div style={{ ...abs(0, 0, w, h), ...metal(38) }}><div style={{ ...abs(18, 18, w - 36, h - 36), borderRadius: 24, background: bg, overflow: "hidden" }}>{children}</div></div><div style={{ ...abs(-24, h, w + 48, 44), background: "linear-gradient(180deg,#5A4E47,#2A221E)", borderRadius: "8px 8px 30px 30px" }} /></div>;
 const tint = (i: number) => { const c = SONGS[((i % 5) + 5) % 5].c; return `linear-gradient(135deg, ${c[0]}, ${c[1]})`; };
 
 // ───────────── demo mở đầu ─────────────
