@@ -7,16 +7,16 @@ import { CHARGE, LOW } from "./Devices";
 import type { IconName } from "./Icon";
 import { Cursor } from "./App";
 import { Bot } from "./Agent";
-import { abs, Bar, big, BLUE, clamp01, col, Eg, GOLD, Ico, INK, mid, mono, OFF, pop, row, typed, X } from "./Music";
+import { abs, Bar, big, BLUE, clamp01, col, Eg, GOLD, Ico, INK, mid, OFF, pop, row, typed, X } from "./Music";
 import { circle, cubeAt, Ext, gear, rect, Solid } from "./Solid";
 
 /*
- * Kho ví dụ AI: chơi game, dựng phim, quay 3D, khung chat trống, thứ nhạt nhẽo; 8 nhóm ví dụ mỗi nhóm một demo; thẻ mục, chọn một nhóm,
+ * Kho ví dụ AI: chơi game, dựng phim, quay 3D, khung chat trống, thứ nhạt nhẽo; 9 nhóm ví dụ mỗi nhóm một demo; thẻ mục, chọn một nhóm,
  * làm lại bằng đề tài của mình; bản đẹp được chọn, dịch vụ tốn phí, tác phẩm có chủ.
  * Mọi game, phim, ảnh, mô hình đều tự vẽ, KHÔNG lấy demo thật của người khác.
  */
 const PURPLE = "#8B6BC4";
-const Logo: React.FC<{ src: string; s: number }> = ({ src, s }) => <Img src={staticFile(src)} style={{ width: s, height: s, objectFit: "contain", flexShrink: 0 }} />;
+export const Logo: React.FC<{ src: string; s: number }> = ({ src, s }) => <Img src={staticFile(src)} style={{ width: s, height: s, objectFit: "contain", flexShrink: 0 }} />;
 const Tower = (c: string): Ext[] => [{ o: [0, 0, 0], poly: circle(0, 0, 13, 28), d: 4, c: shade(c, -0.1) }, { o: [0, 0, 4], poly: circle(0, 0, 8.5, 28), d: 16, c }, { o: [0, 0, 20], poly: circle(0, 0, 11, 28), d: 3, c: shade(c, 0.1) }, { o: [0, 0, 23], poly: gear(11, 8), holes: [circle(0, 0, 6.5)], d: 5, c: shade(c, 0.16) }];
 
 // ───────────── tranh nhỏ tự vẽ (dùng cho thẻ, tường ví dụ) ─────────────
@@ -114,19 +114,19 @@ export const BlandOut: React.FC<{ at: number; send: number; stamp: number }> = (
 
 // ───────────── thiếu ví dụ, kho ─────────────
 /** Đống công cụ bị gạt đi, một bức ví dụ hạ xuống sáng đèn. 960×800. */
-export const ToolVsExample: React.FC<{ no: number; ex: number }> = ({ no, ex }) => {
+export const ToolVsExample: React.FC<{ no: number; ex: number; label?: string; children?: React.ReactNode }> = ({ no, ex, label = "MỘT VÍ DỤ ĐỂ NHÌN", children }) => {
   const f = useCurrentFrame(), N = f >= no, E = f >= ex, I: IconName[] = ["wrench", "scissors", "camera", "mic", "code", "image", "music", "film"], g = E ? popIn(f, ex, 11) : 0;
   return (
     <div style={{ position: "relative", width: 960, height: 800 }}>
       {I.map((i, k) => { const a = k * 0.785 + f / 14, u = E ? clamp01((f - ex) / 10) : 0, R = 1 + u * 1.7; return u >= 1 ? null : <div key={i} style={{ ...abs(480 + Math.cos(a) * 350 * R - 80, 320 + Math.sin(a) * 230 * R - 80, 160, 160), ...(N ? { borderRadius: 44, background: "#CFC5BD" } : clay([C.accent, BLUE, GOLD, CHARGE][k % 4], 44)), ...mid, opacity: 1 - u, rotate: `${Math.sin(f / 4 + k) * 9}deg` }}><Ico i={i} s={100} c={N ? "#A3968D" : "#fff"} /></div>; })}
       {!E && <div style={{ ...abs(330, 170, 300, 300), borderRadius: 150, background: N ? LOW : INK, ...mid, scale: String(N ? popIn(f, no, 8) : 1 + 0.05 * Math.sin(f / 3)) }}>{N ? <X s={190} /> : <div style={big(70, "#fff")}>Công cụ</div>}</div>}
-      {E && <><div style={{ ...abs(150, 90 - (1 - g) * 500, 660, 500), ...clay(GOLD, 40), rotate: `${Math.sin(f / 8) * 2.5}deg` }}><div style={{ ...abs(30, 30, 600, 440), borderRadius: 24, overflow: "hidden" }}><Art i={7} w={600} h={440} /></div></div>{[0, 1, 2, 3, 4].map((k) => <div key={k} style={{ ...abs(120 + k * 170, 60 + ((k * 173) % 420), 60, 60), scale: String(0.5 + 0.6 * Math.abs(Math.sin(f / 5 + k * 1.4))), rotate: `${f * 4}deg` }}><Ico i="spark" s={60} c="#fff" fill="#fff" /></div>)}</>}
-      {!E && <Bar y={655} h={140} f={f} at={no} size={76}>KHÔNG PHẢI CÔNG CỤ</Bar>}<Bar y={655} h={140} f={f} at={ex} size={76} c={C.accentDeep}><Ico i="eye" s={96} />MỘT VÍ DỤ ĐỂ NHÌN</Bar>
+      {E && <><div style={{ ...abs(150, 90 - (1 - g) * 500, 660, 500), ...clay(GOLD, 40), rotate: `${Math.sin(f / 8) * 2.5}deg` }}><div style={{ ...abs(30, 30, 600, 440), borderRadius: 24, overflow: "hidden" }}>{children ?? <Art i={7} w={600} h={440} />}</div></div>{!children && [0, 1, 2, 3, 4].map((k) => <div key={k} style={{ ...abs(120 + k * 170, 60 + ((k * 173) % 420), 60, 60), scale: String(0.5 + 0.6 * Math.abs(Math.sin(f / 5 + k * 1.4))), rotate: `${f * 4}deg` }}><Ico i="spark" s={60} c="#fff" fill="#fff" /></div>)}</>}
+      {!E && <Bar y={655} h={140} f={f} at={no} size={76}>KHÔNG PHẢI CÔNG CỤ</Bar>}<Bar y={655} h={140} f={f} at={ex} size={76} c={C.accentDeep}><Ico i="eye" s={92} />{label}</Bar>
     </div>
   );
 };
 /** Cửa kho mở ra, tên kho bật lên. 960×800. */
-export const VaultOpen: React.FC<{ logo: string; open: number; git: number; name: number; by: number }> = ({ logo, open, git, name, by }) => {
+export const VaultOpen: React.FC<{ logo: string; open: number; git: number; name: number; title: string; size?: number; by?: [number, string] }> = ({ logo, open, git, name, title, size = 82, by }) => {
   const f = useCurrentFrame(), o = popIn(f, name - 4, 15) * (f >= name - 4 ? 1 : 0);
   return (
     <div style={{ position: "relative", width: 960, height: 800 }}>
@@ -135,26 +135,14 @@ export const VaultOpen: React.FC<{ logo: string; open: number; git: number; name
         {[0, 1].map((k) => <div key={k} style={{ ...abs(k * 480 + (k ? 1 : -1) * o * 420, 0, 480, 470), ...metal(0), borderRadius: 0 }}><div style={{ ...abs(k ? 30 : 410, 170, 40, 130), borderRadius: 20, background: GOLD }} />{[60, 370].map((y) => <div key={y} style={{ ...abs(k ? 130 : 50, y, 300, 26), borderRadius: 13, background: "#5A4D46" }} />)}</div>)}
         <div style={{ ...abs(355, 110, 250, 250), ...cream(125), ...mid, scale: String((f >= git ? popIn(f, git, 9) : 0.55 + 0.04 * Math.sin(f / 2)) * (1 - o * 0.999)) }}>{f >= git ? <Logo src={logo} s={180} /> : <Ico i="lock" s={150} c={C.accentDeep} />}</div>
       </div>
-      {f < name && <Bar x={80} y={495} w={800} h={150} f={f} at={open} size={80} c={CHARGE}><Ico i="folder" s={92} w={2.800} />KHO CÔNG KHAI</Bar>}<Bar y={495} h={170} f={f} at={name} size={82} c={C.accent}>Awesome GPT-6.3 Astra</Bar><Bar x={180} y={690} w={600} h={100} f={f} at={by} size={52} c={INK}>EvoLink tổng hợp</Bar>
-    </div>
-  );
-};
-/** Tường ví dụ trôi; con số theo lời; rồi chia phần 6.3 và 6.2. 960×800. */
-export const ExampleWall: React.FC<{ total: number; big63: number; old: number }> = ({ total, big63, old }) => {
-  const f = useCurrentFrame(), T = f >= total, B = f >= big63, O = f >= old, w = B ? 700 * popIn(f, big63, 15) : 0;
-  return (
-    <div style={{ position: "relative", width: 960, height: 800 }}>
-      <div style={{ ...abs(0, 0, 960, 470), borderRadius: 50, overflow: "hidden", background: "#1B1513" }}>{Array.from({ length: 28 }, (_, k) => { const r = Math.floor(k / 7), x = (((k % 7) * 206 + (r % 2 ? 1 : -1) * f * (5 + r)) % 1442 + 1442) % 1442 - 206; return <div key={k} style={{ ...abs(x, 12 + r * 114, 196, 106), borderRadius: 16, overflow: "hidden", scale: String(popIn(f, k * 0.5, 12)) }}><Art i={k * 5 + r} w={196} h={106} /></div>; })}
-        {T && <div style={{ ...abs(90, 120, 780, 230), ...clay(C.accent, 70), ...mid, gap: 26, ...big(84, "#fff"), scale: String(popIn(f, total, 9)) }}>hơn <span style={big(170, "#fff")}>2.000</span></div>}</div>
-      <div style={{ ...abs(0, 500, 960, 150), borderRadius: 50, background: "#3A302B", overflow: "hidden" }}><div style={{ ...abs(0, 0, w * 1.24, 150), ...clay(CHARGE, 50), ...mid, gap: 22, overflow: "hidden", ...big(64, "#fff") }}>{f > big63 + 4 && <><span style={big(104, "#fff")}>1.910</span>cái GPT-6.3 Astra</>}</div>{!B && <div style={{ ...abs(0, 0, 960, 150), ...mid, ...big(64, "#A3968D") }}>Ví dụ thật{".".repeat(1 + (Math.floor(f / 5) % 3))}</div>}{O && <div style={{ ...abs(868, 0, 92, 150), background: GOLD, opacity: f % 14 < 9 ? 1 : 0.6 }} />}</div>
-      <Bar x={360} y={675} w={600} h={115} f={f} at={old} size={56} c={GOLD} ink={INK}>Còn lại: bản cũ 6.2</Bar>
+      {f < name && <Bar x={80} y={515} w={800} h={150} f={f} at={open} size={80} c={CHARGE}><Ico i="folder" s={92} w={2.800} />KHO CÔNG KHAI</Bar>}<Bar y={515} h={170} f={f} at={name} size={size} c={C.accent}>{title}</Bar>{by && <Bar x={180} y={690} w={600} h={100} f={f} at={by[0]} size={52} c={INK}>{by[1]}</Bar>}
     </div>
   );
 };
 
-// ───────────── 8 nhóm ─────────────
-export const GROUPS: [string, IconName, string][] = [["Âm nhạc", "music", PURPLE], ["Phim", "film", "#2F7391"], ["Cắt video", "scissors", C.accent], ["3D", "cube", "#3E8F60"], ["Game", "gamepad", "#3F5FB0"], ["Mô phỏng", "code", "#56627D"], ["Giao diện", "layers", "#B5582F"], ["Nghệ thuật", "image", "#B9791E"]];
-/** Khung một nhóm: số thứ tự, tên, 8 chấm tiến độ, demo bên trong (920×520). */
+// ───────────── 9 nhóm ─────────────
+export const GROUPS: [string, IconName, string][] = [["Cảnh 3D", "cube", "#3E8F60"], ["Game", "gamepad", "#3F5FB0"], ["Hoạt hình", "film", "#2F7391"], ["Chỉnh video", "scissors", C.accent], ["Vật lý", "disk", "#B9791E"], ["Bổ dọc", "wrench", "#8A5A44"], ["Mô phỏng", "code", "#56627D"], ["Web", "layers", "#B5582F"], ["Vector", "image", PURPLE]];
+/** Khung một nhóm: số thứ tự, tên, 9 chấm tiến độ, demo bên trong (920×520). */
 const Group: React.FC<{ n: number; title: string; children: React.ReactNode }> = ({ n, title, children }) => {
   const g = GROUPS[n];
   return (
@@ -165,13 +153,13 @@ const Group: React.FC<{ n: number; title: string; children: React.ReactNode }> =
     </div>
   );
 };
-/** Bảng 8 nhóm bật lên. 960×800. */
-export const EightGroups: React.FC<{ at: number }> = ({ at }) => {
+/** Bảng 9 nhóm bật lên. 960×800. */
+export const NineGroups: React.FC<{ at: number }> = ({ at }) => {
   const f = useCurrentFrame();
   return (
     <div style={{ position: "relative", width: 960, height: 800 }}>
-      <div style={{ ...abs(0, 0, 960, 150), ...metal(50), ...mid, ...big(88, "#fff") }}>8 NHÓM VÍ DỤ</div>
-      {GROUPS.map((g, k) => { const s = 7 + k * ((at - 12) / 7); return <div key={k} style={{ ...abs((k % 4) * 245, 178 + Math.floor(k / 4) * 312, 225, 292), ...clay(g[2], 46), ...col, gap: 20, scale: String(pop(f, s, 9)), rotate: `${Math.sin(f / 5 + k) * 3}deg` }}><Ico i={g[1]} s={130} /><div style={{ ...big(66, "#fff") }}>{k + 1}</div></div>; })}
+      {GROUPS.map((g, k) => { const s = 3 + k * ((at - 4) / 8); return <div key={k} style={{ ...abs((k % 3) * 327, Math.floor(k / 3) * 218, 306, 200), ...clay(g[2], 46), ...col, gap: 10, scale: String(pop(f, s, 9)), rotate: `${Math.sin(f / 5 + k) * 2.5}deg` }}><Ico i={g[1]} s={92} /><div style={big(50, "#fff")}>{g[0]}</div></div>; })}
+      <Bar y={665} h={130} f={f} at={at - 2} size={88} c={INK}>CHIA THÀNH 9 NHÓM</Bar>
     </div>
   );
 };
@@ -180,10 +168,10 @@ const G1: React.FC = () => { // sóng nhạc, đầu đọc, nốt được nh�
   return <svg width={960} height={548}><rect width={960} height={548} fill="#241A3D" />{Array.from({ length: 48 }, (_, k) => { const x = 54 + k * 18, h = 40 + 190 * Math.abs(Math.sin(k * 0.9) * Math.cos(k * 0.37)) * (0.75 + 0.25 * Math.sin(f / 3 + k)); return <rect key={k} x={x} y={190 - h / 2} width={11} height={h} rx={5} fill={x < px ? "#F3A6C8" : "#6B55A0"} />; })}<rect x={px} y={40} width={8} height={300} rx={4} fill="#fff" />
     {[0, 1, 2, 3, 4].map((k) => <path key={k} d={`M50 ${390 + k * 28}H910`} stroke="#5C4A8C" strokeWidth={4} />)}{[2, 0, 3, 1, 4, 2, 0, 3].map((n, k) => { const x = 110 + k * 104, on = x < px; return <g key={k} transform={`translate(${x} ${390 + n * 28}) scale(${on ? 1.25 : 0.9})`} opacity={on ? 1 : 0.3}><ellipse rx={20} ry={15} fill={GOLD} transform="rotate(-18)" /><path d="M18 -4V-74q26 10 22 36" stroke={GOLD} strokeWidth={7} fill="none" /></g>; })}</svg>;
 };
-const G2: React.FC = () => { // code bên trái, hoạt hình chạy bên phải
-  const f = useCurrentFrame(), L = ["nhân_vật()", "  .chạy(3s)", "  .nhảy(2)", "cảnh(\"đồi\")", "máy.lia()"];
-  return <><div style={{ ...abs(0, 0, 400, 548), background: "#12222C" }}>{L.map((t, k) => <div key={t} style={{ ...abs(20, 40 + k * 94, 364, 74), borderRadius: 20, background: Math.floor(f / 6) % 5 === k ? "rgba(224,122,95,0.4)" : "rgba(255,255,255,0.06)", ...row, paddingLeft: 18, whiteSpace: "pre", ...mono(38, "#DCEFF8") }}>{typed(t, f * 1.6 - k * 7)}</div>)}</div>
-    <svg width={560} height={548} viewBox="0 0 560 548" style={abs(400, 0, 560, 548)}><rect width={560} height={548} fill="#7FC1E8" /><circle cx={430} cy={110} r={52} fill="#FFE08A" />{[0, 1, 2].map((k) => <ellipse key={k} cx={((k * 340 - f * 6) % 1020 + 1020) % 1020 - 160} cy={470} rx={230} ry={120} fill={k % 2 ? "#5FA36B" : "#4C9159"} />)}<rect y={440} width={560} height={110} fill="#3E7F4B" /><g transform={`translate(280 ${350 - Math.abs(Math.sin(f / 5)) * 130}) scale(1 ${1 - 0.14 * Math.cos(f / 2.5)})`}><circle r={70} fill={C.accent} /><circle cx={-22} cy={-12} r={12} fill="#fff" /><circle cx={24} cy={-12} r={12} fill="#fff" /><circle cx={-19} cy={-12} r={6} fill={INK} /><circle cx={27} cy={-12} r={6} fill={INK} /><path d="M-20 20q20 22 42 0" stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round" /><path d={`M-26 66l${Math.sin(f / 2) * 24 - 6} 40M26 66l${-Math.sin(f / 2) * 24 + 6} 40`} stroke={INK} strokeWidth={14} strokeLinecap="round" /></g></svg></>;
+const G2: React.FC = () => { // nhân vật chạy nhảy có vệt mờ, dải khung khoá bên dưới
+  const f = useCurrentFrame(), X0 = (v: number) => 120 + ((v * 13) % 720), Y = (v: number) => 300 - Math.abs(Math.sin(v / 5)) * 170, who = (v: number, o: number) => <g key={o} opacity={o} transform={`translate(${X0(v)} ${Y(v)}) scale(${1 + 0.1 * Math.cos(v / 2.5)} ${1 - 0.14 * Math.cos(v / 2.5)})`}><circle r={66} fill={C.accent} /><circle cx={-16} cy={-12} r={12} fill="#fff" /><circle cx={30} cy={-12} r={12} fill="#fff" /><circle cx={-12} cy={-12} r={6} fill={INK} /><circle cx={34} cy={-12} r={6} fill={INK} /><path d="M-10 20q20 22 42 0" stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round" /><path d={`M-26 60l${Math.sin(v / 2) * 26 - 6} 40M26 60l${-Math.sin(v / 2) * 26 + 6} 40`} stroke={INK} strokeWidth={14} strokeLinecap="round" /></g>;
+  return <svg width={960} height={548}><rect width={960} height={548} fill="#7FC1E8" /><circle cx={820} cy={90} r={50} fill="#FFE08A" />{[0, 1, 2, 3].map((k) => <ellipse key={k} cx={((k * 340 - f * 6) % 1360 + 1360) % 1360 - 180} cy={420} rx={250} ry={110} fill={k % 2 ? "#5FA36B" : "#4C9159"} />)}<rect y={396} width={960} height={152} fill="#1F2C36" />{[9, 6, 3].map((d, k) => X0(f - d) < X0(f) ? who(f - d, 0.14 + k * 0.12) : null)}{who(f, 1)}
+    {[0, 1].map((r) => <g key={r}><rect x={40} y={424 + r * 56} width={880} height={36} rx={18} fill="#33444F" />{[0, 1, 2, 3, 4, 5].map((k) => <rect key={k} x={-13} y={-13} width={26} height={26} rx={5} fill={[GOLD, C.accent][r]} transform={`translate(${110 + k * 148 + r * 46} ${442 + r * 56}) rotate(45) scale(${Math.abs(X0(f) - (110 + k * 148 + r * 46)) < 50 ? 1.4 : 1})`} />)}</g>)}<rect x={X0(f) - 4} y={408} width={8} height={124} rx={4} fill="#fff" /></svg>;
 };
 const G3: React.FC = () => { // kéo cắt dải phim thành 3 cảnh có nhãn
   const f = useCurrentFrame(), c = Math.min(2, Math.floor(Math.max(0, f - 8) / 12)), e = (k: number) => (c >= k ? popIn(f, 8 + k * 12, 10) : 0) * 26, X0 = [20, 330, 640], x = track(f, [[0, 200], [20, 322], [30, 420], [32, 632], [44, 632], [60, 760]]);
@@ -218,8 +206,28 @@ const G8: React.FC = () => { // cọ vẽ dần bức tranh
   return <><svg width={960} height={548} style={abs(0, 0, 960, 548)}><rect width={960} height={548} fill="#FBF3EA" />{L.map(([d, c, w], k) => <path key={k} d={d} fill="none" stroke={c} strokeWidth={w} pathLength={100} strokeDasharray={`${clamp01(v * 1.5 - k * 0.14) * 106} 300`} />)}<circle cx={690} cy={150} r={70 * popIn(f, 18, 10) * (f >= 18 ? 1 : 0)} fill="#FFE08A" />{f > 26 && [0, 1, 2, 3].map((k) => <path key={k} d={`M${180 + k * 90 + f} ${120 + (k % 2) * 46}q16 ${-16 - Math.sin(f / 3 + k) * 12} 32 0q16 ${-16 - Math.sin(f / 3 + k) * 12} 32 0`} fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" />)}</svg>
     <svg width={220} height={220} viewBox="0 0 100 100" style={{ position: "absolute", left: x - 20, top: 290 + Math.sin(f / 2.5) * 130 - 190, rotate: `${Math.sin(f / 3) * 10}deg` }}><path d="M92 4L40 54l10 10L98 12z" fill="#B5582F" /><path d="M40 54L26 62q-10 6-16 30 24-4 32-16l8-12z" fill={[C.accent, PURPLE, GOLD][Math.floor(f / 12) % 3]} /></svg></>;
 };
-const DEMOS = [G1, G2, G3, G4, G5, G6, G7, G8];
-/** Một nhóm trong 8 nhóm. `n` 0-based; demo tính giờ từ `at`. */
+const G9: React.FC = () => { // ba chất liệu rơi xuống: thuỷ tinh, kim loại, thạch
+  const f = useCurrentFrame();
+  return <svg width={960} height={548}><defs><radialGradient id="gm" cx="0.35" cy="0.3"><stop offset="0" stopColor="#fff" /><stop offset="0.4" stopColor="#AEB8C2" /><stop offset="1" stopColor="#4A545E" /></radialGradient><radialGradient id="gg" cx="0.35" cy="0.3"><stop offset="0" stopColor="#fff" stopOpacity="0.95" /><stop offset="0.5" stopColor="#8FD3F5" stopOpacity="0.35" /><stop offset="1" stopColor="#CDEFFF" stopOpacity="0.8" /></radialGradient></defs><rect width={960} height={548} fill="#2A211D" /><rect y={440} width={960} height={108} fill="#4A3A32" />{Array.from({ length: 11 }, (_, k) => <path key={k} d={`M${k * 110 - 70} 548L${240 + k * 50} 440`} stroke="#3A2D27" strokeWidth={5} />)}
+    {([["gg", 0.92, "Thủy tinh"], ["gm", 0.35, "Kim loại"], ["", 0.8, "Thạch"]] as [string, number, string][]).map(([g, e, n], k) => { const P = 15, t = Math.max(0, f - k * 2), m = Math.floor(t / P), u = (t % P) / P, h = 290 * e ** m * 4 * u * (1 - u) + (m === 0 ? (1 - u) * 130 : 0), q = k === 2 ? 0.34 * Math.exp(-((t % P) / 5)) * Math.cos(t * 1.1) * (m ? 1 : 0) : 0, x = 180 + k * 300; return <g key={n}><ellipse cx={x} cy={446} rx={92 - h / 6} ry={12} fill="rgba(0,0,0,0.45)" /><g transform={`translate(${x} ${440 - h}) scale(${1 + q} ${1 - q})`}>{k === 2 ? <><rect x={-84} y={-150} width={168} height={150} rx={46} fill="#E5588A" opacity={0.86} /><rect x={-60} y={-132} width={56} height={30} rx={15} fill="#fff" opacity={0.6} /></> : <circle cy={-84} r={84} fill={`url(#${g})`} stroke={k ? "none" : "#CDEFFF"} strokeWidth={5} />}</g><text x={x} y={514} textAnchor="middle" style={{ ...big(44), fill: "#fff" }}>{n}</text></g>; })}</svg>;
+};
+const G10: React.FC = () => { // động cơ bổ dọc: vỏ tách đôi, piston và trục khuỷu quay
+  const f = useCurrentFrame(), o = popIn(f, 5, 14) * (f >= 5 ? 1 : 0), E = (x: number, ph: number) => { const a = f / 3.2 + ph, cx = Math.cos(a) * 52, cy = 408 + Math.sin(a) * 52, py = cy - Math.sqrt(210 * 210 - cx * cx); return <g key={x} transform={`translate(${x} 0)`}><rect x={-92} y={56} width={184} height={250} rx={18} fill="#1B1513" stroke="#8C98A3" strokeWidth={14} /><rect x={-78} y={70} width={156} height={Math.max(0, py - 96)} fill={Math.sin(a) < -0.6 ? "#F0764E" : "#5A3A2E"} /><rect x={-76} y={py - 42} width={152} height={92} rx={16} fill="#C9D1D8" />{[-26, -8].map((d) => <rect key={d} x={-76} y={py + d} width={152} height={8} fill="#77828C" />)}<path d={`M0 ${py + 14}L${cx} ${cy}`} stroke={GOLD} strokeWidth={30} strokeLinecap="round" /><circle cy={408} r={84} fill="#56616B" /><circle cx={cx} cy={cy} r={24} fill={GOLD} /><circle cy={408} r={22} fill="#fff" /></g>; };
+  return <svg width={960} height={548}><rect width={960} height={548} fill="#241C19" /><rect x={110} y={388} width={740} height={40} rx={20} fill="#77828C" />{E(260, 0)}{E(480, 2.1)}{E(700, 4.2)}{[0, 1].map((k) => <g key={k} transform={`translate(${(k ? 1 : -1) * o * 430} 0)`}><path d={k ? "M480 24h330q40 0 40 40v420q0 40-40 40H480z" : "M480 24H150q-40 0-40 40v420q0 40 40 40h330z"} fill={C.accent} /><path d={k ? "M540 90h240M540 160h240M540 230h240" : "M180 90h240M180 160h240M180 230h240"} stroke={C.accentDeep} strokeWidth={22} strokeLinecap="round" /></g>)}</svg>;
+};
+const G11: React.FC = () => { // bút vector kéo từng nút, tô màu dần
+  const f = useCurrentFrame(), v = clamp01(f / 30), N: [number, number][] = [[480, 60], [600, 210], [600, 380], [690, 470], [540, 450], [480, 500], [420, 450], [270, 470], [360, 380], [360, 210]], i = Math.min(9, Math.floor(v * 10)), a = N[i], b = N[(i + 1) % 10], u = (v * 10) % 1, px = v >= 1 ? 480 : a[0] + (b[0] - a[0]) * u, py = v >= 1 ? 60 : a[1] + (b[1] - a[1]) * u, d = "M480 60C560 110 600 160 600 210V380L690 470L540 450Q480 540 420 450L270 470L360 380V210C360 160 400 110 480 60Z";
+  return <><svg width={960} height={548} style={abs(0, 0, 960, 548)}><rect width={960} height={548} fill="#F6F1FB" />{Array.from({ length: 20 }, (_, k) => <path key={k} d={`M${k * 52} 0V548M0 ${k * 52}H960`} stroke="#E2D8EE" strokeWidth={2} />)}<g transform={v >= 1 ? `translate(0 ${Math.sin(f / 4) * 10})` : undefined}>{v >= 1 && <path d={`M430 480Q480 ${600 + Math.sin(f) * 40} 530 480Z`} fill={GOLD} />}<path d={d} fill={PURPLE} opacity={clamp01((f - 24) / 8)} /><circle cx={480} cy={230} r={54} fill="#CDEFFF" stroke={INK} strokeWidth={10} opacity={clamp01((f - 29) / 5)} /><path d={d} fill="none" stroke={INK} strokeWidth={10} strokeLinejoin="round" pathLength={100} strokeDasharray={`${v * 101} 200`} />{N.map(([x, y], k) => k <= i && <g key={k}><path d={`M${x - 54} ${y + 16}L${x + 54} ${y - 16}`} stroke={BLUE} strokeWidth={4} /><circle cx={x - 54} cy={y + 16} r={9} fill={BLUE} /><circle cx={x + 54} cy={y - 16} r={9} fill={BLUE} /><rect x={x - 13} y={y - 13} width={26} height={26} fill="#fff" stroke={BLUE} strokeWidth={6} /></g>)}</g></svg>{v < 1 && <div style={{ position: "absolute", left: px - 8, top: py - 8 }}><Cursor size={110} /></div>}{[PURPLE, GOLD, BLUE, CHARGE].map((c, k) => <div key={c} style={{ ...abs(40, 60 + k * 110, 84, 84), ...clay(c, 26), scale: String(1 + 0.08 * Math.sin(f / 3 + k)) }} />)}</>;
+};
+const DEMOS = [G4, G5, G2, G3, G9, G10, G6, G7, G11];
+/** Hai demo để dành: sóng nhạc, cọ vẽ tranh (chưa gắn vào GROUPS). */
+export const EXTRA_DEMOS = [G1, G8];
+/** 2–3 nhóm xếp hàng, mỗi hàng một demo nhỏ bật lên theo lời. 960×800. */
+export const GroupRows: React.FC<{ items: { n: number; title: [string, string]; at: number }[] }> = ({ items }) => {
+  const f = useCurrentFrame(), m = items.length, H = (800 - (m - 1) * 20) / m, W = m > 2 ? 500 : 590, k = Math.max(W / 960, H / 548);
+  return <div style={{ position: "relative", width: 960, height: 800 }}>{items.map(({ n, title, at }, i) => { const D = DEMOS[n], g = GROUPS[n], on = f >= at; return <div key={n} style={{ ...abs(0, i * (H + 20), 960, H), ...(on ? clay(g[2], 46) : { borderRadius: 46, border: "7px dashed #B8ABA1", boxSizing: "border-box" }), scale: String(on ? 0.85 + 0.15 * popIn(f, at, 8) : 0.97) }}>{on ? <><div style={{ ...abs(16, 16, W, H - 32), borderRadius: 34, overflow: "hidden", background: "#1B1513" }}><div style={{ ...abs((W - 960) / 2, (H - 32 - 548) / 2, 960, 548), scale: String(k) }}><Shift at={at}><D /></Shift></div></div><div style={{ ...abs(W + 30, 0, 920 - W, H), display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}><div style={{ width: 84, height: 84, borderRadius: 42, background: "#fff", ...mid, ...big(62, g[2]) }}>{n + 1}</div><div style={{ ...big(56, "#fff"), lineHeight: 1.12 }}>{title[0]}<br />{title[1]}</div></div></> : <div style={{ ...abs(0, 0, 946, H - 14), ...mid }}><Ico i={g[1]} s={110} c="#B8ABA1" /></div>}</div>; })}</div>;
+};
+/** Một nhóm trong 9 nhóm. `n` 0-based; demo tính giờ từ `at`. */
 export const GroupDemo: React.FC<{ n: number; title: string; at: number }> = ({ n, title, at }) => { const D = DEMOS[n], f = useCurrentFrame(); return f < at ? <Group n={n} title={title}><div /></Group> : <Group n={n} title={title}><Shift at={at}><D /></Shift></Group>; };
 const Shift: React.FC<{ at: number; children: React.ReactNode }> = ({ at, children }) => <Sequence from={at} layout="none">{children}</Sequence>;
 
@@ -238,19 +246,6 @@ export const EntryCard: React.FC<{ desc: number; media: number; link: number; x:
     </div>
   );
 };
-/** Câu lệnh: từ kho dẫn sang trang riêng. 960×760. */
-export const PromptDoor: React.FC<{ want: number; go: number; site: number }> = ({ want, go, site }) => {
-  const f = useCurrentFrame(), G = f >= go, Z = f >= site;
-  return (
-    <div style={{ position: "relative", width: 960, height: 760 }}>
-      <div style={{ ...abs(0, 60, 390, 460), ...cream(54), ...col, gap: 26 }}><Ico i="folder" s={210} c={C.accentDeep} w={1.800} /><div style={big(66)}>Kho GitHub</div></div>
-      <div style={{ ...abs(570, 60, 390, 460), ...(Z ? clay(C.accent, 54) : { borderRadius: 54, border: "8px dashed #B8ABA1", boxSizing: "border-box" }), ...col, gap: 26, scale: String(Z ? 0.85 + 0.15 * popIn(f, site, 7) : 0.95 + 0.02 * Math.sin(f / 3)) }}><Ico i="terminal" s={190} c={Z ? "#fff" : "#B8ABA1"} w={2} /><div style={{ ...big(58, Z ? "#fff" : "#B8ABA1"), textAlign: "center", lineHeight: 1.15 }}>Trang riêng<br />của EvoLink</div></div>
-      {G && [0, 1, 2].map((k) => { const u = ((f * 1.5 + k * 12) % 36) / 36; return <div key={k} style={{ ...abs(290 + u * 300, 240 - Math.sin(u * 3.14) * 130, 104, 84), ...clay(INK, 24), ...mid, ...mono(50, GOLD), opacity: Math.sin(u * 3.14), rotate: `${u * 30 - 15}deg` }}>{">_"}</div>; })}
-      {!G && <div style={{ ...abs(385, 190, 190, 190), translate: `${Math.sin(f / 3) * 14}px 0` }}><Ico i="search" s={190} c={C.accentDeep} w={2.400} /></div>}
-      <Bar y={590} h={150} f={f} at={want} size={66} c={INK}>CÂU LỆNH Ở TRANG KHÁC</Bar>
-    </div>
-  );
-};
 
 // ───────────── cách dùng kho ─────────────
 /** Thẻ đổ xuống ngập màn hình. 960×800. */
@@ -265,11 +260,11 @@ export const CardFlood: React.FC<{ stamp: number }> = ({ stamp }) => {
   );
 };
 /** Đèn rọi quét 8 ô rồi khoá vào một nhóm. 960×800. */
-export const PickOne: React.FC<{ lock: number; own: number; pick?: number }> = ({ lock, own, pick = 4 }) => {
+export const PickOne: React.FC<{ lock: number; own: number; pick?: number }> = ({ lock, own, pick = 1 }) => {
   const f = useCurrentFrame(), L = f >= lock, c = L ? pick : Math.floor(f / 3) % 8;
   return (
     <div style={{ position: "relative", width: 960, height: 800 }}>
-      {GROUPS.map((g, k) => { const on = k === c; return <div key={k} style={{ ...abs((k % 4) * 245, Math.floor(k / 4) * 315, 225, 295), ...(on ? clay(g[2], 46) : { borderRadius: 46, background: "#3A302B" }), ...col, gap: 16, scale: String(on ? (L ? 1.1 + 0.04 * Math.sin(f / 3) : 1.05) : 0.95), zIndex: on ? 4 : 1, boxShadow: on ? `0 0 0 10px #fff, 0 30px 50px rgba(0,0,0,0.5)` : undefined }}><Ico i={g[1]} s={110} c={on ? "#fff" : "#8C7F77"} /><div style={{ ...big(g[0].length > 9 ? 39 : 44, on ? "#fff" : "#8C7F77") }}>{g[0]}</div></div>; })}
+      {GROUPS.map((g, k) => { const on = k === c; if (k > 7) return null; return <div key={k} style={{ ...abs((k % 4) * 245, Math.floor(k / 4) * 315, 225, 295), ...(on ? clay(g[2], 46) : { borderRadius: 46, background: "#3A302B" }), ...col, gap: 16, scale: String(on ? (L ? 1.1 + 0.04 * Math.sin(f / 3) : 1.05) : 0.95), zIndex: on ? 4 : 1, boxShadow: on ? `0 0 0 10px #fff, 0 30px 50px rgba(0,0,0,0.5)` : undefined }}><Ico i={g[1]} s={110} c={on ? "#fff" : "#8C7F77"} /><div style={{ ...big(g[0].length > 9 ? 39 : 44, on ? "#fff" : "#8C7F77") }}>{g[0]}</div></div>; })}
       <Bar y={650} h={145} f={f} at={own} size={60} c={C.accent}><Ico i="check" s={80} w={4} />MỘT NHÓM SÁT VIỆC BẠN</Bar>
     </div>
   );
@@ -286,12 +281,14 @@ export const NearSample: React.FC<{ near: number; open: number; how: number }> =
     </div>
   );
 };
+/** Game quán phở tự vẽ. Khung 960×600. */
+export const PhoGame: React.FC = () => { const f = useCurrentFrame(), jump = Math.abs(Math.sin(f / 7)) * 84; return <svg width={960} height={600}><rect width={960} height={600} fill="#F7C98B" /><rect y={40} width={960} height={110} fill={LOW} /><text x={480} y={118} textAnchor="middle" style={{ ...big(80), fill: "#fff" }}>QUÁN PHỞ CỦA BẠN</text>{Array.from({ length: 9 }, (_, k) => <circle key={k} cx={60 + k * 105} cy={156} r={36} fill={k % 2 ? LOW : "#fff"} />)}<rect y={470} width={960} height={130} fill="#8C4A2B" />{[0, 1, 2].map((k) => { const x = ((k * 360 - f * 10) % 1080 + 1080) % 1080 - 100; return <g key={k} transform={`translate(${x} 400)`}><path d="M-70 0h140q-4 62-46 70h-48Q-66 62-70 0z" fill="#fff" stroke={BLUE} strokeWidth={8} />{[-30, 0, 30].map((d) => <path key={d} d={`M${d} -14q${Math.sin(f / 4 + k) * 14} -24 0 -48`} stroke="#fff" strokeWidth={9} fill="none" strokeLinecap="round" />)}</g>; })}<g transform={`translate(300 ${392 - jump})`}><circle r={62} fill="#E6B58C" /><path d="M-62 -30h124v-24q0-44-36-44-26-26-52 0-36 0-36 44z" fill="#fff" stroke="#D9CEC6" strokeWidth={5} /><circle cx={-20} r={9} fill={INK} /><circle cx={22} r={9} fill={INK} /><path d="M-18 24q20 18 40 0" stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round" /></g></svg>; };
 /** Đổi đề tài: game mẫu biến thành game quán phở của mình. 960×800. */
 export const RemakeOwn: React.FC<{ swap: number; stamp: number }> = ({ swap, stamp }) => {
-  const f = useCurrentFrame(), S = f >= swap, r = S ? (1 - popIn(f, swap, 12)) * 90 : Math.min(90, Math.max(0, (f - swap + 6) * 15)), jump = Math.abs(Math.sin(f / 7)) * 84;
+  const f = useCurrentFrame(), S = f >= swap, r = S ? (1 - popIn(f, swap, 12)) * 90 : Math.min(90, Math.max(0, (f - swap + 6) * 15));
   return (
     <div style={{ position: "relative", width: 960, height: 800 }}>
-      <div style={{ ...abs(0, 0, 960, 600), borderRadius: 50, overflow: "hidden", transform: `perspective(1600px) rotateY(${S ? -r : r}deg)`, boxShadow: "0 30px 60px rgba(0,0,0,0.5)" }}>{S ? <svg width={960} height={600}><rect width={960} height={600} fill="#F7C98B" /><rect y={40} width={960} height={110} fill={LOW} /><text x={480} y={118} textAnchor="middle" style={{ ...big(80), fill: "#fff" }}>QUÁN PHỞ CỦA BẠN</text>{Array.from({ length: 9 }, (_, k) => <circle key={k} cx={60 + k * 105} cy={156} r={36} fill={k % 2 ? LOW : "#fff"} />)}<rect y={470} width={960} height={130} fill="#8C4A2B" />{[0, 1, 2].map((k) => { const x = ((k * 360 - f * 10) % 1080 + 1080) % 1080 - 100; return <g key={k} transform={`translate(${x} 400)`}><path d="M-70 0h140q-4 62-46 70h-48Q-66 62-70 0z" fill="#fff" stroke={BLUE} strokeWidth={8} />{[-30, 0, 30].map((d) => <path key={d} d={`M${d} -14q${Math.sin(f / 4 + k) * 14} -24 0 -48`} stroke="#fff" strokeWidth={9} fill="none" strokeLinecap="round" />)}</g>; })}<g transform={`translate(300 ${392 - jump})`}><circle r={62} fill="#E6B58C" /><path d="M-62 -30h124v-24q0-44-36-44-26-26-52 0-36 0-36 44z" fill="#fff" stroke="#D9CEC6" strokeWidth={5} /><circle cx={-20} r={9} fill={INK} /><circle cx={22} r={9} fill={INK} /><path d="M-18 24q20 18 40 0" stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round" /></g></svg> : <Art i={4} w={960} h={600} />}</div>
+      <div style={{ ...abs(0, 0, 960, 600), borderRadius: 50, overflow: "hidden", transform: `perspective(1600px) rotateY(${S ? -r : r}deg)`, boxShadow: "0 30px 60px rgba(0,0,0,0.5)" }}>{S ? <PhoGame /> : <Art i={4} w={960} h={600} />}</div>
       <div style={{ ...abs(30, 480, 380, 96), ...clay(S ? CHARGE : INK, 40), ...mid, ...big(56, "#fff") }}>{S ? "Bản của bạn" : "Mẫu gốc"}</div>{S && <Eg x={790} y={170} />}
       <Bar y={640} h={150} f={f} at={stamp} size={62} c={C.accent}>THỬ VỚI ĐỀ TÀI CỦA MÌNH</Bar>
     </div>
@@ -299,13 +296,13 @@ export const RemakeOwn: React.FC<{ swap: number; stamp: number }> = ({ swap, sta
 };
 
 // ───────────── nhớ 3 điều ─────────────
-const Head: React.FC<{ n: number; t: string; c?: string }> = ({ n, t, c = INK }) => <div style={{ ...abs(0, 0, 960, 120), ...row, gap: 26, ...big(68, c) }}><div style={{ width: 112, height: 112, ...clay(C.accent, 38), ...mid, ...big(84, "#fff") }}>{n}</div>{t}</div>;
+export const Head: React.FC<{ n: number; t: string; c?: string }> = ({ n, t, c = INK }) => <div style={{ ...abs(0, 0, 960, 120), ...row, gap: 26, ...big(68, c) }}><div style={{ width: 112, height: 112, ...clay(C.accent, 38), ...mid, ...big(84, "#fff") }}>{n}</div>{t}</div>;
 /** Mở đầu "nhớ 3 điều": ba lá bài số lật ra. 960×800. */
-export const ThreeRules: React.FC<{ at: number }> = ({ at }) => {
-  const f = useCurrentFrame(), L: [string, IconName, string][] = [["Bản đẹp", "star", GOLD], ["Tốn phí", "key", BLUE], ["Có chủ", "user", CHARGE]];
+export const ThreeRules: React.FC<{ at: number; items: [string, IconName][] }> = ({ at, items }) => {
+  const f = useCurrentFrame(), L = items.map(([t, i], k): [string, IconName, string] => [t, i, [GOLD, BLUE, CHARGE][k]]);
   return (
     <div style={{ position: "relative", width: 960, height: 800 }}>
-      {L.map(([t, i, c], k) => { const u = popIn(f, 5 + k * 7, 13) * (f >= 5 + k * 7 ? 1 : 0), face = u > 0.5; return <div key={t} style={{ ...abs(k * 325, 60, 310, 470), ...(face ? clay(c, 50) : metal(50)), ...col, gap: 26, transform: `perspective(1200px) rotateY(${(face ? 1 - u : u) * 180}deg) translateY(${Math.sin(f / 4 + k) * 12}px)` }}>{face ? <><div style={{ ...big(160, "#fff"), lineHeight: 1 }}>{k + 1}</div><Ico i={i} s={110} /><div style={big(62, "#fff")}>{t}</div></> : <Ico i="warn" s={150} c={GOLD} />}</div>; })}
+      {L.map(([t, i, c], k) => { const u = popIn(f, 5 + k * 7, 13) * (f >= 5 + k * 7 ? 1 : 0), face = u > 0.5; return <div key={t} style={{ ...abs(k * 325, 60, 310, 470), ...(face ? clay(c, 50) : metal(50)), ...col, gap: 26, transform: `perspective(1200px) rotateY(${(face ? 1 - u : u) * 180}deg) translateY(${Math.sin(f / 4 + k) * 12}px)` }}>{face ? <><div style={{ ...big(160, "#fff"), lineHeight: 1 }}>{k + 1}</div><Ico i={i} s={110} /><div style={big(t.length > 8 ? 50 : 62, "#fff")}>{t}</div></> : <Ico i="warn" s={150} c={GOLD} />}</div>; })}
       <Bar y={600} h={180} f={f} at={at} size={120}>NHỚ 3 ĐIỀU</Bar>
     </div>
   );
