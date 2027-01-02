@@ -1,0 +1,6 @@
+Thấy người ta dùng AI làm game, dựng phim, quay cảnh 3D mà mê, tới lượt mình mở khung chat ra thì ngồi đực mặt, không biết câu lệnh phải viết thế nào, gõ đại vài dòng rồi nhận về thứ nhạt nhẽo. Nhiều khi thứ mình thiếu không phải công cụ, mà là một câu lệnh thật để nhìn vào. Có một repo công khai tên Awesome GPT-6.3 Astra Videos, gom hơn 2.800 sản phẩm người dùng X làm bằng GPT-6.3 Astra, bài nào cũng từ 5.000 lượt xem trở lên, cập nhật hằng ngày.
+Kho chia thành 9 nhóm, đông nhất là dựng cảnh 3D, làm game và hoạt hình chuyển động. Còn lại là chỉnh video, vật lý và vật liệu, máy móc bổ dọc, mô phỏng, giao diện web và hình vẽ vector.
+Đáng xem nhất là 2 chỗ. Hơn 400 bài có câu lệnh do chính người làm chia sẻ, trong đó gần 150 cái đầy đủ. Và hơn 400 bài so cùng một đề giữa Astra với Claude, Gemini hay model khác, nhìn là thấy mỗi bên mạnh yếu ra sao.
+Cách dùng là mở trang web đi kèm, lọc đúng nhóm mình cần, chọn mẫu có câu lệnh đầy đủ, chép về rồi đổi thành đề tài của bạn.
+Nhưng nhớ 3 điều. Bài nào do model nào làm là theo lời người đăng, kho không tự chạy lại. Phần lớn bài không kèm câu lệnh. Và sản phẩm thuộc về người tạo, đừng tải về đăng lại như của mình.
+Lưu video lại làm kho ý tưởng, follow để xem thêm công cụ AI, bình luận bạn muốn thử nhóm nào, và chia sẻ cho người bạn đang bí ý tưởng nhé.
