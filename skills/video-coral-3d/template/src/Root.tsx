@@ -18,6 +18,7 @@ import { Video as WfVideo, DEF as WIFI } from "./videos/wifi/Video";
 import { Video as ClVideo, DEF as CLIANY } from "./videos/clianything/Video";
 import { Video as AmVideo, DEF as APPLEMUSIC } from "./videos/applemusic/Video";
 import { Video as AaVideo, DEF as APIANY } from "./videos/apianything/Video";
+import { Video as AsVideo, DEF as ASTRA } from "./videos/astra/Video";
 import { Video as ScVideo, DEF as SCULTA } from "./videos/sculta/Video";
 import { themeSchema, VideoDef } from "./components/VideoShell";
 import { msToF } from "./lib";
@@ -49,6 +50,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="AppleMusicRust" component={AmVideo} durationInFrames={lengthOf(APPLEMUSIC)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     <Composition id="ApiAnything" component={AaVideo} durationInFrames={lengthOf(APIANY)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     <Composition id="Sculta" component={ScVideo} durationInFrames={lengthOf(SCULTA)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
+    <Composition id="Astra" component={AsVideo} durationInFrames={lengthOf(ASTRA)} fps={FPS} width={W} height={H} schema={themeSchema} defaultProps={PROPS} />
     {/* Công cụ canh miệng/mắt cho ảnh pose mới (xem POSES.md) */}
     <Composition id="CanhMieng" component={MouthCalib} durationInFrames={30} fps={FPS} width={IMG_W} height={IMG_H} schema={calibSchema} defaultProps={calibDefaults} />
   </>
