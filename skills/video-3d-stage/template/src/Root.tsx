@@ -8,6 +8,7 @@ import { SauTroLy, DURATION as SAU_TRO_LY } from "./videos/6-tro-ly/Video";
 import { TinCuoi12, DURATION as TIN_CUOI_12 } from "./videos/6-tin-cuoi-12/Video";
 import { BaSkill, DURATION as BA_SKILL } from "./videos/3-skill/Video";
 import { BayNac, DURATION as BAY_NAC } from "./videos/7-nac/Video";
+import { SauHoatHinh, DURATION as SAU_HOAT_HINH } from "./videos/6-hoat-hinh/Video";
 
 // Phong cách đã chốt của kênh.
 const STYLE = { palette: "bien" as const, skin: { bg: "dots" as const, mark: "fill" as const, wipe: "dot" as const, slot: "socket" as const } };
@@ -22,5 +23,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="TinCuoi12" component={TinCuoi12} durationInFrames={TIN_CUOI_12} fps={FPS} width={W} height={H} defaultProps={STYLE} />
     <Composition id="BaSkill" component={BaSkill} durationInFrames={BA_SKILL} fps={FPS} width={W} height={H} defaultProps={STYLE} />
     <Composition id="BayNac" component={BayNac} durationInFrames={BAY_NAC} fps={FPS} width={W} height={H} defaultProps={STYLE} />
+    <Composition id="SauHoatHinh" component={SauHoatHinh} durationInFrames={SAU_HOAT_HINH} fps={FPS} width={W} height={H} defaultProps={STYLE} />
   </>
 );
