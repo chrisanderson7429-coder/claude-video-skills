@@ -1,0 +1,10 @@
+Làm video mà tới đoạn phải giải thích một ý khó là tắc, quay thì không biết quay gì, thuê dựng hoạt hình thì tốn tiền, tự mở phần mềm lên nhìn cái dòng thời gian đã muốn tắt máy. Có một bộ skill mã nguồn mở cho Claude Code tên là claude animation skills, bạn gõ lệnh kèm ý tưởng, nó dựng video dọc ngay trên máy. Đây là 6 kiểu đáng thử.
+Đầu tiên là hoạt hình 3D kiểu giải thích, ví dụ chuyện gì xảy ra nếu Trái Đất ngừng quay.
+Thứ 2 là người que, có kịch bản, lời đọc, nhạc và hiệu ứng âm thanh. Hai kiểu đầu là video giải thích hoàn chỉnh, nên phải chỉnh qua vài lượt.
+Thứ 3 là đồ họa trắng đen tối giản, các bậc thang mảnh dựng lên, một chấm trắng nhảy từng bậc, kèm một câu ngắn.
+Thứ 4 là bản đồ 3D, đường đi tự vẽ rồi ghim đỏ rơi xuống điểm đến. Thành phố trong đó là hình minh họa, không phải bản đồ thật.
+Thứ 5 là tách lớp 3D, một chiếc điện thoại bung ra từng phần, phần nào cũng có nhãn. Hiện mẫu có sẵn chỉ là điện thoại.
+Cuối cùng là biểu đồ đường chạy cùng con số đếm lên, ví dụ lượt theo dõi tăng dần. Nhớ đưa số thật cho nó.
+Về cài đặt, máy Mac hoặc Linux cần có ffmpeg, Node và Python, tải repo về rồi chạy file install. Trong repo còn nhiều kiểu khác nữa.
+Nhớ 3 điều. 4 kiểu sau xuất ra video không tiếng. Giọng đọc miễn phí đi kèm là tiếng Anh, làm tiếng Việt thì đưa file giọng của bạn và soát lại phụ đề. Và bộ skill miễn phí, nhưng Claude Code vẫn tính theo gói bạn dùng.
+Lưu video lại để thử, follow để xem thêm skill làm nội dung, bình luận kiểu bạn thích nhất, và chia sẻ cho người bạn đang vật lộn dựng video nhé.
